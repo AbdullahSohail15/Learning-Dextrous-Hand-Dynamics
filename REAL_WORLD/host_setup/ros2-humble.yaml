@@ -1,0 +1,47 @@
+# Lima VM: Ubuntu 22.04 (arm64, Apple Silicon) + ROS 2 Humble + desktop (RViz) for the Inspire RH56E2 hand.
+# Create: see docs/real_world.md, section 1.
+base: template:ubuntu-22.04
+vmType: vz
+rosetta:
+  enabled: true
+  binfmt: true
+cpus: 8
+memory: 12GiB
+disk: 80GiB
+mounts:
+  - location: "~/Learning-Dextrous-Hand-Dynamics"   # the cloned repository (edit if it lives elsewhere)
+    writable: true
+mountType: virtiofs
+video:
+  display: vz   # VM window with Ubuntu desktop (RViz)
+provision:
+  - mode: system
+    script: |
+      #!/bin/bash
+      set -eux
+      export DEBIAN_FRONTEND=noninteractive
+      apt-get update
+      apt-get install -y locales software-properties-common curl gnupg lsb-release socat setserial python3-pip python3-venv git build-essential
+      locale-gen en_US en_US.UTF-8
+      update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
+      add-apt-repository -y universe
+      curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
+      echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu jammy main" > /etc/apt/sources.list.d/ros2.list
+      apt-get update
+      apt-get install -y ros-humble-ros-base ros-humble-ros2-control ros-humble-ros2-controllers \
+        ros-humble-xacro ros-humble-robot-state-publisher ros-humble-joint-state-publisher \
+        ros-humble-serial-driver ros-humble-desktop ros-humble-joint-state-publisher-gui \
+        ubuntu-desktop-minimal imagemagick python3-colcon-common-extensions python3-rosdep python3-vcstool
+      [ -f /etc/ros/rosdep/sources.list.d/20-default.list ] || rosdep init
+      pip3 install pyserial pymodbus minimalmodbus
+      sed -i "s/^Prompt=.*/Prompt=never/" /etc/update-manager/release-upgrades   # never upgrade off 22.04 (ROS Humble)
+      apt-get remove -y gnome-initial-setup update-notifier || true
+      printf "[daemon]\nAutomaticLoginEnable=true\nAutomaticLogin=%s\nWaylandEnable=false\n" "$(getent passwd 501 | cut -d: -f1)" > /etc/gdm3/custom.conf
+      systemctl set-default graphical.target
+  - mode: user
+    script: |
+      #!/bin/bash
+      set -eux
+      sudo usermod -aG dialout "$USER"
+      grep -q 'ros/humble' ~/.bashrc || echo 'source /opt/ros/humble/setup.bash' >> ~/.bashrc
+      rosdep update || true

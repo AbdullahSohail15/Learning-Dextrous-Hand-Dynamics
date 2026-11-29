@@ -1,0 +1,71 @@
+{
+  "_comment": "RH56E2 RS485 driver config. Values marked PREVIEW must be checked on the physical hand (commissioning_checklist.csv) before setting hardware_verified=true.",
+  "port": "/dev/ttyUSB0",
+  "baud": 115200,
+  "hand_id": 1,
+  "timeout_s": 0.05,
+  "joint_to_hw": {
+    "thumb_joint1": "thumb_rotation",
+    "thumb_joint2": "thumb_bend",
+    "index_joint": "index",
+    "middle_joint": "middle",
+    "ring_joint": "ring",
+    "pinky_joint": "little"
+  },
+  "_mapping_comment": "PREVIEW. Per package joint (thumb_joint1, thumb_joint2, index, middle, ring, pinky): hand raw angle at the calibration lower_rad (open) and upper_rad (closed). Manual: 1000 = open, 0 = closed. Verify thumb_rotation direction physically.",
+  "raw_at_lower_rad": [
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000
+  ],
+  "raw_at_upper_rad": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "_limits_comment": "Per HW DOF (little, ring, middle, index, thumb_bend, thumb_rotation). Hard clip on every ANGLE_SET.",
+  "raw_min": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "raw_max": [
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000
+  ],
+  "_arm_comment": "Written on arm(). SPEED_SET 300 = ~2 s full stroke; FORCE_SET grams at fingertip (manual range 0-3000).",
+  "speed_set": [
+    300,
+    300,
+    300,
+    300,
+    300,
+    300
+  ],
+  "force_set": [
+    500,
+    500,
+    500,
+    500,
+    500,
+    500
+  ],
+  "max_raw_rate_per_s": 400,
+  "feedback_timeout_s": 0.25,
+  "calibration_path": "rh56e2_left_calibration.json",
+  "hardware_verified": false,
+  "_directions_verified": "2026-11-27: all 6 joints checked on the real left RH56E2 (basic_motion_test.py, small moves): lower raw = closing, thumb rotation swings across palm. Limits/rates NOT yet verified."
+}

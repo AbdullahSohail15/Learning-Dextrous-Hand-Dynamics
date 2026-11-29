@@ -1,0 +1,47 @@
+{
+ "note": "experiment 05 R0: linear servo map, raw 1000 = URDF lower limit (open), raw 0 = upper limit (closed); model order thumb_proximal_yaw_joint,thumb_proximal_pitch_joint,index_proximal_joint,middle_proximal_joint,ring_proximal_joint,pinky_proximal_joint",
+ "raw_open": [
+  1000.0,
+  1000.0,
+  1000.0,
+  1000.0,
+  1000.0,
+  1000.0
+ ],
+ "raw_closed": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "raw_reach_min": [
+  5.0,
+  5.0,
+  6.0,
+  5.0,
+  5.0,
+  5.0
+ ],
+ "raw_reach_max": [
+  966.0,
+  993.0,
+  991.0,
+  990.0,
+  993.0,
+  990.0
+ ],
+ "measured_speed_raw_per_s_at_sigma": {
+  "sigma": 300,
+  "speeds": [
+   656.6269323888406,
+   515.0891720904183,
+   459.5438381921045,
+   479.50839567548655,
+   471.2581819931109,
+   471.9243169297506
+  ]
+ },
+ "r00_run": "INSPIRE/artifacts/exp05/r00/20261128_152452"
+}

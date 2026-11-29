@@ -1,0 +1,98 @@
+{
+ "args": {
+  "at_bench": true,
+  "port": "/dev/ttyUSB0",
+  "fake": false,
+  "run": "artifacts/exp05/r1_explore/20261128_155252",
+  "runs": "cem,cem_nodelay,direct",
+  "task_set": "standard",
+  "seed": 0,
+  "seconds": 4.0,
+  "replan": 3,
+  "sigma": 300,
+  "force_set": 500,
+  "abort_g": 450.0,
+  "joint_tol": 2.0,
+  "max_tasks": 0,
+  "servo_map": "INSPIRE/assets/inspire_hand/servo_map_real.json",
+  "output": "INSPIRE/artifacts/exp05/r2_gestures"
+ },
+ "status": "stopped: force 1108 g during reset: retreated",
+ "summary": {
+  "cem": {
+   "tasks": 1,
+   "success": 1.0,
+   "rmse_mean": 0.5403733828552658,
+   "contact_frac": 0.0,
+   "peak_force_g_median": 146.8,
+   "time_to_tol_median": 1.9500000000000002,
+   "plan_ms_median": 29.8996569999872
+  },
+  "cem_nodelay": {
+   "tasks": 1,
+   "success": 1.0,
+   "rmse_mean": 0.5392783054867643,
+   "contact_frac": 0.0,
+   "peak_force_g_median": 138.8,
+   "time_to_tol_median": 1.9500000000000002,
+   "plan_ms_median": 26.389140000901534
+  },
+  "direct": {
+   "tasks": 1,
+   "success": 1.0,
+   "rmse_mean": 0.5403733828552658,
+   "contact_frac": 0.0,
+   "peak_force_g_median": 148.8,
+   "time_to_tol_median": 1.9500000000000002,
+   "plan_ms_median": 0.0
+  }
+ },
+ "timing": {},
+ "results": {
+  "cem": [
+   {
+    "task": 0,
+    "goal": "open",
+    "start": "fist",
+    "final_rmse": 0.5403733828552658,
+    "success": true,
+    "time_to_tol": 1.9500000000000002,
+    "contact_frac": 0.0,
+    "max_pen_mm": 0.0,
+    "peak_force_g": 146.8,
+    "plan_ms_median": 29.8996569999872,
+    "plan_ms_max": 33.09723199890868
+   }
+  ],
+  "cem_nodelay": [
+   {
+    "task": 0,
+    "goal": "open",
+    "start": "fist",
+    "final_rmse": 0.5392783054867643,
+    "success": true,
+    "time_to_tol": 1.9500000000000002,
+    "contact_frac": 0.0,
+    "max_pen_mm": 0.0,
+    "peak_force_g": 138.8,
+    "plan_ms_median": 26.389140000901534,
+    "plan_ms_max": 28.10717200009094
+   }
+  ],
+  "direct": [
+   {
+    "task": 0,
+    "goal": "open",
+    "start": "fist",
+    "final_rmse": 0.5403733828552658,
+    "success": true,
+    "time_to_tol": 1.9500000000000002,
+    "contact_frac": 0.0,
+    "max_pen_mm": 0.0,
+    "peak_force_g": 148.8,
+    "plan_ms_median": 0.0,
+    "plan_ms_max": 0.0
+   }
+  ]
+ }
+}

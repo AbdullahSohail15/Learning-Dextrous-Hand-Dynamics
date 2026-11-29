@@ -1,0 +1,136 @@
+{
+ "args": {
+  "at_bench": true,
+  "port": "/dev/ttyUSB0",
+  "fake": false,
+  "fake_contact_raw": null,
+  "servo_map": "INSPIRE/assets/inspire_hand/servo_map_real.json",
+  "sigma": 300,
+  "force_set": 500,
+  "rounds": "5,5,10,20,20",
+  "test_chunks": 20,
+  "iters": 400,
+  "prior_weight": 0.001,
+  "contact_g": 200.0,
+  "abort_g": 350.0,
+  "max_contacts": 3,
+  "margin_step_mm": 3.0,
+  "margin_mm": 2.0,
+  "thumb_margin_mm": 8.0,
+  "seed": 0,
+  "output": "INSPIRE/artifacts/exp05/r1_explore"
+ },
+ "status": "stopped: serial failure: no valid reply from hand 1 @ 1546: timeout waiting for 1 bytes (got 0)",
+ "design": [
+  {
+   "t0": 0,
+   "chunks": 5,
+   "seconds": 3.6811466217041016,
+   "rejected": 154,
+   "candidates": 240,
+   "holds": 0,
+   "thumb_margin_mm": 8.0
+  },
+  {
+   "t0": 300,
+   "chunks": 5,
+   "seconds": 2.652836561203003,
+   "rejected": 166,
+   "candidates": 240,
+   "holds": 0,
+   "thumb_margin_mm": 8.0
+  },
+  {
+   "t0": 600,
+   "chunks": 10,
+   "seconds": 5.137949228286743,
+   "rejected": 364,
+   "candidates": 480,
+   "holds": 0,
+   "thumb_margin_mm": 8.0
+  },
+  {
+   "t0": 1200,
+   "chunks": 20,
+   "seconds": 10.167112588882446,
+   "rejected": 647,
+   "candidates": 960,
+   "holds": 0,
+   "thumb_margin_mm": 8.0
+  },
+  {
+   "t0": 2400,
+   "chunks": 20,
+   "seconds": 10.310399532318115,
+   "rejected": 623,
+   "candidates": 960,
+   "holds": 0,
+   "thumb_margin_mm": 8.0
+  }
+ ],
+ "rounds": [
+  {
+   "round": 0,
+   "explored_s": 15.0,
+   "fit_s": 14.861048460006714,
+   "contact_frac": 0.0,
+   "windows": 288,
+   "vmax_REG_deg_s": [
+    38.400001525878906,
+    15.100000381469727,
+    41.099998474121094,
+    44.20000076293945,
+    41.20000076293945,
+    41.400001525878906
+   ]
+  },
+  {
+   "round": 1,
+   "explored_s": 30.0,
+   "fit_s": 21.560784101486206,
+   "contact_frac": 0.0,
+   "windows": 574,
+   "vmax_REG_deg_s": [
+    41.599998474121094,
+    15.199999809265137,
+    41.0,
+    43.599998474121094,
+    41.70000076293945,
+    41.29999923706055
+   ]
+  },
+  {
+   "round": 2,
+   "explored_s": 60.0,
+   "fit_s": 28.148392915725708,
+   "contact_frac": 0.0,
+   "windows": 1160,
+   "vmax_REG_deg_s": [
+    43.5,
+    15.100000381469727,
+    41.0,
+    42.29999923706055,
+    42.20000076293945,
+    41.70000076293945
+   ]
+  },
+  {
+   "round": 3,
+   "explored_s": 120.0,
+   "fit_s": 27.248006343841553,
+   "contact_frac": 0.0,
+   "windows": 2346,
+   "vmax_REG_deg_s": [
+    44.70000076293945,
+    15.300000190734863,
+    41.099998474121094,
+    41.5,
+    42.0,
+    41.5
+   ]
+  }
+ ],
+ "timing": {},
+ "contacts": [],
+ "final_thumb_margin_mm": 8.0
+}

@@ -1,0 +1,30 @@
+{
+ "args": {
+  "at_bench": true,
+  "port": "/dev/ttyUSB0",
+  "fake": false,
+  "servo_map": "INSPIRE/assets/inspire_hand/servo_map_real.json",
+  "sigma": 500,
+  "force_set": 500,
+  "rounds": "5,5,10,20,20",
+  "test_chunks": 20,
+  "iters": 400,
+  "prior_weight": 0.001,
+  "contact_g": 200.0,
+  "abort_g": 450.0,
+  "margin_mm": 2.0,
+  "seed": 0,
+  "output": "INSPIRE/artifacts/exp05/r1_explore"
+ },
+ "status": "stopped: force 1142 g > 450.0 g at step 164 (servo 3): stopped",
+ "design": [
+  {
+   "round": 0,
+   "seconds": 2.9407894611358643,
+   "rejected": 142,
+   "candidates": 240
+  }
+ ],
+ "rounds": [],
+ "timing": {}
+}
