@@ -1,0 +1,280 @@
+{
+ "args": {
+  "at_bench": true,
+  "port": "/dev/ttyUSB0",
+  "fake": false,
+  "sigma": 300,
+  "force_set": 300,
+  "output": "INSPIRE/artifacts/exp05/r00",
+  "write_map": "INSPIRE/assets/inspire_hand/servo_map_real.json"
+ },
+ "servos": {
+  "index_proximal_joint": {
+   "open": {
+    "raw_target": 1000,
+    "raw_reached": 996.0,
+    "blocked": false,
+    "seconds": 1.05,
+    "speed_raw_per_s": 402.79136296352465,
+    "max_force_g": 18.0
+   },
+   "back_from_open": {
+    "raw_target": 833.0,
+    "raw_reached": 833.0,
+    "blocked": false,
+    "seconds": 1.01,
+    "speed_raw_per_s": 474.51479576563577,
+    "max_force_g": 20.0
+   },
+   "closed": {
+    "raw_target": 0,
+    "raw_reached": 1.0,
+    "blocked": false,
+    "seconds": 2.3,
+    "speed_raw_per_s": 516.2963134206843,
+    "max_force_g": 164.0
+   },
+   "back_from_closed": {
+    "raw_target": 833.0,
+    "raw_reached": 833.0,
+    "blocked": false,
+    "seconds": 2.3,
+    "speed_raw_per_s": 519.7149600213796,
+    "max_force_g": 157.0
+   }
+  },
+  "middle_proximal_joint": {
+   "open": {
+    "raw_target": 1000,
+    "raw_reached": 995.0,
+    "blocked": false,
+    "seconds": 1.04,
+    "speed_raw_per_s": 398.60583849663624,
+    "max_force_g": 17.0
+   },
+   "back_from_open": {
+    "raw_target": 828.0,
+    "raw_reached": 827.0,
+    "blocked": false,
+    "seconds": 1.01,
+    "speed_raw_per_s": 363.14437721478345,
+    "max_force_g": 15.0
+   },
+   "closed": {
+    "raw_target": 0,
+    "raw_reached": 0.0,
+    "blocked": false,
+    "seconds": 2.18,
+    "speed_raw_per_s": 560.4109528543369,
+    "max_force_g": 123.0
+   },
+   "back_from_closed": {
+    "raw_target": 828.0,
+    "raw_reached": 826.0,
+    "blocked": false,
+    "seconds": 2.29,
+    "speed_raw_per_s": 520.4897941020776,
+    "max_force_g": 112.0
+   }
+  },
+  "ring_proximal_joint": {
+   "open": {
+    "raw_target": 1000,
+    "raw_reached": 998.0,
+    "blocked": false,
+    "seconds": 1.06,
+    "speed_raw_per_s": 403.8377477359495,
+    "max_force_g": 31.799999999999997
+   },
+   "back_from_open": {
+    "raw_target": 829.0,
+    "raw_reached": 828.0,
+    "blocked": false,
+    "seconds": 1.06,
+    "speed_raw_per_s": 409.67748364980173,
+    "max_force_g": 23.200000000000003
+   },
+   "closed": {
+    "raw_target": 0,
+    "raw_reached": 0.0,
+    "blocked": false,
+    "seconds": 2.29,
+    "speed_raw_per_s": 538.6786162502723,
+    "max_force_g": 176.2
+   },
+   "back_from_closed": {
+    "raw_target": 829.0,
+    "raw_reached": 827.0,
+    "blocked": false,
+    "seconds": 2.3,
+    "speed_raw_per_s": 516.2416071436174,
+    "max_force_g": 169.2
+   }
+  },
+  "pinky_proximal_joint": {
+   "open": {
+    "raw_target": 1000,
+    "raw_reached": 995.0,
+    "blocked": false,
+    "seconds": 1.08,
+    "speed_raw_per_s": 417.55007436577074,
+    "max_force_g": 16.099999999999994
+   },
+   "back_from_open": {
+    "raw_target": 826.0,
+    "raw_reached": 825.0,
+    "blocked": false,
+    "seconds": 1.09,
+    "speed_raw_per_s": 434.97457673124626,
+    "max_force_g": 13.900000000000006
+   },
+   "closed": {
+    "raw_target": 0,
+    "raw_reached": 0.0,
+    "blocked": false,
+    "seconds": 2.3,
+    "speed_raw_per_s": 526.2985594937304,
+    "max_force_g": 137.9
+   },
+   "back_from_closed": {
+    "raw_target": 826.0,
+    "raw_reached": 825.0,
+    "blocked": false,
+    "seconds": 2.3,
+    "speed_raw_per_s": 514.5817234789295,
+    "max_force_g": 127.9
+   }
+  },
+  "thumb_proximal_pitch_joint": {
+   "open": {
+    "raw_target": 1000,
+    "raw_reached": 998.0,
+    "blocked": false,
+    "seconds": 1.04,
+    "speed_raw_per_s": 417.28572064830547,
+    "max_force_g": 4.8
+   },
+   "back_from_open": {
+    "raw_target": 835.0,
+    "raw_reached": 838.0,
+    "blocked": false,
+    "seconds": 1.04,
+    "speed_raw_per_s": 349.7381494514284,
+    "max_force_g": 10.2
+   },
+   "closed": {
+    "raw_target": 0,
+    "raw_reached": 0.0,
+    "blocked": false,
+    "seconds": 2.14,
+    "speed_raw_per_s": 612.8926235325312,
+    "max_force_g": 45.2
+   },
+   "back_from_closed": {
+    "raw_target": 835.0,
+    "raw_reached": 839.0,
+    "blocked": false,
+    "seconds": 2.09,
+    "speed_raw_per_s": 596.2722018239831,
+    "max_force_g": 41.2
+   }
+  },
+  "thumb_proximal_yaw_joint": {
+   "open": {
+    "raw_target": 1000,
+    "raw_reached": 971.0,
+    "blocked": false,
+    "seconds": 1.02,
+    "speed_raw_per_s": 659.9676004923665,
+    "max_force_g": 29.19999999999999
+   },
+   "back_from_open": {
+    "raw_target": 788.0,
+    "raw_reached": 757.0,
+    "blocked": false,
+    "seconds": 1.0,
+    "speed_raw_per_s": 540.4302952803222,
+    "max_force_g": 18.80000000000001
+   },
+   "closed": {
+    "raw_target": 0,
+    "raw_reached": 0.0,
+    "blocked": false,
+    "seconds": 2.01,
+    "speed_raw_per_s": 653.2862642853147,
+    "max_force_g": 22.80000000000001
+   },
+   "back_from_closed": {
+    "raw_target": 788.0,
+    "raw_reached": 757.0,
+    "blocked": false,
+    "seconds": 2.08,
+    "speed_raw_per_s": 652.1496575273708,
+    "max_force_g": 16.19999999999999
+   }
+  }
+ },
+ "timing_hold": {
+  "steps": 200,
+  "period_ms_median": 49.585889999434585,
+  "period_ms_p95": 56.50565240011929,
+  "period_ms_max": 68.16329700086499,
+  "io_ms_median": 47.74228649876022,
+  "io_ms_p95": 56.49421420021099
+ },
+ "timing_moves": {
+  "steps": 981,
+  "period_ms_median": 49.73814099957963,
+  "period_ms_p95": 63.403299751189465,
+  "period_ms_max": 333.5586949997378,
+  "io_ms_median": 47.72578499978408,
+  "io_ms_p95": 57.21289400025853
+ },
+ "servo_map": {
+  "note": "experiment 05 R0: linear servo map, raw 1000 = URDF lower limit (open), raw 0 = upper limit (closed); model order thumb_proximal_yaw_joint,thumb_proximal_pitch_joint,index_proximal_joint,middle_proximal_joint,ring_proximal_joint,pinky_proximal_joint",
+  "raw_open": [
+   1000.0,
+   1000.0,
+   1000.0,
+   1000.0,
+   1000.0,
+   1000.0
+  ],
+  "raw_closed": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "raw_reach_min": [
+   5.0,
+   5.0,
+   6.0,
+   5.0,
+   5.0,
+   5.0
+  ],
+  "raw_reach_max": [
+   966.0,
+   993.0,
+   991.0,
+   990.0,
+   993.0,
+   990.0
+  ],
+  "measured_speed_raw_per_s_at_sigma": {
+   "sigma": 300,
+   "speeds": [
+    656.6269323888406,
+    515.0891720904183,
+    459.5438381921045,
+    479.50839567548655,
+    471.2581819931109,
+    471.9243169297506
+   ]
+  },
+  "r00_run": "INSPIRE/artifacts/exp05/r00/20261128_152452"
+ }
+}

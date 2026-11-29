@@ -1,0 +1,36 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 0.05
+      Reference Frame: world
+    - Class: rviz_default_plugins/RobotModel
+      Name: Real hand (measured)
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+      Alpha: 1
+    - Class: rviz_default_plugins/RobotModel
+      Name: Target gesture (ghost)
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /target/robot_description
+      TF Prefix: target
+      Alpha: 0.35
+  Global Options:
+    Fixed Frame: world
+    Background Color: 40; 44; 52
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 0.6
+      Focal Point: {X: 0.0, Y: 0.1, Z: 0.08}
+      Pitch: 0.25
+      Yaw: 0.9

@@ -1,0 +1,145 @@
+{
+ "servo_order": [
+  "thumb_proximal_yaw_joint",
+  "thumb_proximal_pitch_joint",
+  "index_proximal_joint",
+  "middle_proximal_joint",
+  "ring_proximal_joint",
+  "pinky_proximal_joint"
+ ],
+ "thumb_margin_mm": 8.0,
+ "gestures": {
+  "open": {
+   "target_deg": [
+    2.5,
+    0.2,
+    0.8,
+    0.8,
+    0.6,
+    0.8
+   ],
+   "thumb_scaled": null
+  },
+  "thumbs_up": {
+   "target_deg": [
+    2.5,
+    0.2,
+    80.0,
+    80.0,
+    80.0,
+    80.0
+   ],
+   "thumb_scaled": null
+  },
+  "call": {
+   "target_deg": [
+    2.5,
+    0.2,
+    80.0,
+    80.0,
+    80.0,
+    0.8
+   ],
+   "thumb_scaled": null
+  },
+  "fist": {
+   "target_deg": [
+    23.4,
+    7.2,
+    80.0,
+    80.0,
+    80.0,
+    80.0
+   ],
+   "thumb_scaled": 0.625
+  },
+  "point": {
+   "target_deg": [
+    29.9,
+    33.4,
+    0.8,
+    80.0,
+    80.0,
+    80.0
+   ],
+   "thumb_scaled": 0.975
+  },
+  "victory": {
+   "target_deg": [
+    42.1,
+    34.2,
+    0.8,
+    0.8,
+    80.0,
+    80.0
+   ],
+   "thumb_scaled": null
+  },
+  "rock": {
+   "target_deg": [
+    32.9,
+    32.5,
+    0.8,
+    80.0,
+    80.0,
+    0.8
+   ],
+   "thumb_scaled": 0.95
+  },
+  "three": {
+   "target_deg": [
+    35.1,
+    33.4,
+    0.8,
+    0.8,
+    0.6,
+    80.0
+   ],
+   "thumb_scaled": 0.975
+  },
+  "four": {
+   "target_deg": [
+    74.6,
+    34.2,
+    0.8,
+    0.8,
+    0.6,
+    0.8
+   ],
+   "thumb_scaled": null
+  },
+  "pinch_index": {
+   "target_deg": [
+    57.3,
+    14.3,
+    45.6,
+    0.8,
+    0.6,
+    0.8
+   ],
+   "thumb_scaled": 0.85
+  },
+  "cylinder": {
+   "target_deg": [
+    74.6,
+    8.6,
+    42.1,
+    42.1,
+    42.1,
+    42.1
+   ],
+   "thumb_scaled": null
+  },
+  "tripod": {
+   "target_deg": [
+    59.7,
+    13.5,
+    46.4,
+    46.4,
+    0.6,
+    0.8
+   ],
+   "thumb_scaled": 0.8
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "status": "stopped by the user after the tasks listed (11 of 36)",
+ "summary": {
+  "cem": {
+   "tasks": 11,
+   "success": 1.0,
+   "contact_aborts": 0,
+   "rmse_mean": 0.5168982400974249,
+   "rmse_max": 0.5490553845303912,
+   "time_to_tol_median": 1.8,
+   "time_to_tol_mean": 1.490909090909091,
+   "contact_frac": 0.0,
+   "peak_force_g_median": 139.1,
+   "plan_ms_median": 31.44467399943096,
+   "plan_ms_max": 37.585848000162514
+  },
+  "cem_nodelay": {
+   "tasks": 11,
+   "success": 1.0,
+   "contact_aborts": 0,
+   "rmse_mean": 0.5307076412619333,
+   "rmse_max": 0.5544125976738369,
+   "time_to_tol_median": 1.6,
+   "time_to_tol_mean": 1.4272727272727272,
+   "contact_frac": 0.0,
+   "peak_force_g_median": 142.1,
+   "plan_ms_median": 26.241955001751194,
+   "plan_ms_max": 30.455236999841873
+  },
+  "direct": {
+   "tasks": 11,
+   "success": 1.0,
+   "contact_aborts": 0,
+   "rmse_mean": 0.5254132199581174,
+   "rmse_max": 0.5512045174168515,
+   "time_to_tol_median": 1.8,
+   "time_to_tol_mean": 1.5363636363636364,
+   "contact_frac": 0.0,
+   "peak_force_g_median": 142.1,
+   "plan_ms_median": 0.0,
+   "plan_ms_max": 0.0
+  }
+ },
+ "common_tasks": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ]
+}

@@ -1,4 +1,4 @@
-# INSPIRE: the Shadow pipeline on the Inspire RH56 hand (simulation)
+# INSPIRE: the Shadow pipeline on the Inspire RH56 hand (simulation and the real hand)
 
 Our lab's real hand is an Inspire RH56. Six linear servos (thumb yaw, thumb bend, index, middle, ring, little) drive 12 joints
 through linkages. This folder replicates the Shadow experiments for that hand in Isaac Sim 4.2 / Isaac Lab 1.2, with a
@@ -13,6 +13,7 @@ Commands for every step: [`../docs/inspire.md`](../docs/inspire.md). Quick demo:
 | 03 gestures: direct / CEM / iLQR / RRT / CBF / full stack | 50 | crossing set: direct 95.6% → full stack 100%; fallback 9/9 recovered; real time (≈ 97 ms per 150 ms cycle) |
 | 04 cube on the palm, CEM-MPC with the Isaac cube in the planner | 51–54 | oracle 87.8%, spec 81.1%, identified 51.1% |
 | 04b regularised (MAP) refit | – | cube 70.0% vs 46.7% (seed 0) |
+| **05 the real RH56E2** ([`../docs/real_world.md`](../docs/real_world.md)) | 02–03 on hardware | learned model 1.29° → **0.69° with an 87 ms delay** (manual speeds 2.06°); 0 contacts while exploring; gestures 11/11; adaptive grasp (wrap / power / tripod / pinch) with model, force and tactile stops |
 
 ## Layout
 
@@ -28,21 +29,30 @@ inspire_dynamics/
   control.py                CEM, iLQR/TVLQR, CBF and fallback for the 6-servo hand (RRT from SHADOW)
   torch_kin.py              batched GPU kinematics + collision polytopes (planning, CBF)
   urdf_kin.py               numpy URDF kinematics + collision hulls (renderer, checks)
+  real_hand.py              exp 05: the real hand as the environment (servo map, 20 Hz step, arm / hold / retreat), no Isaac
+  servo_model_ext.py        exp 05: servo model + lumped command delay (+ optional bias, asymmetric speed)
+  control_ext.py            exp 05: CEM-MPC on the delay model
+  gestures_real.py          exp 05: real-hand gesture set (8 mm thumb margin) + collision-checked staged paths
+  grasp_model.py            exp 05: adaptive grasp (probe → wrap / power / tripod / pinch), model + force + tactile stops
 scripts/
   setup/                    prepare_inspire_urdf, self_collision_pairs, gate0_smoke, demo_gesture_sequence
   identify/                 gate02, exp02_explore (self-exploration + fits), fit_regularised (exp 04b)
   evaluate/                 build_gesture_library, exp03_gestures, exp04_probe, exp04_cube, profile_steps
   analyze/                  analyze_exp02/03/04 (tables, paired tests)
   render/                   render_traces (replay to MP4/GIF), exp03_clips, exp04_clips, render_gesture_gallery
+  real/                     exp 05 on the real hand: r00_range_timing, r02_explore_real (+ r02b test, r02c delay ablation),
+                            r03_gestures_real, gesture_gui, r04_grasp_gui, test_grasp_model_fake, render_gesture_thumbs, exports
 artifacts/
   exp01/self_collision_pairs.json
   exp02/explore/            fits.pt (identified models, used by everything downstream), explore.npz, report.json; gate/gate.json
   exp03/{bench,crossing}/results.json, exp04/cube_main/results.json, exp04b/{fit,cube_reg}/
   exp0*/clips/*.npz         short joint traces for rendering without Isaac
+  exp05/                    real hand: r00/ range + timing, r1_explore/ (data, fits.pt, held-out test, ext_fit/ with the delay model),
+                            r2_gestures/, r3_grasp/ (grasp logs), model_params_full.json
 experiments/, result_summaries/   plan and results of every experiment
 ```
 
-## Assumptions to replace with measurements from the real hand
+## Assumptions used in simulation (experiment 05 measures them on the real hand)
 
 We found no official RH56DFX data sheet, so the spec model uses reseller figures:
 
