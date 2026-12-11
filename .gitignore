@@ -3,6 +3,8 @@
 .playwright/
 __pycache__/
 *.pyc
+*.egg-info/
+.pytest_cache/
 logs/
 demo_outputs/
 SHADOW/cpu_limits.json
