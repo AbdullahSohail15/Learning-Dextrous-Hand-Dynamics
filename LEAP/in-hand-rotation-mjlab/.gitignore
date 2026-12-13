@@ -1,0 +1,73 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Logs and databases
+*.log
+*.sqlite
+*.db
+
+# MuJoCo
+*.mjb
+
+# Training outputs
+logs/
+runs/
+checkpoints/
+wandb/
+tensorboard/
+
+# System
+.DS_Store
+Thumbs.db
+
+# uv
+.venv/
+# uv.lock is committed (v2): it pins the simulator stack the released checkpoints were made with
+
+# v2: run outputs, downloaded data and release packages
+/outputs/
+/logs/
+/data/
+/release/
+ckpts/**/*_models.pt
+*.tar.gz
+*.part
+
+# MuJoCo writes its warnings to the working directory
+MUJOCO_LOG.TXT

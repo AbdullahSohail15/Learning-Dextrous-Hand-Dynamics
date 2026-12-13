@@ -1,0 +1,9 @@
+# Extra packages for deploy/vision/live (not project dependencies; use with
+#   uv run --no-project --with-requirements deploy/vision/live/requirements.txt python ...)
+numpy
+scipy
+opencv-python        # GUI windows; use opencv-python-headless with --no-gui
+pyrealsense2         # Intel RealSense SDK (pip wheel, no system install or udev rule needed)
+pyzmq                # cube_pose.py --pub / pose_listen.py
+pillow               # make_sticker_sheet.py
+matplotlib           # analyze_run.py plots

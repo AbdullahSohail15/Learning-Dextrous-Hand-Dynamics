@@ -1,0 +1,11 @@
+{
+  "_comment": "Acorn Robotics vision-based tactile fingertips on the right LEAP hand (replace the stock tips). Each is a UVC camera (USB 0bda:d571, MJPEG up to 1920x1080@30; 640x480@30 used) viewing ~810 glowing markers in two panels of ~405 that move together under a press (likely two views of one contact surface). Mapped 2026-11-25 by pressing each fingertip: rest jitter ~0.2 px (95th pct), finger press ~7-8+ px. Two sensors per USB cable/hub: middle+thumb on one, index+ring on the other.",
+  "fingers": {
+    "index":  {"serial": "YYQ2524032", "cable": "B"},
+    "middle": {"serial": "YYQ2524031", "cable": "A"},
+    "ring":   {"serial": "YYQ2524036", "cable": "B"},
+    "thumb":  {"serial": "YYQ2524033", "cable": "A"}
+  },
+  "usb_vid_pid": "0bda:d571",
+  "capture": {"width": 640, "height": 480, "fps": 30, "codec": "mjpeg"}
+}
