@@ -1,0 +1,54 @@
+{
+ "TC_ID": {
+  "arm": "TC_ID",
+  "scenario": "nominal",
+  "envs": 1,
+  "seconds": 20.0,
+  "yaw_rate_ccw": 0.23419525623321533,
+  "drops_per_env_min": 0.0,
+  "share_envs_dropped": 0.0,
+  "time_within_2cm": 1.0,
+  "mean_home_distance_m": 0.006790189445018769,
+  "pad_force_p50_N": 0.8568079471588135,
+  "pad_force_p99_N": 4.3131585121154785,
+  "housing_contact_share": 0.085,
+  "wall_s": 82.8955671787262,
+  "pipeline": {
+   "lag": 2,
+   "decisions": 400,
+   "hold_share": 0.005,
+   "nonmean_share": 0.215,
+   "ilqr_cost_ratio_median": 0.04461789511394485,
+   "decide_ms_p50": 82.46748804231174,
+   "decide_ms_p95": 92.265447389218,
+   "command_ms_p50": 1.2311684840824455,
+   "command_ms_p95": 1.5941049961838867
+  }
+ },
+ "TC_G": {
+  "arm": "TC_G",
+  "scenario": "nominal",
+  "envs": 1,
+  "seconds": 20.0,
+  "yaw_rate_ccw": 0.2939199090003967,
+  "drops_per_env_min": 0.0,
+  "share_envs_dropped": 0.0,
+  "time_within_2cm": 1.0,
+  "mean_home_distance_m": 0.00342865178201464,
+  "pad_force_p50_N": 0.8060015439987183,
+  "pad_force_p99_N": 2.729538917541504,
+  "housing_contact_share": 0.0525,
+  "wall_s": 49.75226712226868,
+  "pipeline": {
+   "lag": 3,
+   "decisions": 400,
+   "hold_share": 0.005,
+   "nonmean_share": 0.0975,
+   "ilqr_cost_ratio_median": 0.0,
+   "decide_ms_p50": 21.725149505073205,
+   "decide_ms_p95": 24.323010296211574,
+   "command_ms_p50": 1.2219184718560427,
+   "command_ms_p95": 1.5721917356131598
+  }
+ }
+}

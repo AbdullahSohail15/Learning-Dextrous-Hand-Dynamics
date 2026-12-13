@@ -1,0 +1,17 @@
+{
+ "policy": "<Team06>/models/tac3d_recover/model_4999.pt",
+ "truth": "../artifacts/exp01/sim/explore/truth/simhand0.json",
+ "fit": "../artifacts/exp01/sim/explore/fits/180s/simhand0_CL.json",
+ "gear": "../artifacts/exp02/servo_models/gear_2026_10.json",
+ "arms": "T,P0,G_FB,G_CBF,G_FB_CBF,ID_FF,ID_FB",
+ "scenario": "nominal",
+ "envs": 64,
+ "seconds": 40.0,
+ "seed": 123,
+ "K": 16,
+ "sigma": 0.5,
+ "video_envs": 0,
+ "video_size": 480,
+ "device": "cuda:0",
+ "output": "../artifacts/exp02/ablation/simhand0_nominal"
+}

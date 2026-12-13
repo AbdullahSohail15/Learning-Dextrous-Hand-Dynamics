@@ -1,0 +1,10 @@
+{
+ "policy": "<Team06>/models/proprio_mirror/model_2999.pt",
+ "plant": "../artifacts/exp01/sim/explore/truth/simhand1.json",
+ "nominal": true,
+ "envs": 32,
+ "seconds": 40.0,
+ "seed": 123,
+ "device": "cuda:0",
+ "output": "../artifacts/exp02/rollouts/simhand1"
+}
