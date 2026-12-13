@@ -1,0 +1,28 @@
+{
+ "output": "../artifacts/exp01/sim/explore",
+ "hands": [
+  0,
+  1,
+  2
+ ],
+ "arms": [
+  "CL",
+  "CLP",
+  "R"
+ ],
+ "rounds": [
+  15,
+  30,
+  60,
+  120,
+  180
+ ],
+ "candidates": 24,
+ "squeeze_every": 3,
+ "heldout_s": 60.0,
+ "boot": 20,
+ "margin": 0.003,
+ "squeeze_margin": 0.001,
+ "seed": 0,
+ "device": "cuda:0"
+}

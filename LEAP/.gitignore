@@ -1,0 +1,7 @@
+# raw logs and compiled scenes (large; regenerate with the scripts): exploration and held-out data, policy rollouts,
+# estimator dumps, the MuJoCo models the scripts save next to their data
+artifacts/**/data/*.npz
+artifacts/**/heldout/*.npz
+artifacts/**/rollout.npz
+artifacts/**/*.log
+artifacts/**/model.mjb

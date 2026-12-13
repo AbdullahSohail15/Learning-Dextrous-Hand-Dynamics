@@ -1,0 +1,815 @@
+{
+ "params": {
+  "simhand0_CL": {
+   "15s": {
+    "rel_err": {
+     "current_gain": 2.7418136596679688e-06,
+     "current_damping": 1.587904989719391e-05,
+     "current_limit": 0.0,
+     "torque_constant": 0.07920165023436665,
+     "armature": 0.08364041134095701,
+     "viscous_damping": 0.07929800137419296,
+     "dry_friction": 0.08212755108032249,
+     "gear_friction": 0.007057116193310355,
+     "stiction_friction": 0.3330220392536752
+    },
+    "lag": 2,
+    "true_lag": 2
+   },
+   "30s": {
+    "rel_err": {
+     "current_gain": 1.3113021850585938e-06,
+     "current_damping": 7.310882210731506e-06,
+     "current_limit": 0.0,
+     "torque_constant": 0.07780374110586884,
+     "armature": 0.08192953570660103,
+     "viscous_damping": 0.07726990095320309,
+     "dry_friction": 0.08176449122663063,
+     "gear_friction": 0.004345529537727955,
+     "stiction_friction": 0.2956028899720575
+    },
+    "lag": 2,
+    "true_lag": 2
+   },
+   "60s": {
+    "rel_err": {
+     "current_gain": 4.172325134277344e-07,
+     "current_damping": 2.0954757928848267e-06,
+     "current_limit": 0.0,
+     "torque_constant": 0.07788546423128292,
+     "armature": 0.08212732358110117,
+     "viscous_damping": 0.07787536502322931,
+     "dry_friction": 0.08249025995544278,
+     "gear_friction": 0.004503953346177111,
+     "stiction_friction": 0.1511056639959727
+    },
+    "lag": 2,
+    "true_lag": 2
+   },
+   "120s": {
+    "rel_err": {
+     "current_gain": 1.7881393432617188e-07,
+     "current_damping": 7.450580596923828e-07,
+     "current_limit": 0.0,
+     "torque_constant": 0.0778437321480723,
+     "armature": 0.08195967167167062,
+     "viscous_damping": 0.07790054162003152,
+     "dry_friction": 0.07658688992364487,
+     "gear_friction": 0.005571851018608052,
+     "stiction_friction": 0.18490944889120065
+    },
+    "lag": 2,
+    "true_lag": 2
+   },
+   "180s": {
+    "rel_err": {
+     "current_gain": 1.1920928955078125e-07,
+     "current_damping": 5.122274160385132e-07,
+     "current_limit": 0.0,
+     "torque_constant": 0.08109875742849215,
+     "armature": 0.08219214866869307,
+     "viscous_damping": 0.08118317294701838,
+     "dry_friction": 0.08113613673200964,
+     "gear_friction": 0.005009850983021814,
+     "stiction_friction": 0.2767641911957237
+    },
+    "lag": 2,
+    "true_lag": 2
+   }
+  },
+  "simhand0_CLP": {
+   "15s": {
+    "rel_err": {
+     "current_gain": 3.5881996154785156e-05,
+     "current_damping": 0.000192526727914831,
+     "current_limit": 0.0,
+     "torque_constant": 0.09067253735908612,
+     "armature": 0.09205155626057851,
+     "viscous_damping": 0.09066295652167494,
+     "dry_friction": 0.10433469616508859,
+     "gear_friction": 0.037447442887739914,
+     "stiction_friction": 0.5279243809973152
+    },
+    "lag": 2,
+    "true_lag": 2
+   },
+   "30s": {
+    "rel_err": {
+     "current_gain": 6.109476089477539e-06,
+     "current_damping": 3.125270207722172e-05,
+     "current_limit": 0.0,
+     "torque_constant": 0.08765374776643167,
+     "armature": 0.09604351242723588,
+     "viscous_damping": 0.08494357038432994,
+     "dry_friction": 0.19811473558958476,
+     "gear_friction": 0.07078669373271128,
+     "stiction_friction": 0.36868267025687906
+    },
+    "lag": 2,
+    "true_lag": 2
+   },
+   "60s": {
+    "rel_err": {
+     "current_gain": 2.4139881134033203e-06,
+     "current_damping": 1.2222677469274357e-05,
+     "current_limit": 0.0,
+     "torque_constant": 0.07223115932842837,
+     "armature": 0.06762336777705764,
+     "viscous_damping": 0.07737359550919448,
+     "dry_friction": 0.1897444581636506,
+     "gear_friction": 0.08762774832198161,
+     "stiction_friction": 0.48659725661617687
+    },
+    "lag": 2,
+    "true_lag": 2
+   },
+   "120s": {
+    "rel_err": {
+     "current_gain": 1.1026859283447266e-06,
+     "current_damping": 5.656853318235233e-06,
+     "current_limit": 0.0,
+     "torque_constant": 0.07136409907466006,
+     "armature": 0.05806228487624117,
+     "viscous_damping": 0.06793444764261831,
+     "dry_friction": 0.16204968558873614,
+     "gear_friction": 0.06378492135932144,
+     "stiction_friction": 0.23471542202338117
+    },
+    "lag": 2,
+    "true_lag": 2
+   },
+   "180s": {
+    "rel_err": {
+     "current_gain": 7.450580596923828e-07,
+     "current_damping": 3.84077429773505e-06,
+     "current_limit": 0.0,
+     "torque_constant": 0.07951299979176107,
+     "armature": 0.07410884001932155,
+     "viscous_damping": 0.07960890477463059,
+     "dry_friction": 0.2003439932178715,
+     "gear_friction": 0.04584619464162813,
+     "stiction_friction": 0.21261043676683777
+    },
+    "lag": 2,
+    "true_lag": 2
+   }
+  },
+  "simhand0_R": {
+   "15s": {
+    "rel_err": {
+     "current_gain": 5.960464477539063e-08,
+     "current_damping": 0.0007846858352422714,
+     "current_limit": 0.0,
+     "torque_constant": 0.37773890688455125,
+     "armature": 0.7438373559363408,
+     "viscous_damping": 0.7540854255676963,
+     "dry_friction": 0.8270060357912064,
+     "gear_friction": 1.0,
+     "stiction_friction": 1.0
+    },
+    "lag": 2,
+    "true_lag": 2
+   },
+   "30s": {
+    "rel_err": {
+     "current_gain": 5.960464477539063e-08,
+     "current_damping": 1.971982419492896e-05,
+     "current_limit": 0.0,
+     "torque_constant": 0.7446182248898318,
+     "armature": 1.0,
+     "viscous_damping": 0.910464367194934,
+     "dry_friction": 0.8544565611193357,
+     "gear_friction": 1.0,
+     "stiction_friction": 1.0
+    },
+    "lag": 2,
+    "true_lag": 2
+   },
+   "60s": {
+    "rel_err": {
+     "current_gain": 0.0,
+     "current_damping": 2.2351741811588166e-08,
+     "current_limit": 0.0,
+     "torque_constant": 0.9013549600380066,
+     "armature": 1.0,
+     "viscous_damping": 0.9204231969525684,
+     "dry_friction": 0.9808721931606196,
+     "gear_friction": 1.0,
+     "stiction_friction": 1.0
+    },
+    "lag": 2,
+    "true_lag": 2
+   },
+   "120s": {
+    "rel_err": {
+     "current_gain": 0.0,
+     "current_damping": 2.2351741811588166e-08,
+     "current_limit": 0.0,
+     "torque_constant": 0.9265388990281016,
+     "armature": 1.0,
+     "viscous_damping": 0.9108338171457531,
+     "dry_friction": 0.9826656612362039,
+     "gear_friction": 1.0,
+     "stiction_friction": 1.0
+    },
+    "lag": 2,
+    "true_lag": 2
+   },
+   "180s": {
+    "rel_err": {
+     "current_gain": 0.0,
+     "current_damping": 2.2351741811588166e-08,
+     "current_limit": 0.0,
+     "torque_constant": 0.9268350024103028,
+     "armature": 1.0,
+     "viscous_damping": 0.9639338552241372,
+     "dry_friction": 0.980845882221488,
+     "gear_friction": 1.0,
+     "stiction_friction": 1.0
+    },
+    "lag": 2,
+    "true_lag": 2
+   }
+  },
+  "simhand1_CL": {
+   "15s": {
+    "rel_err": {
+     "current_gain": 7.748603820800781e-07,
+     "current_damping": 4.492700099965885e-06,
+     "current_limit": 0.0,
+     "torque_constant": 0.08474848004862318,
+     "armature": 0.08145145048969107,
+     "viscous_damping": 0.08262175382159648,
+     "dry_friction": 0.10082978351571087,
+     "gear_friction": 0.00893477131025543,
+     "stiction_friction": 0.10969746319169718
+    },
+    "lag": 4,
+    "true_lag": 4
+   },
+   "30s": {
+    "rel_err": {
+     "current_gain": 5.960464477539062e-07,
+     "current_damping": 3.4682452678888587e-06,
+     "current_limit": 0.0,
+     "torque_constant": 0.08607465486851051,
+     "armature": 0.08336775731494467,
+     "viscous_damping": 0.08635075924998897,
+     "dry_friction": 0.0878590457047031,
+     "gear_friction": 0.00725952615773,
+     "stiction_friction": 0.1084697369134129
+    },
+    "lag": 4,
+    "true_lag": 4
+   },
+   "60s": {
+    "rel_err": {
+     "current_gain": 3.2782554626464844e-07,
+     "current_damping": 2.002343535423279e-06,
+     "current_limit": 0.0,
+     "torque_constant": 0.08202080711345758,
+     "armature": 0.08309375371230193,
+     "viscous_damping": 0.08321700286969697,
+     "dry_friction": 0.08575698184859695,
+     "gear_friction": 0.003350477228075162,
+     "stiction_friction": 0.0821777084239121
+    },
+    "lag": 4,
+    "true_lag": 4
+   },
+   "120s": {
+    "rel_err": {
+     "current_gain": 1.4901161193847656e-07,
+     "current_damping": 9.313225746154785e-07,
+     "current_limit": 0.0,
+     "torque_constant": 0.0795955350728953,
+     "armature": 0.07420144876330574,
+     "viscous_damping": 0.07847129026610472,
+     "dry_friction": 0.08120173739427629,
+     "gear_friction": 0.004400981811461088,
+     "stiction_friction": 0.10125339686130305
+    },
+    "lag": 4,
+    "true_lag": 4
+   },
+   "180s": {
+    "rel_err": {
+     "current_gain": 1.1920928955078125e-07,
+     "current_damping": 7.450580596923828e-07,
+     "current_limit": 0.0,
+     "torque_constant": 0.08001015238584705,
+     "armature": 0.07418641427015826,
+     "viscous_damping": 0.08085814772033599,
+     "dry_friction": 0.07924263194926101,
+     "gear_friction": 0.003832579530779381,
+     "stiction_friction": 0.09961627561318383
+    },
+    "lag": 4,
+    "true_lag": 4
+   }
+  },
+  "simhand1_CLP": {
+   "15s": {
+    "rel_err": {
+     "current_gain": 1.4126300811767578e-05,
+     "current_damping": 7.557682693004608e-05,
+     "current_limit": 0.0,
+     "torque_constant": 0.06850961406906181,
+     "armature": 0.1011863635421385,
+     "viscous_damping": 0.07046680609912204,
+     "dry_friction": 0.16031537367127946,
+     "gear_friction": 0.10266218820687636,
+     "stiction_friction": 0.22121535857230668
+    },
+    "lag": 4,
+    "true_lag": 4
+   },
+   "30s": {
+    "rel_err": {
+     "current_gain": 5.424022674560547e-06,
+     "current_damping": 2.4329870939275577e-05,
+     "current_limit": 0.0,
+     "torque_constant": 0.05967834756505093,
+     "armature": 0.06109718677032516,
+     "viscous_damping": 0.05504960546155607,
+     "dry_friction": 0.10553672906171188,
+     "gear_friction": 0.059494544371544916,
+     "stiction_friction": 0.5774717923711823
+    },
+    "lag": 4,
+    "true_lag": 4
+   },
+   "60s": {
+    "rel_err": {
+     "current_gain": 2.9206275939941406e-06,
+     "current_damping": 1.5506520867347717e-05,
+     "current_limit": 0.0,
+     "torque_constant": 0.058655555582109914,
+     "armature": 0.08055007484473267,
+     "viscous_damping": 0.06083833153875748,
+     "dry_friction": 0.13770286448411326,
+     "gear_friction": 0.06500130434005427,
+     "stiction_friction": 0.1873929028440779
+    },
+    "lag": 4,
+    "true_lag": 4
+   },
+   "120s": {
+    "rel_err": {
+     "current_gain": 1.3113021850585938e-06,
+     "current_damping": 6.401911377927616e-06,
+     "current_limit": 0.0,
+     "torque_constant": 0.0895540473832421,
+     "armature": 0.11839340563668196,
+     "viscous_damping": 0.09152115034099631,
+     "dry_friction": 0.12233470378718074,
+     "gear_friction": 0.1585608325741737,
+     "stiction_friction": 0.6926543811661051
+    },
+    "lag": 4,
+    "true_lag": 4
+   },
+   "180s": {
+    "rel_err": {
+     "current_gain": 8.642673492431641e-07,
+     "current_damping": 3.980472683927372e-06,
+     "current_limit": 0.0,
+     "torque_constant": 0.13730122831340574,
+     "armature": 0.15698621802356688,
+     "viscous_damping": 0.1370194258835608,
+     "dry_friction": 0.29609048720591014,
+     "gear_friction": 0.1475289916679323,
+     "stiction_friction": 0.36501015752482746
+    },
+    "lag": 4,
+    "true_lag": 4
+   }
+  },
+  "simhand1_R": {
+   "15s": {
+    "rel_err": {
+     "current_gain": 1.5894571940104166e-07,
+     "current_damping": 5.432715018301171e-07,
+     "current_limit": 0.0,
+     "torque_constant": 0.7585266054597735,
+     "armature": 1.0,
+     "viscous_damping": 0.8690868651137109,
+     "dry_friction": 0.9843554868043106,
+     "gear_friction": 1.0,
+     "stiction_friction": 1.0
+    },
+    "lag": 4,
+    "true_lag": 4
+   },
+   "30s": {
+    "rel_err": {
+     "current_gain": 0.0,
+     "current_damping": 3.104408584942801e-08,
+     "current_limit": 0.0,
+     "torque_constant": 0.8933346118500975,
+     "armature": 1.0,
+     "viscous_damping": 0.9081575060685038,
+     "dry_friction": 0.9652748546357259,
+     "gear_friction": 1.0,
+     "stiction_friction": 0.9501718470182086
+    },
+    "lag": 4,
+    "true_lag": 4
+   },
+   "60s": {
+    "rel_err": {
+     "current_gain": 0.0,
+     "current_damping": 3.104408584942801e-08,
+     "current_limit": 0.0,
+     "torque_constant": 0.9279612117141235,
+     "armature": 1.0,
+     "viscous_damping": 0.9714214506233013,
+     "dry_friction": 0.9708892525188171,
+     "gear_friction": 1.0,
+     "stiction_friction": 0.9615629987626
+    },
+    "lag": 4,
+    "true_lag": 4
+   },
+   "120s": {
+    "rel_err": {
+     "current_gain": 0.0,
+     "current_damping": 2.2351741811588166e-08,
+     "current_limit": 0.0,
+     "torque_constant": 0.9307382645128499,
+     "armature": 1.0,
+     "viscous_damping": 0.9647439523704822,
+     "dry_friction": 0.9354804311291605,
+     "gear_friction": 1.0,
+     "stiction_friction": 1.0
+    },
+    "lag": 4,
+    "true_lag": 4
+   },
+   "180s": {
+    "rel_err": {
+     "current_gain": 0.0,
+     "current_damping": 2.2351741811588166e-08,
+     "current_limit": 0.0,
+     "torque_constant": 0.9310236416431343,
+     "armature": 1.0,
+     "viscous_damping": 0.9641499491772065,
+     "dry_friction": 0.8797561118694168,
+     "gear_friction": 1.0,
+     "stiction_friction": 1.0
+    },
+    "lag": 4,
+    "true_lag": 4
+   }
+  },
+  "simhand2_CL": {
+   "15s": {
+    "rel_err": {
+     "current_gain": 2.759695053100586e-05,
+     "current_damping": 0.0001769978553056717,
+     "current_limit": 0.0,
+     "torque_constant": 0.05120063854786789,
+     "armature": 0.05017540072899547,
+     "viscous_damping": 0.05173976956181835,
+     "dry_friction": 0.07740080357587947,
+     "gear_friction": 0.006280542427308716,
+     "stiction_friction": 0.11059884577553486
+    },
+    "lag": 5,
+    "true_lag": 5
+   },
+   "30s": {
+    "rel_err": {
+     "current_gain": 3.814697265625e-06,
+     "current_damping": 2.314336597919464e-05,
+     "current_limit": 0.0,
+     "torque_constant": 0.10195066010135057,
+     "armature": 0.11077958514088865,
+     "viscous_damping": 0.09957333054186561,
+     "dry_friction": 0.20671042892748787,
+     "gear_friction": 0.07335425426927004,
+     "stiction_friction": 0.7848959530546307
+    },
+    "lag": 5,
+    "true_lag": 5
+   },
+   "60s": {
+    "rel_err": {
+     "current_gain": 1.4901161193847656e-06,
+     "current_damping": 1.0570511221885681e-05,
+     "current_limit": 0.0,
+     "torque_constant": 0.06825363974196522,
+     "armature": 0.06219216078626716,
+     "viscous_damping": 0.06557414907384335,
+     "dry_friction": 0.08363092352000165,
+     "gear_friction": 0.013676046238451568,
+     "stiction_friction": 0.38962636259038164
+    },
+    "lag": 5,
+    "true_lag": 5
+   },
+   "120s": {
+    "rel_err": {
+     "current_gain": 7.748603820800781e-07,
+     "current_damping": 4.98257577419281e-06,
+     "current_limit": 0.0,
+     "torque_constant": 0.0608759779753609,
+     "armature": 0.05686221536797617,
+     "viscous_damping": 0.05889172230412852,
+     "dry_friction": 0.07664301084880099,
+     "gear_friction": 0.00974236626241452,
+     "stiction_friction": 0.10584878696251257
+    },
+    "lag": 5,
+    "true_lag": 5
+   },
+   "180s": {
+    "rel_err": {
+     "current_gain": 5.364418029785156e-07,
+     "current_damping": 3.3527612686157227e-06,
+     "current_limit": 0.0,
+     "torque_constant": 0.05213893186960776,
+     "armature": 0.05123243612721427,
+     "viscous_damping": 0.05218713476188554,
+     "dry_friction": 0.052008201959309316,
+     "gear_friction": 0.00819958398400085,
+     "stiction_friction": 0.09143759263270884
+    },
+    "lag": 5,
+    "true_lag": 5
+   }
+  },
+  "simhand2_CLP": {
+   "15s": {
+    "rel_err": {
+     "current_gain": 0.0002511739730834961,
+     "current_damping": 0.0015957970172167033,
+     "current_limit": 0.0,
+     "torque_constant": 0.06179943339589983,
+     "armature": 0.05904666706595786,
+     "viscous_damping": 0.06083426542371137,
+     "dry_friction": 0.09231173264981649,
+     "gear_friction": 0.016807948993931503,
+     "stiction_friction": 0.13547288741273383
+    },
+    "lag": 5,
+    "true_lag": 5
+   },
+   "30s": {
+    "rel_err": {
+     "current_gain": 8.535385131835938e-05,
+     "current_damping": 0.0005286410450935572,
+     "current_limit": 0.0,
+     "torque_constant": 0.07585963548184177,
+     "armature": 0.07714668578252662,
+     "viscous_damping": 0.07799728434631584,
+     "dry_friction": 0.16392822714135996,
+     "gear_friction": 0.09619432016973829,
+     "stiction_friction": 0.7370875724927084
+    },
+    "lag": 5,
+    "true_lag": 5
+   },
+   "60s": {
+    "rel_err": {
+     "current_gain": 1.895427703857422e-05,
+     "current_damping": 0.00011955760419370826,
+     "current_limit": 0.0,
+     "torque_constant": 0.07404897527670498,
+     "armature": 0.06073959570099929,
+     "viscous_damping": 0.07547070263765537,
+     "dry_friction": 0.12019442939028724,
+     "gear_friction": 0.016934116101725176,
+     "stiction_friction": 0.2718698776286821
+    },
+    "lag": 5,
+    "true_lag": 5
+   },
+   "120s": {
+    "rel_err": {
+     "current_gain": 6.109476089477539e-06,
+     "current_damping": 3.820657730104621e-05,
+     "current_limit": 0.0,
+     "torque_constant": 0.08095377962587619,
+     "armature": 0.08816765918351029,
+     "viscous_damping": 0.08448172355757305,
+     "dry_friction": 0.13637631937966765,
+     "gear_friction": 0.06583818922073999,
+     "stiction_friction": 0.2581374626806322
+    },
+    "lag": 5,
+    "true_lag": 5
+   },
+   "180s": {
+    "rel_err": {
+     "current_gain": 4.976987838745117e-06,
+     "current_damping": 3.08956950903147e-05,
+     "current_limit": 0.0,
+     "torque_constant": 0.08381429584276323,
+     "armature": 0.0839860670755602,
+     "viscous_damping": 0.08642532587023308,
+     "dry_friction": 0.1458747132213261,
+     "gear_friction": 0.044138943923043704,
+     "stiction_friction": 0.2292879457113135
+    },
+    "lag": 5,
+    "true_lag": 5
+   }
+  },
+  "simhand2_R": {
+   "15s": {
+    "rel_err": {
+     "current_gain": 4.172325134277344e-07,
+     "current_damping": 7.038377225401099e-05,
+     "current_limit": 0.0,
+     "torque_constant": 0.28183142784845505,
+     "armature": 0.6013121361431699,
+     "viscous_damping": 0.4263253598327137,
+     "dry_friction": 0.5737602156505162,
+     "gear_friction": 0.5663568789445953,
+     "stiction_friction": 1.0
+    },
+    "lag": 5,
+    "true_lag": 5
+   },
+   "30s": {
+    "rel_err": {
+     "current_gain": 0.0,
+     "current_damping": 4.6566128730773926e-08,
+     "current_limit": 0.0,
+     "torque_constant": 0.7390681683135829,
+     "armature": 1.0,
+     "viscous_damping": 0.7901211053899357,
+     "dry_friction": 0.9483810740531757,
+     "gear_friction": 0.8299426364534093,
+     "stiction_friction": 0.9171940828661864
+    },
+    "lag": 5,
+    "true_lag": 5
+   },
+   "60s": {
+    "rel_err": {
+     "current_gain": 0.0,
+     "current_damping": 2.2351741811588166e-08,
+     "current_limit": 0.0,
+     "torque_constant": 0.8844725089251722,
+     "armature": 1.0,
+     "viscous_damping": 0.9182907093660608,
+     "dry_friction": 0.9779536686447917,
+     "gear_friction": 1.0,
+     "stiction_friction": 1.0
+    },
+    "lag": 5,
+    "true_lag": 5
+   },
+   "120s": {
+    "rel_err": {
+     "current_gain": 0.0,
+     "current_damping": 2.2351741811588166e-08,
+     "current_limit": 0.0,
+     "torque_constant": 0.9291684642917981,
+     "armature": 1.0,
+     "viscous_damping": 0.9666391905352274,
+     "dry_friction": 0.9741934421578181,
+     "gear_friction": 1.0,
+     "stiction_friction": 1.0
+    },
+    "lag": 5,
+    "true_lag": 5
+   },
+   "180s": {
+    "rel_err": {
+     "current_gain": 0.0,
+     "current_damping": 2.2351741811588166e-08,
+     "current_limit": 0.0,
+     "torque_constant": 0.9288773401224701,
+     "armature": 1.0,
+     "viscous_damping": 0.9406195910202695,
+     "dry_friction": 0.9754780918241939,
+     "gear_friction": 1.0,
+     "stiction_friction": 1.0
+    },
+    "lag": 5,
+    "true_lag": 5
+   }
+  }
+ },
+ "heldout": {
+  "simhand0": {
+   "TRUE": {
+    "free_0.5s_mrad": 2.139474730938673,
+    "squeeze_50ms_mrad": 11.02772168815136
+   },
+   "N0": {
+    "free_0.5s_mrad": 78.5459503531456,
+    "squeeze_50ms_mrad": 17.70705170929432
+   },
+   "GEAR": {
+    "free_0.5s_mrad": 11.827947571873665,
+    "squeeze_50ms_mrad": 13.868344016373158
+   },
+   "CL": {
+    "free_0.5s_mrad": 1.4954867074266076,
+    "squeeze_50ms_mrad": 10.956845246255398
+   },
+   "CLP": {
+    "free_0.5s_mrad": 2.311365446075797,
+    "squeeze_50ms_mrad": 10.984009131789207
+   },
+   "R": {
+    "free_0.5s_mrad": 252.41616368293762,
+    "squeeze_50ms_mrad": 118.41246485710144
+   }
+  },
+  "simhand1": {
+   "TRUE": {
+    "free_0.5s_mrad": 2.6721765752881765,
+    "squeeze_50ms_mrad": 7.525763474404812
+   },
+   "N0": {
+    "free_0.5s_mrad": 81.11701160669327,
+    "squeeze_50ms_mrad": 17.889324575662613
+   },
+   "GEAR": {
+    "free_0.5s_mrad": 20.243937149643898,
+    "squeeze_50ms_mrad": 11.355673894286156
+   },
+   "CL": {
+    "free_0.5s_mrad": 1.4934367500245571,
+    "squeeze_50ms_mrad": 7.530682720243931
+   },
+   "CLP": {
+    "free_0.5s_mrad": 5.187003873288631,
+    "squeeze_50ms_mrad": 8.308833464980125
+   },
+   "R": {
+    "free_0.5s_mrad": 230.58117926120758,
+    "squeeze_50ms_mrad": 173.89310896396637
+   }
+  },
+  "simhand2": {
+   "TRUE": {
+    "free_0.5s_mrad": 1.7347803805023432,
+    "squeeze_50ms_mrad": 8.527924306690693
+   },
+   "N0": {
+    "free_0.5s_mrad": 79.65176552534103,
+    "squeeze_50ms_mrad": 17.841335386037827
+   },
+   "GEAR": {
+    "free_0.5s_mrad": 16.201471909880638,
+    "squeeze_50ms_mrad": 11.981855146586895
+   },
+   "CL": {
+    "free_0.5s_mrad": 1.2648041592910886,
+    "squeeze_50ms_mrad": 8.631990291178226
+   },
+   "CLP": {
+    "free_0.5s_mrad": 3.2343952916562557,
+    "squeeze_50ms_mrad": 9.158979170024395
+   },
+   "R": {
+    "free_0.5s_mrad": 249.43406879901886,
+    "squeeze_50ms_mrad": 140.93700051307678
+   }
+  }
+ },
+ "checks": {
+  "H1": {
+   "param_part_60s_all_envs": false,
+   "per_env": {
+    "simhand0_CL": true,
+    "simhand0_CLP": true,
+    "simhand0_R": false,
+    "simhand1_CL": true,
+    "simhand1_CLP": true,
+    "simhand1_R": false,
+    "simhand2_CL": true,
+    "simhand2_CLP": true,
+    "simhand2_R": false
+   },
+   "heldout_free_le_1.5x_TRUE_last_round": false
+  },
+  "H2": {
+   "simhand0": {
+    "CLP_mu_Kt_within_15pct": true,
+    "CL_mu_off_gt_30pct": false,
+    "R_mu_off_gt_30pct": true,
+    "CLP_squeeze_le_0.5x_CL": false
+   },
+   "simhand2": {
+    "CLP_mu_Kt_within_15pct": true,
+    "CL_mu_off_gt_30pct": false,
+    "R_mu_off_gt_30pct": true,
+    "CLP_squeeze_le_0.5x_CL": false
+   },
+   "simhand1": {
+    "CLP_mu_Kt_within_15pct": true,
+    "CL_mu_off_gt_30pct": false,
+    "R_mu_off_gt_30pct": true,
+    "CLP_squeeze_le_0.5x_CL": false
+   }
+  }
+ },
+ "deviation": "H2's pad-force prediction error is scored as the 50 ms squeeze open-loop joint error"
+}

@@ -1,0 +1,275 @@
+{
+ "envs": [
+  "simhand0_CL",
+  "simhand0_CLP",
+  "simhand0_R",
+  "simhand1_CL",
+  "simhand1_CLP",
+  "simhand1_R",
+  "simhand2_CL",
+  "simhand2_CLP",
+  "simhand2_R"
+ ],
+ "rounds": [
+  {
+   "seconds": 15,
+   "sim_and_design_s": 25.880393505096436,
+   "screen_pass_mean": 11.261904761904763,
+   "fits": {
+    "simhand0_CL": {
+     "fit_s": 0.2653844356536865,
+     "lag": 2,
+     "current_rms_mA": 2.0875925613692976
+    },
+    "simhand0_CLP": {
+     "fit_s": 0.25640177726745605,
+     "lag": 2,
+     "current_rms_mA": 3.3003219754189663
+    },
+    "simhand0_R": {
+     "fit_s": 0.23624157905578613,
+     "lag": 2,
+     "current_rms_mA": 1.6014234105990783
+    },
+    "simhand1_CL": {
+     "fit_s": 0.2872288227081299,
+     "lag": 4,
+     "current_rms_mA": 2.8630112044536196
+    },
+    "simhand1_CLP": {
+     "fit_s": 0.2727010250091553,
+     "lag": 4,
+     "current_rms_mA": 3.806335881860707
+    },
+    "simhand1_R": {
+     "fit_s": 0.28784823417663574,
+     "lag": 4,
+     "current_rms_mA": 3.6337990812376417
+    },
+    "simhand2_CL": {
+     "fit_s": 0.25792384147644043,
+     "lag": 5,
+     "current_rms_mA": 2.541200252229623
+    },
+    "simhand2_CLP": {
+     "fit_s": 0.27847909927368164,
+     "lag": 5,
+     "current_rms_mA": 2.6849152678943833
+    },
+    "simhand2_R": {
+     "fit_s": 0.2734642028808594,
+     "lag": 5,
+     "current_rms_mA": 1.8316140561070642
+    }
+   }
+  },
+  {
+   "seconds": 30,
+   "sim_and_design_s": 24.283068656921387,
+   "screen_pass_mean": 8.846153846153847,
+   "fits": {
+    "simhand0_CL": {
+     "fit_s": 0.4555850028991699,
+     "lag": 2,
+     "current_rms_mA": 1.5129525629850835
+    },
+    "simhand0_CLP": {
+     "fit_s": 0.43689775466918945,
+     "lag": 2,
+     "current_rms_mA": 2.3638301744612864
+    },
+    "simhand0_R": {
+     "fit_s": 0.40177273750305176,
+     "lag": 2,
+     "current_rms_mA": 1.1426911874391574
+    },
+    "simhand1_CL": {
+     "fit_s": 0.4030888080596924,
+     "lag": 4,
+     "current_rms_mA": 2.093620166270127
+    },
+    "simhand1_CLP": {
+     "fit_s": 0.4053211212158203,
+     "lag": 4,
+     "current_rms_mA": 2.710784873376594
+    },
+    "simhand1_R": {
+     "fit_s": 0.44377589225769043,
+     "lag": 4,
+     "current_rms_mA": 2.596126705754282
+    },
+    "simhand2_CL": {
+     "fit_s": 0.4455444812774658,
+     "lag": 5,
+     "current_rms_mA": 1.828162788989278
+    },
+    "simhand2_CLP": {
+     "fit_s": 0.460848331451416,
+     "lag": 5,
+     "current_rms_mA": 1.9219926037976047
+    },
+    "simhand2_R": {
+     "fit_s": 0.4139378070831299,
+     "lag": 5,
+     "current_rms_mA": 1.4375755529794976
+    }
+   }
+  },
+  {
+   "seconds": 60,
+   "sim_and_design_s": 56.220014810562134,
+   "screen_pass_mean": 9.54320987654321,
+   "fits": {
+    "simhand0_CL": {
+     "fit_s": 0.9056704044342041,
+     "lag": 2,
+     "current_rms_mA": 1.07578677438689
+    },
+    "simhand0_CLP": {
+     "fit_s": 0.9435720443725586,
+     "lag": 2,
+     "current_rms_mA": 1.6756670103021434
+    },
+    "simhand0_R": {
+     "fit_s": 0.9518165588378906,
+     "lag": 2,
+     "current_rms_mA": 0.8088842945809388
+    },
+    "simhand1_CL": {
+     "fit_s": 0.8730604648590088,
+     "lag": 4,
+     "current_rms_mA": 1.4955700291366374
+    },
+    "simhand1_CLP": {
+     "fit_s": 0.8755707740783691,
+     "lag": 4,
+     "current_rms_mA": 1.9289470405718778
+    },
+    "simhand1_R": {
+     "fit_s": 0.8744263648986816,
+     "lag": 4,
+     "current_rms_mA": 1.8383056672777227
+    },
+    "simhand2_CL": {
+     "fit_s": 0.8588130474090576,
+     "lag": 5,
+     "current_rms_mA": 1.298469492488451
+    },
+    "simhand2_CLP": {
+     "fit_s": 0.8985710144042969,
+     "lag": 5,
+     "current_rms_mA": 1.373907883687804
+    },
+    "simhand2_R": {
+     "fit_s": 0.8523290157318115,
+     "lag": 5,
+     "current_rms_mA": 1.050964641419654
+    }
+   }
+  },
+  {
+   "seconds": 120,
+   "sim_and_design_s": 105.12389707565308,
+   "screen_pass_mean": 9.924528301886792,
+   "fits": {
+    "simhand0_CL": {
+     "fit_s": 1.63330078125,
+     "lag": 2,
+     "current_rms_mA": 0.7639477689305529
+    },
+    "simhand0_CLP": {
+     "fit_s": 1.5072438716888428,
+     "lag": 2,
+     "current_rms_mA": 1.1864139833975906
+    },
+    "simhand0_R": {
+     "fit_s": 1.5574545860290527,
+     "lag": 2,
+     "current_rms_mA": 0.5730811362897724
+    },
+    "simhand1_CL": {
+     "fit_s": 1.5204756259918213,
+     "lag": 4,
+     "current_rms_mA": 1.062366000270095
+    },
+    "simhand1_CLP": {
+     "fit_s": 1.6652781963348389,
+     "lag": 4,
+     "current_rms_mA": 1.3661047604115981
+    },
+    "simhand1_R": {
+     "fit_s": 1.6779041290283203,
+     "lag": 4,
+     "current_rms_mA": 1.3022365395302746
+    },
+    "simhand2_CL": {
+     "fit_s": 1.5966036319732666,
+     "lag": 5,
+     "current_rms_mA": 0.919757971197652
+    },
+    "simhand2_CLP": {
+     "fit_s": 1.520056962966919,
+     "lag": 5,
+     "current_rms_mA": 0.9754240732961069
+    },
+    "simhand2_R": {
+     "fit_s": 1.5135078430175781,
+     "lag": 5,
+     "current_rms_mA": 0.7454763689274193
+    }
+   }
+  },
+  {
+   "seconds": 180,
+   "sim_and_design_s": 107.21644830703735,
+   "screen_pass_mean": 10.440251572327044,
+   "fits": {
+    "simhand0_CL": {
+     "fit_s": 7.650078058242798,
+     "lag": 2,
+     "current_rms_mA": 0.6242586337993619
+    },
+    "simhand0_CLP": {
+     "fit_s": 8.082653284072876,
+     "lag": 2,
+     "current_rms_mA": 0.9692488980427701
+    },
+    "simhand0_R": {
+     "fit_s": 8.14613389968872,
+     "lag": 2,
+     "current_rms_mA": 0.46859788734605023
+    },
+    "simhand1_CL": {
+     "fit_s": 8.98218035697937,
+     "lag": 4,
+     "current_rms_mA": 0.8684996388369157
+    },
+    "simhand1_CLP": {
+     "fit_s": 7.914976358413696,
+     "lag": 4,
+     "current_rms_mA": 1.1164111165042414
+    },
+    "simhand1_R": {
+     "fit_s": 9.00534200668335,
+     "lag": 4,
+     "current_rms_mA": 1.0636212191425676
+    },
+    "simhand2_CL": {
+     "fit_s": 7.099403381347656,
+     "lag": 5,
+     "current_rms_mA": 0.7516999378604037
+    },
+    "simhand2_CLP": {
+     "fit_s": 7.865140914916992,
+     "lag": 5,
+     "current_rms_mA": 0.7974720607372568
+    },
+    "simhand2_R": {
+     "fit_s": 10.796452760696411,
+     "lag": 5,
+     "current_rms_mA": 0.6091067037899432
+    }
+   }
+  }
+ ]
+}
