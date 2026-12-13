@@ -1,0 +1,66 @@
+{
+  "gesture": "Open \u2192 Point",
+  "fit_sha256": "c68b37d95acf55d6474463474f048c3ac4253e2079ad2768c8c9eb35fc7d4dfd",
+  "calibration_sha256": "e20ce199708c1cb9bcf201ea7b14f199dab69f4f515ba02f91f13629a0079bb5",
+  "sigma": 150,
+  "nominal_period_ms": 50.0,
+  "delays_ms": {
+    "without_delay": 0.0,
+    "with_delay": 85.90375632047653
+  },
+  "mode": "archived_physical",
+  "source": "harisankar/step_6/runs/physical_20261208_145356_545454/trial_01/cem_mpc/transition_01/trace.npz",
+  "measured_start_deg": [
+    9.89245986959231,
+    1.1344564794382785,
+    2.6951935207512454,
+    2.863643115798198,
+    2.863643115798198,
+    3.0320927108451508
+  ],
+  "target_deg": [
+    29.93613566325604,
+    33.35044101990381,
+    0.5895736048624497,
+    80.01355559824584,
+    80.01355559824584,
+    80.01355559824584
+  ],
+  "note": "Both predictions use the same physical CEM-MPC command stream from Step 6.",
+  "trial": {
+    "status": "replayed",
+    "samples": 56,
+    "final_goal_rmse_deg": 0.565138693952145,
+    "settle_s": null,
+    "settled_peak_to_peak_deg": null,
+    "period_median_ms": 67.41637497907504,
+    "peak_tared_force_g": 141.6,
+    "onset": null,
+    "prediction": {
+      "without_delay": {
+        "one_step": {
+          "windows": 53,
+          "median_window_mae_deg": 0.36184150202490367,
+          "rmse_deg": 0.5694749223677729
+        },
+        "horizon_0_6_s": {
+          "windows": 41,
+          "median_window_mae_deg": 0.5697085005202103,
+          "rmse_deg": 1.037770580107873
+        }
+      },
+      "with_delay": {
+        "one_step": {
+          "windows": 53,
+          "median_window_mae_deg": 0.32167183978649755,
+          "rmse_deg": 0.513329284174149
+        },
+        "horizon_0_6_s": {
+          "windows": 41,
+          "median_window_mae_deg": 0.5433213989077702,
+          "rmse_deg": 0.9314048839633927
+        }
+      }
+    }
+  }
+}

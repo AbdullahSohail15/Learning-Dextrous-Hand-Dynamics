@@ -1,0 +1,49 @@
+{
+  "status": "complete",
+  "controller": "full",
+  "trial": 1,
+  "mode": "physical",
+  "transitions": [
+    {
+      "name": "Victory",
+      "start_index": 0,
+      "goal_deg": [
+        37.84615328897058,
+        30.767834821129068,
+        2.610968723227769,
+        2.7794183182747214,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "status": "complete",
+      "hold_start_index": 39,
+      "end_index": 47,
+      "final_rmse_deg": 0.4684899594152454,
+      "elapsed_s": 4.7349018339882605,
+      "time_to_2_s": 4.1590147920069285,
+      "min_clearance_mm": 14.021095275878906,
+      "min_hold_clearance_mm": 14.021095275878906
+    }
+  ],
+  "events": [
+    {
+      "kind": "rrt",
+      "reason": "initial",
+      "tick": 0,
+      "solved": true,
+      "straight": true,
+      "planning_s": 0.037439823150634766,
+      "transition": 0
+    }
+  ],
+  "mujoco_contact_substeps": null,
+  "global_replans": 0,
+  "fallback_holds": 0,
+  "adjusted_commands": 0,
+  "time_s": 4.7349018339882605,
+  "final_rmse_deg": 0.4684899594152454,
+  "min_clearance_mm": 14.021095275878906,
+  "min_hold_clearance_mm": 14.021095275878906,
+  "peak_force_g": 140.3,
+  "median_sample_interval_s": 0.09596131250145845
+}

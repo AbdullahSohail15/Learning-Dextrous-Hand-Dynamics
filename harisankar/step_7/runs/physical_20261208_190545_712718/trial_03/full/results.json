@@ -1,0 +1,108 @@
+{
+  "status": "complete",
+  "controller": "full",
+  "trial": 3,
+  "mode": "physical",
+  "transitions": [
+    {
+      "name": "Open \u2192 Point",
+      "start_index": 0,
+      "goal_deg": [
+        26.82955025237914,
+        29.942775563355774,
+        0.5895735826643349,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "status": "complete",
+      "hold_start_index": 40,
+      "end_index": 48,
+      "final_rmse_deg": 0.4494347983239228,
+      "elapsed_s": 4.894829624972772,
+      "time_to_2_s": 4.318997291964479,
+      "min_clearance_mm": 13.927064895629883,
+      "min_hold_clearance_mm": 13.927064895629883
+    },
+    {
+      "name": "Point \u2192 Thumbs Up",
+      "start_index": 48,
+      "goal_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "status": "complete",
+      "hold_start_index": 87,
+      "end_index": 98,
+      "final_rmse_deg": 0.495724761637133,
+      "elapsed_s": 4.958779166976456,
+      "time_to_2_s": 4.143007833976299,
+      "min_clearance_mm": 13.93771743774414,
+      "min_hold_clearance_mm": 14.456043243408203
+    },
+    {
+      "name": "Thumbs Up \u2192 Open",
+      "start_index": 98,
+      "goal_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        2.610968723227769,
+        2.7794183182747214,
+        2.7794183182747214,
+        2.863643115798198
+      ],
+      "status": "complete",
+      "hold_start_index": 140,
+      "end_index": 148,
+      "final_rmse_deg": 0.5403733590954177,
+      "elapsed_s": 5.166802584019024,
+      "time_to_2_s": 4.590946292039007,
+      "min_clearance_mm": 14.456043243408203,
+      "min_hold_clearance_mm": 42.034542083740234
+    }
+  ],
+  "events": [
+    {
+      "kind": "rrt",
+      "reason": "initial",
+      "tick": 0,
+      "solved": true,
+      "straight": true,
+      "planning_s": 0.04297208786010742,
+      "transition": 0
+    },
+    {
+      "kind": "rrt",
+      "reason": "initial",
+      "tick": 0,
+      "solved": true,
+      "straight": true,
+      "planning_s": 0.032765865325927734,
+      "transition": 1
+    },
+    {
+      "kind": "rrt",
+      "reason": "initial",
+      "tick": 0,
+      "solved": true,
+      "straight": true,
+      "planning_s": 0.0476689338684082,
+      "transition": 2
+    }
+  ],
+  "mujoco_contact_substeps": null,
+  "global_replans": 0,
+  "fallback_holds": 0,
+  "adjusted_commands": 0,
+  "time_s": 15.180585291993339,
+  "final_rmse_deg": 0.5403733590954177,
+  "min_clearance_mm": 13.927064895629883,
+  "min_hold_clearance_mm": 13.927064895629883,
+  "peak_force_g": 181.0,
+  "median_sample_interval_s": 0.09593483299249783,
+  "post_sequence_hold_clearance_mm": 42.36471652984619
+}

@@ -1,0 +1,59 @@
+{
+  "status": "complete",
+  "controller": "full",
+  "trial": 1,
+  "mode": "physical",
+  "transitions": [
+    {
+      "name": "Tripod",
+      "start_index": 0,
+      "goal_deg": [
+        52.23518582655939,
+        11.825849361417205,
+        46.323638637912026,
+        46.323638637912026,
+        2.7794183182747214,
+        2.863643115798198
+      ],
+      "status": "complete",
+      "hold_start_index": 22,
+      "end_index": 30,
+      "final_rmse_deg": 0.4957247616371324,
+      "elapsed_s": 3.087304958025925,
+      "time_to_2_s": 2.5114090419956483,
+      "min_clearance_mm": 13.909852981567383,
+      "min_hold_clearance_mm": 13.909852981567383
+    }
+  ],
+  "events": [
+    {
+      "kind": "rrt",
+      "reason": "initial",
+      "tick": 0,
+      "solved": true,
+      "straight": true,
+      "planning_s": 0.025017738342285156,
+      "transition": 0
+    }
+  ],
+  "mujoco_contact_substeps": null,
+  "global_replans": 0,
+  "fallback_holds": 0,
+  "adjusted_commands": 0,
+  "time_s": 3.087304958025925,
+  "final_rmse_deg": 0.4957247616371324,
+  "min_clearance_mm": 13.909852981567383,
+  "min_hold_clearance_mm": 13.909852981567383,
+  "peak_force_g": 70.9,
+  "median_sample_interval_s": 0.09598012495553121,
+  "measured_start_deg": [
+    9.967402747392251,
+    1.2032114175860529,
+    2.6951935207512454,
+    2.9478679133216747,
+    2.863643115798198,
+    3.0320927108451508
+  ],
+  "post_hold_clearance_mm": 14.656473882496357,
+  "post_hold_rmse_deg": 0.964625575927177
+}

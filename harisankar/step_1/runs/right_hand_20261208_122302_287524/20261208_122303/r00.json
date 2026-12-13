@@ -1,0 +1,280 @@
+{
+ "args": {
+  "at_bench": true,
+  "port": "/dev/cu.usbserial-ADAPTER",
+  "fake": false,
+  "sigma": 150,
+  "force_set": 200,
+  "output": "harisankar/step_1/runs/right_hand_20261208_122302_287524",
+  "write_map": "harisankar/step_1/runs/right_hand_20261208_122302_287524/servo_map_measured.json"
+ },
+ "servos": {
+  "index_proximal_joint": {
+   "open": {
+    "raw_target": 1000,
+    "raw_reached": 998.0,
+    "blocked": false,
+    "seconds": 0.68,
+    "speed_raw_per_s": null,
+    "max_force_g": 7.799999999999997
+   },
+   "back_from_open": {
+    "raw_target": 996.0,
+    "raw_reached": 992.0,
+    "blocked": false,
+    "seconds": 0.54,
+    "speed_raw_per_s": null,
+    "max_force_g": 10.799999999999997
+   },
+   "closed": {
+    "raw_target": 0,
+    "raw_reached": 1.0,
+    "blocked": false,
+    "seconds": 4.58,
+    "speed_raw_per_s": 255.47597786886354,
+    "max_force_g": 180.8
+   },
+   "back_from_closed": {
+    "raw_target": 996.0,
+    "raw_reached": 992.0,
+    "blocked": false,
+    "seconds": 4.62,
+    "speed_raw_per_s": 248.1133311867568,
+    "max_force_g": 172.8
+   }
+  },
+  "middle_proximal_joint": {
+   "open": {
+    "raw_target": 1000,
+    "raw_reached": 996.0,
+    "blocked": false,
+    "seconds": 0.55,
+    "speed_raw_per_s": null,
+    "max_force_g": 2.5999999999999996
+   },
+   "back_from_open": {
+    "raw_target": 999.0,
+    "raw_reached": 995.0,
+    "blocked": false,
+    "seconds": 0.51,
+    "speed_raw_per_s": null,
+    "max_force_g": 2.5999999999999996
+   },
+   "closed": {
+    "raw_target": 0,
+    "raw_reached": 0.0,
+    "blocked": false,
+    "seconds": 4.49,
+    "speed_raw_per_s": 260.4123111744297,
+    "max_force_g": 123.4
+   },
+   "back_from_closed": {
+    "raw_target": 999.0,
+    "raw_reached": 995.0,
+    "blocked": false,
+    "seconds": 4.63,
+    "speed_raw_per_s": 252.46918477799247,
+    "max_force_g": 118.4
+   }
+  },
+  "ring_proximal_joint": {
+   "open": {
+    "raw_target": 1000,
+    "raw_reached": 996.0,
+    "blocked": false,
+    "seconds": 0.52,
+    "speed_raw_per_s": null,
+    "max_force_g": 3.0
+   },
+   "back_from_open": {
+    "raw_target": 999.0,
+    "raw_reached": 994.0,
+    "blocked": false,
+    "seconds": 0.54,
+    "speed_raw_per_s": null,
+    "max_force_g": 2.0
+   },
+   "closed": {
+    "raw_target": 0,
+    "raw_reached": 0.0,
+    "blocked": false,
+    "seconds": 4.57,
+    "speed_raw_per_s": 251.76731323815,
+    "max_force_g": 184.0
+   },
+   "back_from_closed": {
+    "raw_target": 999.0,
+    "raw_reached": 995.0,
+    "blocked": false,
+    "seconds": 4.71,
+    "speed_raw_per_s": 245.70231815906828,
+    "max_force_g": 181.0
+   }
+  },
+  "pinky_proximal_joint": {
+   "open": {
+    "raw_target": 1000,
+    "raw_reached": 995.0,
+    "blocked": false,
+    "seconds": 0.68,
+    "speed_raw_per_s": null,
+    "max_force_g": 14.0
+   },
+   "back_from_open": {
+    "raw_target": 997.0,
+    "raw_reached": 993.0,
+    "blocked": false,
+    "seconds": 0.54,
+    "speed_raw_per_s": null,
+    "max_force_g": 3.0
+   },
+   "closed": {
+    "raw_target": 0,
+    "raw_reached": 0.0,
+    "blocked": false,
+    "seconds": 4.58,
+    "speed_raw_per_s": 249.39017331326946,
+    "max_force_g": 136.0
+   },
+   "back_from_closed": {
+    "raw_target": 997.0,
+    "raw_reached": 994.0,
+    "blocked": false,
+    "seconds": 4.62,
+    "speed_raw_per_s": 251.62597458120706,
+    "max_force_g": 131.0
+   }
+  },
+  "thumb_proximal_pitch_joint": {
+   "open": {
+    "raw_target": 1000,
+    "raw_reached": 1000.0,
+    "blocked": false,
+    "seconds": 0.54,
+    "speed_raw_per_s": null,
+    "max_force_g": 0.0
+   },
+   "back_from_open": {
+    "raw_target": 1000.0,
+    "raw_reached": 1000.0,
+    "blocked": false,
+    "seconds": 0.51,
+    "speed_raw_per_s": null,
+    "max_force_g": 1.0
+   },
+   "closed": {
+    "raw_target": 0,
+    "raw_reached": 0.0,
+    "blocked": false,
+    "seconds": 4.33,
+    "speed_raw_per_s": 264.9391404939947,
+    "max_force_g": 50.0
+   },
+   "back_from_closed": {
+    "raw_target": 1000.0,
+    "raw_reached": 998.0,
+    "blocked": false,
+    "seconds": 4.39,
+    "speed_raw_per_s": 269.7305810035392,
+    "max_force_g": 45.0
+   }
+  },
+  "thumb_proximal_yaw_joint": {
+   "open": {
+    "raw_target": 1000,
+    "raw_reached": 969.0,
+    "blocked": false,
+    "seconds": 0.78,
+    "speed_raw_per_s": null,
+    "max_force_g": 8.099999999999994
+   },
+   "back_from_open": {
+    "raw_target": 985.0,
+    "raw_reached": 954.0,
+    "blocked": false,
+    "seconds": 0.51,
+    "speed_raw_per_s": null,
+    "max_force_g": 3.9000000000000057
+   },
+   "closed": {
+    "raw_target": 0,
+    "raw_reached": 0.0,
+    "blocked": false,
+    "seconds": 3.96,
+    "speed_raw_per_s": 333.3254072732758,
+    "max_force_g": 24.900000000000006
+   },
+   "back_from_closed": {
+    "raw_target": 985.0,
+    "raw_reached": 953.0,
+    "blocked": false,
+    "seconds": 4.07,
+    "speed_raw_per_s": 327.92712511891506,
+    "max_force_g": 12.900000000000006
+   }
+  }
+ },
+ "timing_hold": {
+  "steps": 200,
+  "period_ms_median": 50.19808397628367,
+  "period_ms_p95": 56.43559579621069,
+  "period_ms_max": 65.65962499007583,
+  "io_ms_median": 35.84366699215025,
+  "io_ms_p95": 56.358666953747154
+ },
+ "timing_moves": {
+  "steps": 1419,
+  "period_ms_median": 50.34185398835689,
+  "period_ms_p95": 58.5928794491337,
+  "period_ms_max": 320.50579198403284,
+  "io_ms_median": 37.019292009063065,
+  "io_ms_p95": 56.308682734379545
+ },
+ "servo_map": {
+  "note": "experiment 05 R0: linear servo map, raw 1000 = URDF lower limit (open), raw 0 = upper limit (closed); model order thumb_proximal_yaw_joint,thumb_proximal_pitch_joint,index_proximal_joint,middle_proximal_joint,ring_proximal_joint,pinky_proximal_joint",
+  "raw_open": [
+   1000.0,
+   1000.0,
+   1000.0,
+   1000.0,
+   1000.0,
+   1000.0
+  ],
+  "raw_closed": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "raw_reach_min": [
+   5.0,
+   5.0,
+   6.0,
+   5.0,
+   5.0,
+   5.0
+  ],
+  "raw_reach_max": [
+   964.0,
+   995.0,
+   993.0,
+   991.0,
+   991.0,
+   990.0
+  ],
+  "measured_speed_raw_per_s_at_sigma": {
+   "sigma": 150,
+   "speeds": [
+    333.3254072732758,
+    264.9391404939947,
+    255.47597786886354,
+    260.4123111744297,
+    251.76731323815,
+    249.39017331326946
+   ]
+  },
+  "r00_run": "harisankar/step_1/runs/right_hand_20261208_122302_287524/20261208_122303"
+ }
+}

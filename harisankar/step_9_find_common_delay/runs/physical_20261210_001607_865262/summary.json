@@ -1,0 +1,45 @@
+{
+  "gesture": "Open \u2192 Point",
+  "fit_sha256": "c68b37d95acf55d6474463474f048c3ac4253e2079ad2768c8c9eb35fc7d4dfd",
+  "calibration_sha256": "e20ce199708c1cb9bcf201ea7b14f199dab69f4f515ba02f91f13629a0079bb5",
+  "start_raw": [
+    966,
+    967,
+    967,
+    969,
+    966,
+    884
+  ],
+  "target_raw": [
+    50,
+    50,
+    50,
+    969,
+    129,
+    642
+  ],
+  "sigma": 150,
+  "nominal_period_ms": 50.0,
+  "delays_ms": {
+    "without_delay": 0.0,
+    "with_delay": 85.90375632047653
+  },
+  "mode": "physical",
+  "status": "stopped before arming",
+  "faults": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "temperature_bytes": [
+    30,
+    238,
+    28,
+    28,
+    28,
+    30
+  ]
+}

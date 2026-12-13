@@ -1,0 +1,49 @@
+{
+  "status": "complete",
+  "controller": "direct",
+  "trial": 1,
+  "mode": "physical",
+  "transitions": [
+    {
+      "name": "Rock",
+      "start_index": 0,
+      "goal_deg": [
+        29.37760809757716,
+        29.08333883650859,
+        2.610968723227769,
+        80.0135576473026,
+        80.0135576473026,
+        2.863643115798198
+      ],
+      "status": "complete",
+      "hold_start_index": 36,
+      "end_index": 44,
+      "final_rmse_deg": 0.47971196237920094,
+      "elapsed_s": 4.366933749988675,
+      "time_to_2_s": 3.7911070839618333,
+      "min_clearance_mm": 14.3157320022583,
+      "min_hold_clearance_mm": 14.3157320022583
+    }
+  ],
+  "events": [],
+  "mujoco_contact_substeps": null,
+  "global_replans": 0,
+  "fallback_holds": 0,
+  "adjusted_commands": 0,
+  "time_s": 4.366933749988675,
+  "final_rmse_deg": 0.47971196237920094,
+  "min_clearance_mm": 14.3157320022583,
+  "min_hold_clearance_mm": 14.3157320022583,
+  "peak_force_g": 147.2,
+  "median_sample_interval_s": 0.09599300002446398,
+  "measured_start_deg": [
+    9.967402747392251,
+    1.1688339485121657,
+    2.863643115798198,
+    2.9478679133216747,
+    2.9478679133216747,
+    3.0320927108451508
+  ],
+  "post_hold_clearance_mm": 13.925425708293915,
+  "post_hold_rmse_deg": 0.9760975009723465
+}

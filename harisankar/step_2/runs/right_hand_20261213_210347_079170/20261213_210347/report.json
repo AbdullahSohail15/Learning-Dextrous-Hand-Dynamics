@@ -1,0 +1,65 @@
+{
+ "args": {
+  "at_bench": true,
+  "port": "/dev/cu.usbserial-ADAPTER",
+  "fake": false,
+  "fake_contact_raw": null,
+  "servo_map": "harisankar/step_1/runs/right_hand_20261208_122302_287524/right_hand_calibration.candidate.json",
+  "sigma": 150,
+  "force_set": 200,
+  "rounds": "5,5",
+  "test_chunks": 3,
+  "iters": 120,
+  "prior_weight": 0.001,
+  "contact_g": 200.0,
+  "abort_g": 250.0,
+  "max_contacts": 1,
+  "margin_step_mm": 3.0,
+  "margin_mm": 2.0,
+  "thumb_margin_mm": 8.0,
+  "seed": 0,
+  "output": "harisankar/step_2/runs/right_hand_20261213_210347_079170",
+  "recover_open": true
+ },
+ "status": "stopped: ",
+ "design": [
+  {
+   "t0": 0,
+   "chunks": 5,
+   "seconds": 9.276033878326416,
+   "rejected": 106,
+   "candidates": 240,
+   "holds": 0,
+   "thumb_margin_mm": 8.0
+  },
+  {
+   "t0": 300,
+   "chunks": 5,
+   "seconds": 9.073039770126343,
+   "rejected": 103,
+   "candidates": 240,
+   "holds": 0,
+   "thumb_margin_mm": 8.0
+  }
+ ],
+ "rounds": [
+  {
+   "round": 0,
+   "explored_s": 15.0,
+   "fit_s": 5.474041938781738,
+   "contact_frac": 0.0,
+   "windows": 288,
+   "vmax_REG_deg_s": [
+    21.700000762939453,
+    8.600000381469727,
+    19.600000381469727,
+    19.700000762939453,
+    18.0,
+    20.299999237060547
+   ]
+  }
+ ],
+ "timing": {},
+ "contacts": [],
+ "final_thumb_margin_mm": 8.0
+}

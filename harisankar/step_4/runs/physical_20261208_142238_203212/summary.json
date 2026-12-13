@@ -1,0 +1,242 @@
+[
+  {
+    "gesture": "open",
+    "trial": 1,
+    "order": [
+      "direct",
+      "cem_mpc"
+    ],
+    "start_max_difference_deg": 0.842247975234758,
+    "starts_matched_within_2_deg": true,
+    "controllers": {
+      "direct": {
+        "mode": "real_robot",
+        "gesture": "open",
+        "controller": "direct",
+        "trial": 1,
+        "sigma": 150,
+        "learned_model": null,
+        "status": "complete",
+        "final_rmse_deg": 0.7527857878449316,
+        "time_to_2_deg_s": 2.962784916977398,
+        "peak_tared_force_g": 54.8,
+        "adjusted_commands": 0,
+        "ticks": 62
+      },
+      "cem_mpc": {
+        "mode": "real_robot",
+        "gesture": "open",
+        "controller": "cem_mpc",
+        "trial": 1,
+        "sigma": 150,
+        "learned_model": "harisankar/step_2/runs/right_hand_20261208_123213_067458/20261208_123214/fits.pt",
+        "status": "complete",
+        "final_rmse_deg": 0.6286911342627475,
+        "time_to_2_deg_s": 2.985522542032413,
+        "peak_tared_force_g": 72.7,
+        "adjusted_commands": 0,
+        "ticks": 53
+      }
+    }
+  },
+  {
+    "gesture": "open",
+    "trial": 2,
+    "order": [
+      "cem_mpc",
+      "direct"
+    ],
+    "start_max_difference_deg": 0.0,
+    "starts_matched_within_2_deg": true,
+    "controllers": {
+      "direct": {
+        "mode": "real_robot",
+        "gesture": "open",
+        "controller": "direct",
+        "trial": 2,
+        "sigma": 150,
+        "learned_model": null,
+        "status": "complete",
+        "final_rmse_deg": 0.8928804399867712,
+        "time_to_2_deg_s": 2.9519399580312893,
+        "peak_tared_force_g": 72.7,
+        "adjusted_commands": 0,
+        "ticks": 63
+      },
+      "cem_mpc": {
+        "mode": "real_robot",
+        "gesture": "open",
+        "controller": "cem_mpc",
+        "trial": 2,
+        "sigma": 150,
+        "learned_model": "harisankar/step_2/runs/right_hand_20261208_123213_067458/20261208_123214/fits.pt",
+        "status": "complete",
+        "final_rmse_deg": 0.6517745862679928,
+        "time_to_2_deg_s": 3.006313624966424,
+        "peak_tared_force_g": 71.7,
+        "adjusted_commands": 0,
+        "ticks": 52
+      }
+    }
+  },
+  {
+    "gesture": "thumbs_up",
+    "trial": 1,
+    "order": [
+      "direct",
+      "cem_mpc"
+    ],
+    "start_max_difference_deg": 0.5895735826643348,
+    "starts_matched_within_2_deg": true,
+    "controllers": {
+      "direct": {
+        "mode": "real_robot",
+        "gesture": "thumbs_up",
+        "controller": "direct",
+        "trial": 1,
+        "sigma": 150,
+        "learned_model": null,
+        "status": "complete",
+        "final_rmse_deg": 0.4655370774865133,
+        "time_to_2_deg_s": 3.755681334005203,
+        "peak_tared_force_g": 140.7,
+        "adjusted_commands": 0,
+        "ticks": 78
+      },
+      "cem_mpc": {
+        "mode": "real_robot",
+        "gesture": "thumbs_up",
+        "controller": "cem_mpc",
+        "trial": 1,
+        "sigma": 150,
+        "learned_model": "harisankar/step_2/runs/right_hand_20261208_123213_067458/20261208_123214/fits.pt",
+        "status": "complete",
+        "final_rmse_deg": 0.5016519773739758,
+        "time_to_2_deg_s": 3.7029617500375025,
+        "peak_tared_force_g": 144.7,
+        "adjusted_commands": 0,
+        "ticks": 56
+      }
+    }
+  },
+  {
+    "gesture": "thumbs_up",
+    "trial": 2,
+    "order": [
+      "cem_mpc",
+      "direct"
+    ],
+    "start_max_difference_deg": 0.421123987617382,
+    "starts_matched_within_2_deg": true,
+    "controllers": {
+      "direct": {
+        "mode": "real_robot",
+        "gesture": "thumbs_up",
+        "controller": "direct",
+        "trial": 2,
+        "sigma": 150,
+        "learned_model": null,
+        "status": "complete",
+        "final_rmse_deg": 0.4617119445962802,
+        "time_to_2_deg_s": 3.705021542031318,
+        "peak_tared_force_g": 146.7,
+        "adjusted_commands": 0,
+        "ticks": 78
+      },
+      "cem_mpc": {
+        "mode": "real_robot",
+        "gesture": "thumbs_up",
+        "controller": "cem_mpc",
+        "trial": 2,
+        "sigma": 150,
+        "learned_model": "harisankar/step_2/runs/right_hand_20261208_123213_067458/20261208_123214/fits.pt",
+        "status": "complete",
+        "final_rmse_deg": 0.49213430009005854,
+        "time_to_2_deg_s": 3.7141654589795507,
+        "peak_tared_force_g": 147.7,
+        "adjusted_commands": 0,
+        "ticks": 54
+      }
+    }
+  },
+  {
+    "gesture": "point",
+    "trial": 1,
+    "order": [
+      "direct",
+      "cem_mpc"
+    ],
+    "start_max_difference_deg": 0.842247975234764,
+    "starts_matched_within_2_deg": true,
+    "controllers": {
+      "direct": {
+        "mode": "real_robot",
+        "gesture": "point",
+        "controller": "direct",
+        "trial": 1,
+        "sigma": 150,
+        "learned_model": null,
+        "status": "complete",
+        "final_rmse_deg": 1.0163410864181874,
+        "time_to_2_deg_s": 3.7017580829560757,
+        "peak_tared_force_g": 140.8,
+        "adjusted_commands": 0,
+        "ticks": 76
+      },
+      "cem_mpc": {
+        "mode": "real_robot",
+        "gesture": "point",
+        "controller": "cem_mpc",
+        "trial": 1,
+        "sigma": 150,
+        "learned_model": "harisankar/step_2/runs/right_hand_20261208_123213_067458/20261208_123214/fits.pt",
+        "status": "complete",
+        "final_rmse_deg": 1.133390911955243,
+        "time_to_2_deg_s": 3.705984125030227,
+        "peak_tared_force_g": 137.8,
+        "adjusted_commands": 3,
+        "ticks": 56
+      }
+    }
+  },
+  {
+    "gesture": "point",
+    "trial": 2,
+    "order": [
+      "cem_mpc",
+      "direct"
+    ],
+    "start_max_difference_deg": 1.431821557899099,
+    "starts_matched_within_2_deg": true,
+    "controllers": {
+      "direct": {
+        "mode": "real_robot",
+        "gesture": "point",
+        "controller": "direct",
+        "trial": 2,
+        "sigma": 150,
+        "learned_model": null,
+        "status": "complete",
+        "final_rmse_deg": 0.8187308358290059,
+        "time_to_2_deg_s": 3.7035904170479625,
+        "peak_tared_force_g": 142.8,
+        "adjusted_commands": 0,
+        "ticks": 76
+      },
+      "cem_mpc": {
+        "mode": "real_robot",
+        "gesture": "point",
+        "controller": "cem_mpc",
+        "trial": 2,
+        "sigma": 150,
+        "learned_model": "harisankar/step_2/runs/right_hand_20261208_123213_067458/20261208_123214/fits.pt",
+        "status": "complete",
+        "final_rmse_deg": 0.44420372059954105,
+        "time_to_2_deg_s": 3.678089082997758,
+        "peak_tared_force_g": 134.8,
+        "adjusted_commands": 0,
+        "ticks": 57
+      }
+    }
+  }
+]

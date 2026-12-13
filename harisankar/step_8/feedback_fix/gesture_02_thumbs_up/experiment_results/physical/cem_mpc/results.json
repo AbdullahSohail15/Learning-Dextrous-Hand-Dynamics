@@ -1,0 +1,49 @@
+{
+  "status": "complete",
+  "controller": "cem_mpc",
+  "trial": 1,
+  "mode": "physical",
+  "transitions": [
+    {
+      "name": "Thumbs Up",
+      "start_index": 0,
+      "goal_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "status": "complete",
+      "hold_start_index": 34,
+      "end_index": 42,
+      "final_rmse_deg": 0.522576810787094,
+      "elapsed_s": 4.3669621250010096,
+      "time_to_2_s": 3.7910711669828743,
+      "min_clearance_mm": 14.430876731872559,
+      "min_hold_clearance_mm": 14.430876731872559
+    }
+  ],
+  "events": [],
+  "mujoco_contact_substeps": null,
+  "global_replans": 0,
+  "fallback_holds": 0,
+  "adjusted_commands": 0,
+  "time_s": 4.3669621250010096,
+  "final_rmse_deg": 0.522576810787094,
+  "min_clearance_mm": 14.430876731872559,
+  "min_hold_clearance_mm": 14.430876731872559,
+  "peak_force_g": 148.3,
+  "median_sample_interval_s": 0.09616375004407018,
+  "measured_start_deg": [
+    9.89245986959231,
+    1.1344564794382785,
+    2.6951935207512454,
+    2.9478679133216747,
+    2.9478679133216747,
+    3.0320927108451508
+  ],
+  "post_hold_clearance_mm": 14.025812968611717,
+  "post_hold_rmse_deg": 1.0109127134578322
+}

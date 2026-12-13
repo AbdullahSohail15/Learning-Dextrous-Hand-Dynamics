@@ -1,0 +1,213 @@
+{
+  "number": 5,
+  "name": "point",
+  "label": "Point",
+  "start_raw": [
+    966,
+    967,
+    967,
+    969,
+    966,
+    884
+  ],
+  "target_raw": [
+    50,
+    50,
+    50,
+    969,
+    129,
+    642
+  ],
+  "start_deg": [
+    8.693373824793241,
+    1.1688339485121657,
+    2.610968723227769,
+    2.7794183182747214,
+    2.7794183182747214,
+    2.863643115798198
+  ],
+  "target_deg": [
+    26.82955025237914,
+    29.942775563355774,
+    2.610968723227769,
+    80.0135576473026,
+    80.0135576473026,
+    80.0135576473026
+  ],
+  "target_thumb_clearance_mm": 14.42838367074728,
+  "order": [
+    "cem_mpc",
+    "full",
+    "direct"
+  ],
+  "controllers": {
+    "cem_mpc": {
+      "status": "complete",
+      "controller": "cem_mpc",
+      "trial": 1,
+      "mode": "mujoco",
+      "transitions": [
+        {
+          "name": "Point",
+          "start_index": 0,
+          "goal_deg": [
+            26.82955025237914,
+            29.942775563355774,
+            2.610968723227769,
+            80.0135576473026,
+            80.0135576473026,
+            80.0135576473026
+          ],
+          "status": "complete",
+          "hold_start_index": 70,
+          "end_index": 82,
+          "final_rmse_deg": 0.010639777446729544,
+          "elapsed_s": 4.049999999999776,
+          "time_to_2_s": 3.499999999999836,
+          "min_clearance_mm": 14.32984447479248,
+          "min_hold_clearance_mm": 14.44126033782959
+        }
+      ],
+      "events": [
+        {
+          "kind": "scaled_command",
+          "tick": 0,
+          "transition": 0
+        },
+        {
+          "kind": "scaled_command",
+          "tick": 1,
+          "transition": 0
+        },
+        {
+          "kind": "scaled_command",
+          "tick": 2,
+          "transition": 0
+        }
+      ],
+      "mujoco_contact_substeps": 0,
+      "global_replans": 0,
+      "fallback_holds": 0,
+      "adjusted_commands": 3,
+      "time_s": 4.049999999999776,
+      "final_rmse_deg": 0.010639777446729544,
+      "min_clearance_mm": 14.32984447479248,
+      "min_hold_clearance_mm": 14.44126033782959,
+      "peak_force_g": null,
+      "median_sample_interval_s": 0.04999999999999494,
+      "measured_start_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        2.610968723227769,
+        2.7794183182747214,
+        2.7794183182747214,
+        2.863643115798198
+      ]
+    },
+    "full": {
+      "status": "complete",
+      "controller": "full",
+      "trial": 1,
+      "mode": "mujoco",
+      "transitions": [
+        {
+          "name": "Point",
+          "start_index": 0,
+          "goal_deg": [
+            26.82955025237914,
+            29.942775563355774,
+            2.610968723227769,
+            80.0135576473026,
+            80.0135576473026,
+            80.0135576473026
+          ],
+          "status": "complete",
+          "hold_start_index": 70,
+          "end_index": 82,
+          "final_rmse_deg": 0.010639777446729544,
+          "elapsed_s": 4.049999999999776,
+          "time_to_2_s": 3.499999999999836,
+          "min_clearance_mm": 13.950469017028809,
+          "min_hold_clearance_mm": 14.132883071899414
+        }
+      ],
+      "events": [
+        {
+          "kind": "rrt",
+          "reason": "initial",
+          "tick": 0,
+          "solved": true,
+          "straight": true,
+          "planning_s": 0.04249286651611328,
+          "transition": 0
+        }
+      ],
+      "mujoco_contact_substeps": 0,
+      "global_replans": 0,
+      "fallback_holds": 0,
+      "adjusted_commands": 0,
+      "time_s": 4.049999999999776,
+      "final_rmse_deg": 0.010639777446729544,
+      "min_clearance_mm": 13.950469017028809,
+      "min_hold_clearance_mm": 14.132883071899414,
+      "peak_force_g": null,
+      "median_sample_interval_s": 0.04999999999999494,
+      "measured_start_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        2.610968723227769,
+        2.7794183182747214,
+        2.7794183182747214,
+        2.863643115798198
+      ]
+    },
+    "direct": {
+      "status": "complete",
+      "controller": "direct",
+      "trial": 1,
+      "mode": "mujoco",
+      "transitions": [
+        {
+          "name": "Point",
+          "start_index": 0,
+          "goal_deg": [
+            26.82955025237914,
+            29.942775563355774,
+            2.610968723227769,
+            80.0135576473026,
+            80.0135576473026,
+            80.0135576473026
+          ],
+          "status": "complete",
+          "hold_start_index": 70,
+          "end_index": 82,
+          "final_rmse_deg": 0.010639777446729544,
+          "elapsed_s": 4.049999999999776,
+          "time_to_2_s": 3.499999999999836,
+          "min_clearance_mm": 14.331794738769531,
+          "min_hold_clearance_mm": 14.44126033782959
+        }
+      ],
+      "events": [],
+      "mujoco_contact_substeps": 0,
+      "global_replans": 0,
+      "fallback_holds": 0,
+      "adjusted_commands": 0,
+      "time_s": 4.049999999999776,
+      "final_rmse_deg": 0.010639777446729544,
+      "min_clearance_mm": 14.331794738769531,
+      "min_hold_clearance_mm": 14.44126033782959,
+      "peak_force_g": null,
+      "median_sample_interval_s": 0.04999999999999494,
+      "measured_start_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        2.610968723227769,
+        2.7794183182747214,
+        2.7794183182747214,
+        2.863643115798198
+      ]
+    }
+  },
+  "max_start_difference_deg": 0.0
+}

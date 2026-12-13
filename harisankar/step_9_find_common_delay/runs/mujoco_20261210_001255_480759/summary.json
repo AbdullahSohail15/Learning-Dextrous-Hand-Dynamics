@@ -1,0 +1,103 @@
+{
+  "gesture": "Open \u2192 Point",
+  "fit_sha256": "c68b37d95acf55d6474463474f048c3ac4253e2079ad2768c8c9eb35fc7d4dfd",
+  "calibration_sha256": "e20ce199708c1cb9bcf201ea7b14f199dab69f4f515ba02f91f13629a0079bb5",
+  "start_raw": [
+    966,
+    967,
+    967,
+    969,
+    966,
+    884
+  ],
+  "target_raw": [
+    50,
+    50,
+    50,
+    969,
+    129,
+    642
+  ],
+  "sigma": 150,
+  "nominal_period_ms": 50.0,
+  "delays_ms": {
+    "without_delay": 0.0,
+    "with_delay": 85.90375632047653
+  },
+  "mode": "mujoco",
+  "trials": {
+    "without_delay": {
+      "status": "complete",
+      "samples": 82,
+      "final_goal_rmse_deg": 0.010639326943264353,
+      "settle_s": 3.499999999999836,
+      "settled_peak_to_peak_deg": 3.6786575317382812,
+      "period_median_ms": 49.99999999999494,
+      "peak_tared_force_g": 0.0,
+      "onset": null,
+      "prediction": {
+        "without_delay": {
+          "one_step": {
+            "windows": 78,
+            "median_window_mae_deg": 0.05498119195302327,
+            "rmse_deg": 0.13609326643966146
+          },
+          "horizon_0_6_s": {
+            "windows": 67,
+            "median_window_mae_deg": 0.37084228793779883,
+            "rmse_deg": 0.5379269209103228
+          }
+        },
+        "with_delay": {
+          "one_step": {
+            "windows": 78,
+            "median_window_mae_deg": 0.17843763033548993,
+            "rmse_deg": 0.34482384321246334
+          },
+          "horizon_0_6_s": {
+            "windows": 67,
+            "median_window_mae_deg": 0.37932391961406753,
+            "rmse_deg": 0.5627596795088973
+          }
+        }
+      }
+    },
+    "with_delay": {
+      "status": "complete",
+      "samples": 82,
+      "final_goal_rmse_deg": 0.010639326943264353,
+      "settle_s": 3.499999999999836,
+      "settled_peak_to_peak_deg": 3.6786575317382812,
+      "period_median_ms": 49.99999999999494,
+      "peak_tared_force_g": 0.0,
+      "onset": null,
+      "prediction": {
+        "without_delay": {
+          "one_step": {
+            "windows": 78,
+            "median_window_mae_deg": 0.06374637285868345,
+            "rmse_deg": 0.2270271084158682
+          },
+          "horizon_0_6_s": {
+            "windows": 67,
+            "median_window_mae_deg": 0.4115418278508708,
+            "rmse_deg": 0.6152408067001481
+          }
+        },
+        "with_delay": {
+          "one_step": {
+            "windows": 78,
+            "median_window_mae_deg": 0.17902612686155855,
+            "rmse_deg": 0.4455145504343703
+          },
+          "horizon_0_6_s": {
+            "windows": 67,
+            "median_window_mae_deg": 0.44776722457673834,
+            "rmse_deg": 0.7039965737174045
+          }
+        }
+      }
+    }
+  },
+  "passed": true
+}

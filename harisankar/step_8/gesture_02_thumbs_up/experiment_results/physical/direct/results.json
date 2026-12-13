@@ -1,0 +1,49 @@
+{
+  "status": "stopped: force stop threshold exceeded",
+  "controller": "direct",
+  "trial": 1,
+  "mode": "physical",
+  "transitions": [
+    {
+      "name": "Thumbs Up",
+      "start_index": 0,
+      "goal_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "status": "stopped: force stop threshold exceeded",
+      "hold_start_index": 35,
+      "end_index": 40,
+      "final_rmse_deg": 1.7995282236303807,
+      "elapsed_s": 4.190977208025288,
+      "time_to_2_s": 3.855066708056256,
+      "min_clearance_mm": 10.668047904968262,
+      "min_hold_clearance_mm": 10.668047904968262
+    }
+  ],
+  "events": [],
+  "mujoco_contact_substeps": null,
+  "global_replans": 0,
+  "fallback_holds": 0,
+  "adjusted_commands": 0,
+  "time_s": 4.190977208025288,
+  "final_rmse_deg": 1.7995282236303807,
+  "min_clearance_mm": 10.668047904968262,
+  "min_hold_clearance_mm": 10.668047904968262,
+  "peak_force_g": 2356.9,
+  "median_sample_interval_s": 0.09602275001816452,
+  "measured_start_deg": [
+    9.967402747392251,
+    1.2032114175860529,
+    2.6951935207512454,
+    2.9478679133216747,
+    2.9478679133216747,
+    3.0320927108451508
+  ],
+  "post_hold_clearance_mm": 10.507636703550816,
+  "post_hold_rmse_deg": 1.9650049183963498
+}

@@ -1,0 +1,153 @@
+{
+  "number": 10,
+  "name": "pinch_index",
+  "label": "Index Pinch",
+  "start_raw": [
+    966,
+    967,
+    967,
+    969,
+    966,
+    884
+  ],
+  "target_raw": [
+    966,
+    967,
+    967,
+    459,
+    633,
+    326
+  ],
+  "start_deg": [
+    8.693373824793241,
+    1.1688339485121657,
+    2.610968723227769,
+    2.7794183182747214,
+    2.7794183182747214,
+    2.863643115798198
+  ],
+  "target_deg": [
+    50.511499637160725,
+    12.616531150116613,
+    45.56561546020074,
+    2.7794183182747214,
+    2.7794183182747214,
+    2.863643115798198
+  ],
+  "target_thumb_clearance_mm": 14.307305216789246,
+  "order": [
+    "full",
+    "cem_mpc"
+  ],
+  "controllers": {
+    "full": {
+      "status": "complete",
+      "controller": "full",
+      "trial": 1,
+      "mode": "physical",
+      "transitions": [
+        {
+          "name": "Index Pinch",
+          "start_index": 0,
+          "goal_deg": [
+            50.511499637160725,
+            12.616531150116613,
+            45.56561546020074,
+            2.7794183182747214,
+            2.7794183182747214,
+            2.863643115798198
+          ],
+          "status": "complete",
+          "hold_start_index": 21,
+          "end_index": 28,
+          "final_rmse_deg": 0.468069864072279,
+          "elapsed_s": 2.7992727080127224,
+          "time_to_2_s": 2.2874916670261882,
+          "min_clearance_mm": 14.093562126159668,
+          "min_hold_clearance_mm": 14.093562126159668
+        }
+      ],
+      "events": [
+        {
+          "kind": "rrt",
+          "reason": "initial",
+          "tick": 0,
+          "solved": true,
+          "straight": true,
+          "planning_s": 0.019485950469970703,
+          "transition": 0
+        }
+      ],
+      "mujoco_contact_substeps": null,
+      "global_replans": 0,
+      "fallback_holds": 0,
+      "adjusted_commands": 0,
+      "time_s": 2.7992727080127224,
+      "final_rmse_deg": 0.468069864072279,
+      "min_clearance_mm": 14.093562126159668,
+      "min_hold_clearance_mm": 14.093562126159668,
+      "peak_force_g": 61.9,
+      "median_sample_interval_s": 0.09599912498379126,
+      "measured_start_deg": [
+        9.967402747392251,
+        1.2032114175860529,
+        2.7794183182747214,
+        2.863643115798198,
+        2.863643115798198,
+        3.0320927108451508
+      ],
+      "post_hold_clearance_mm": 13.75794317573309,
+      "post_hold_rmse_deg": 0.9339270727212424
+    },
+    "cem_mpc": {
+      "status": "complete",
+      "controller": "cem_mpc",
+      "trial": 1,
+      "mode": "physical",
+      "transitions": [
+        {
+          "name": "Index Pinch",
+          "start_index": 0,
+          "goal_deg": [
+            50.511499637160725,
+            12.616531150116613,
+            45.56561546020074,
+            2.7794183182747214,
+            2.7794183182747214,
+            2.863643115798198
+          ],
+          "status": "complete",
+          "hold_start_index": 21,
+          "end_index": 29,
+          "final_rmse_deg": 0.468069864072279,
+          "elapsed_s": 2.699764916964341,
+          "time_to_2_s": 2.1238441669847816,
+          "min_clearance_mm": 14.312164306640625,
+          "min_hold_clearance_mm": 14.312164306640625
+        }
+      ],
+      "events": [],
+      "mujoco_contact_substeps": null,
+      "global_replans": 0,
+      "fallback_holds": 0,
+      "adjusted_commands": 0,
+      "time_s": 2.699764916964341,
+      "final_rmse_deg": 0.468069864072279,
+      "min_clearance_mm": 14.312164306640625,
+      "min_hold_clearance_mm": 14.312164306640625,
+      "peak_force_g": 61.9,
+      "median_sample_interval_s": 0.0959711039904505,
+      "measured_start_deg": [
+        9.89245986959231,
+        1.2032114175860529,
+        2.6951935207512454,
+        2.863643115798198,
+        2.863643115798198,
+        3.0320927108451508
+      ],
+      "post_hold_clearance_mm": 13.75794317573309,
+      "post_hold_rmse_deg": 0.9370865973465637
+    }
+  },
+  "max_start_difference_deg": 0.084224797523476
+}

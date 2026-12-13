@@ -1,0 +1,59 @@
+{
+  "status": "complete",
+  "controller": "full",
+  "trial": 1,
+  "mode": "physical",
+  "transitions": [
+    {
+      "name": "Index Pinch",
+      "start_index": 0,
+      "goal_deg": [
+        50.511499637160725,
+        12.616531150116613,
+        45.56561546020074,
+        2.7794183182747214,
+        2.7794183182747214,
+        2.863643115798198
+      ],
+      "status": "complete",
+      "hold_start_index": 21,
+      "end_index": 28,
+      "final_rmse_deg": 0.468069864072279,
+      "elapsed_s": 2.7992727080127224,
+      "time_to_2_s": 2.2874916670261882,
+      "min_clearance_mm": 14.093562126159668,
+      "min_hold_clearance_mm": 14.093562126159668
+    }
+  ],
+  "events": [
+    {
+      "kind": "rrt",
+      "reason": "initial",
+      "tick": 0,
+      "solved": true,
+      "straight": true,
+      "planning_s": 0.019485950469970703,
+      "transition": 0
+    }
+  ],
+  "mujoco_contact_substeps": null,
+  "global_replans": 0,
+  "fallback_holds": 0,
+  "adjusted_commands": 0,
+  "time_s": 2.7992727080127224,
+  "final_rmse_deg": 0.468069864072279,
+  "min_clearance_mm": 14.093562126159668,
+  "min_hold_clearance_mm": 14.093562126159668,
+  "peak_force_g": 61.9,
+  "median_sample_interval_s": 0.09599912498379126,
+  "measured_start_deg": [
+    9.967402747392251,
+    1.2032114175860529,
+    2.7794183182747214,
+    2.863643115798198,
+    2.863643115798198,
+    3.0320927108451508
+  ],
+  "post_hold_clearance_mm": 13.75794317573309,
+  "post_hold_rmse_deg": 0.9339270727212424
+}

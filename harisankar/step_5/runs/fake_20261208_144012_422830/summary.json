@@ -1,0 +1,192 @@
+[
+  {
+    "gesture": "point",
+    "trial": 1,
+    "order": [
+      "direct",
+      "cem_mpc"
+    ],
+    "start_max_difference_deg": 0.0,
+    "starts_matched_within_2_deg": true,
+    "controllers": {
+      "direct": {
+        "mode": "fake",
+        "gesture": "point",
+        "controller": "direct",
+        "trial": 1,
+        "sigma": 150,
+        "learned_model": null,
+        "start_condition": "open",
+        "preset_deg": [
+          2.697943505175254,
+          0.17188734003335085,
+          0.5895736048624497,
+          0.758023198628742,
+          0.758023198628742,
+          0.8422479688314618
+        ],
+        "waypoints_deg": [
+          [
+            29.93613566325604,
+            33.35044101990381,
+            0.5895736048624497,
+            80.01355559824584,
+            80.01355559824584,
+            80.01355559824584
+          ]
+        ],
+        "force_tare_g": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "status": "complete",
+        "final_rmse_deg": 1.090260487475684,
+        "time_to_2_deg_s": 3.650134249997791,
+        "peak_tared_force_g": null,
+        "adjusted_commands": 0,
+        "ticks": 75
+      },
+      "cem_mpc": {
+        "mode": "fake",
+        "gesture": "point",
+        "controller": "cem_mpc",
+        "trial": 1,
+        "sigma": 150,
+        "learned_model": "harisankar/step_2/runs/right_hand_20261208_123213_067458/20261208_123214/fits.pt",
+        "start_condition": "open",
+        "preset_deg": [
+          2.697943505175254,
+          0.17188734003335085,
+          0.5895736048624497,
+          0.758023198628742,
+          0.758023198628742,
+          0.8422479688314618
+        ],
+        "waypoints_deg": [
+          [
+            29.93613566325604,
+            33.35044101990381,
+            0.5895736048624497,
+            80.01355559824584,
+            80.01355559824584,
+            80.01355559824584
+          ]
+        ],
+        "force_tare_g": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "status": "complete",
+        "final_rmse_deg": 1.503568685961393,
+        "time_to_2_deg_s": 3.674509250035044,
+        "peak_tared_force_g": null,
+        "adjusted_commands": 6,
+        "ticks": 73
+      }
+    },
+    "start_condition": "open"
+  },
+  {
+    "gesture": "point",
+    "trial": 1,
+    "order": [
+      "cem_mpc",
+      "direct"
+    ],
+    "start_max_difference_deg": 0.0,
+    "starts_matched_within_2_deg": true,
+    "controllers": {
+      "direct": {
+        "mode": "fake",
+        "gesture": "point",
+        "controller": "direct",
+        "trial": 1,
+        "sigma": 150,
+        "learned_model": null,
+        "start_condition": "partly_curled",
+        "preset_deg": [
+          2.697943505175254,
+          0.17188734003335085,
+          40.30156460155415,
+          40.38578939843729,
+          40.38578939843729,
+          40.42790178353865
+        ],
+        "waypoints_deg": [
+          [
+            29.93613566325604,
+            33.35044101990381,
+            0.5895736048624497,
+            80.01355559824584,
+            80.01355559824584,
+            80.01355559824584
+          ]
+        ],
+        "force_tare_g": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "status": "complete",
+        "final_rmse_deg": 0.6615223806915125,
+        "time_to_2_deg_s": 3.2505029999883845,
+        "peak_tared_force_g": null,
+        "adjusted_commands": 0,
+        "ticks": 73
+      },
+      "cem_mpc": {
+        "mode": "fake",
+        "gesture": "point",
+        "controller": "cem_mpc",
+        "trial": 1,
+        "sigma": 150,
+        "learned_model": "harisankar/step_2/runs/right_hand_20261208_123213_067458/20261208_123214/fits.pt",
+        "start_condition": "partly_curled",
+        "preset_deg": [
+          2.697943505175254,
+          0.17188734003335085,
+          40.30156460155415,
+          40.38578939843729,
+          40.38578939843729,
+          40.42790178353865
+        ],
+        "waypoints_deg": [
+          [
+            29.93613566325604,
+            33.35044101990381,
+            0.5895736048624497,
+            80.01355559824584,
+            80.01355559824584,
+            80.01355559824584
+          ]
+        ],
+        "force_tare_g": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "status": "complete",
+        "final_rmse_deg": 0.6615223806915125,
+        "time_to_2_deg_s": 3.255026583035942,
+        "peak_tared_force_g": null,
+        "adjusted_commands": 0,
+        "ticks": 73
+      }
+    },
+    "start_condition": "partly_curled"
+  }
+]
