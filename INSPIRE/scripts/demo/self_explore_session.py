@@ -22,14 +22,17 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 REAL = ROOT / "scripts/real"
-MODES = {"quick": dict(rounds="5,5,10", r1_test=4, test=10, variants="+delay"),
+MODES = {"demo": dict(rounds="5,5", r1_test=1, test=0, variants="", no_fit=True),         # 30 s of exploration, stored model shown
+         "quick": dict(rounds="5,5,10", r1_test=4, test=10, variants="+delay"),
          "full": dict(rounds="5,5,10,20,20", r1_test=20, test=20, variants="base,+delay,all")}
 SERVOS = ["thumb yaw", "thumb pitch", "index", "middle", "ring", "little"]
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--at-bench", action="store_true"); ap.add_argument("--fake", action="store_true"); ap.add_argument("--port", default="/dev/ttyUSB0")
 ap.add_argument("--calibrate", action="store_true", help="run R0 calibration first and explore with its servo map")
-ap.add_argument("--mode", default="quick", choices=list(MODES)); ap.add_argument("--sigma", type=int, default=300)
+ap.add_argument("--model-run", default=str(ROOT / "artifacts/exp05/r1_explore/20261128_155252"),
+                help="demo mode: the stored learned model to show (default: the R1 run every controller uses)")
+ap.add_argument("--mode", default="demo", choices=list(MODES)); ap.add_argument("--sigma", type=int, default=300)
 ap.add_argument("--output", default=str(ROOT / "artifacts/demo/self_explore"))
 args = ap.parse_args()
 if not (args.at_bench or args.fake):
@@ -74,9 +77,14 @@ try:
             smap = cands[-1] if cands else None
     mapargs = ["--servo-map", smap] if smap else []
     ok, r1 = run("exploration", [REAL / "r02_explore_real.py", *hw, "--sigma", args.sigma, "--rounds", M["rounds"], "--test-chunks", M["r1_test"],
-                                 "--output", ses / "r1", "--live-log", live, *mapargs], ["R1_COMPLETE", "R1_STOPPED"])
+                                 "--output", ses / "r1", "--live-log", live, *mapargs,
+                                 *(["--no-fit"] if M.get("no_fit") else [])], ["R1_COMPLETE", "R1_STOPPED"])
     summary["stages"]["exploration"] = r1 if ok else "failed"
     if not ok: raise SystemExit(1)
+    if M.get("no_fit"):                                       # demo: show the stored learned model instead of fitting a new one
+        print("@@STAGE model start", flush=True); model_run = args.model_run
+        print(f"@@STAGE model done {model_run}", flush=True); summary["stages"]["model"] = model_run
+        raise SystemExit(0)
     ok, te = run("test", [REAL / "r02b_test_real.py", *hw, "--run", r1, "--chunks", M["test"], "--live-log", live, *mapargs],
                  ["R1TEST_COMPLETE", "R1TEST_STOPPED"])
     summary["stages"]["test"] = te if ok else "failed"
@@ -85,6 +93,7 @@ try:
         summary["stages"]["fit"] = fx if ok else "failed"
     ok, _ = run("report", [ROOT / "scripts/demo/make_model_report.py", "--run", r1], ["saved"])
     summary["stages"]["report"] = str(Path(r1) / "report/model_report.jpg") if ok else "failed"
+    print(f"@@STAGE model start", flush=True); print(f"@@STAGE model done {r1}", flush=True); summary["stages"]["model"] = r1
 finally:
     # ---------------------------------------------------------------- summary file (whatever finished)
     def load(p):
@@ -118,6 +127,24 @@ finally:
                                             per_servo_error_deg=dict(zip(SERVOS, v["per_servo_final_deg"])))
         summary["outputs"] = dict(run=r1, report_jpg=str(Path(r1) / "report/model_report.jpg"), curves_jpg=str(Path(r1) / "report/model_curves.jpg"),
                                   parameters_jpg=str(Path(r1) / "report/model_parameters.jpg"))
+    mr = st.get("model")
+    if isinstance(mr, str) and (Path(mr) / "ext_fit/fits_ext.pt").exists():
+        try:
+            import torch
+            sys.path.insert(0, str(ROOT)); from inspire_dynamics import servo_model_ext as se
+            X = torch.load(Path(mr) / "ext_fit/fits_ext.pt", weights_only=False)["+delay"]; u = se.unpack(X["theta"])
+            ext = load(Path(mr) / "ext_fit/report.json") or {}
+            summary["learned_model"] = dict(source=mr, stored=bool(M.get("no_fit")), delay_ms=float(X["delay"][0]) * 1000,
+                                            held_out_error_deg=ext.get("variants", {}).get("+delay", {}).get("err_deg"),
+                                            parameters={n: dict(K=float(u["K"][0, i]), D=float(u["D"][0, i]), m_kgm2=float(u["m"][0, i]),
+                                                                vmax_deg_s=float(np.degrees(u["vclose"][0, i])), umax_Nm=float(u["umax"][0, i]),
+                                                                g1_mNm=float(u["g1"][0, i]) * 1e3, g2_mNm=float(u["g2"][0, i]) * 1e3)
+                                                        for i, n in enumerate(SERVOS)})
+            summary.setdefault("outputs", {}).update(model_run=mr, model_report_jpg=str(Path(mr) / "report/model_report.jpg"),
+                                                      model_curves_jpg=str(Path(mr) / "report/model_curves.jpg"),
+                                                      model_parameters_jpg=str(Path(mr) / "report/model_parameters.jpg"))
+        except Exception as e:
+            summary["learned_model_error"] = str(e)
     summary["finished"] = time.strftime("%Y-%m-%d %H:%M:%S")
     json.dump(summary, open(ses / "summary.json", "w"), indent=1)
     L = [f"Self-exploration session  {summary['started']} -> {summary['finished']}", f"hand: {summary['hand']}   mode: {args.mode}   sigma: {args.sigma}", ""]
@@ -139,9 +166,13 @@ finally:
         for k in ("N0_spec", "learned", "learned_plus_delay"):
             if k in h: L.append(f"  {k:20s} {h[k]:.3f} deg")
         L.append("")
-    if "learned_model" in summary:
-        lm = summary["learned_model"]; L.append(f"LEARNED MODEL  command delay {lm['delay_ms']:.1f} ms")
-        for k in SERVOS: L.append(f"  {k:12s} speed limit {lm['speed_limit_deg_s'][k]:6.1f} deg/s   held-out error {lm['per_servo_error_deg'][k]:.3f} deg")
+    if "learned_model" in summary and "parameters" in summary["learned_model"]:
+        lm = summary["learned_model"]
+        L.append(f"LEARNED MODEL ({'stored, ' if lm['stored'] else ''}{lm['source']})   command delay {lm['delay_ms']:.1f} ms"
+                 + (f"   held-out error {lm['held_out_error_deg']:.2f} deg" if lm.get("held_out_error_deg") else ""))
+        L.append(f"  {'servo':12s} {'K N.m/rad':>10s} {'D N.m.s/rad':>12s} {'m kg.m2':>9s} {'v_max deg/s':>12s} {'u_max N.m':>10s} {'g1 mN.m':>8s} {'g2 mN.m':>8s}")
+        for k, v in lm["parameters"].items():
+            L.append(f"  {k:12s} {v['K']:10.3f} {v['D']:12.4f} {v['m_kgm2']:9.5f} {v['vmax_deg_s']:12.1f} {v['umax_Nm']:10.3f} {v['g1_mNm']:8.2f} {v['g2_mNm']:8.2f}")
         L.append("")
     L.append("OUTPUTS"); L += [f"  {k}: {v}" for k, v in summary.get("outputs", {}).items()] + [f"  stage {k}: {v}" for k, v in st.items()]
     open(ses / "summary.txt", "w").write("\n".join(L) + "\n")

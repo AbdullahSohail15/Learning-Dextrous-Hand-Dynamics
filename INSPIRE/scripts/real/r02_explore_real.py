@@ -41,6 +41,7 @@ ap.add_argument("--margin-mm", type=float, default=2.0, help="all link pairs (ex
 ap.add_argument("--thumb-margin-mm", type=float, default=8.0, help="thumb-finger pairs (real thumb reached 4.2 mm past the hull model, 28 Nov)"); ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--output", default=str(ROOT / "artifacts/exp05/r1_explore"))
 ap.add_argument("--live-log", default=None, help="append one JSON line per step here (demo GUI live curves)")
+ap.add_argument("--no-fit", action="store_true", help="demo: explore only, skip the per-round fits (the spec model designs every round)")
 args = ap.parse_args()
 if not args.at_bench:
     sys.exit("refusing to move the hand without --at-bench (operator at the E-stop)")
@@ -185,8 +186,11 @@ try:
             H.hold()
             tic = time.time()
             (d, cf) = data(0, t1)
-            th["CL"], lc = sm.fit(th["CL"], [d], lo, hi, iters=args.iters, seed=r)
-            th["REG"], lr = sm.fit(th["REG"], [d], lo, hi, iters=args.iters, seed=r, prior=th_N0, prior_sigma=sig, prior_weight=args.prior_weight)
+            if args.no_fit:
+                lc = lr = torch.zeros(1)
+            else:
+                th["CL"], lc = sm.fit(th["CL"], [d], lo, hi, iters=args.iters, seed=r)
+                th["REG"], lr = sm.fit(th["REG"], [d], lo, hi, iters=args.iters, seed=r, prior=th_N0, prior_sigma=sig, prior_weight=args.prior_weight)
             for a_, l_ in (("CL", lc), ("REG", lr)):
                 fits[a_].append(dict(seconds=t1 * CONTROL_DT, theta=th[a_].clone(), loss=l_.tolist(), contact_frac=cf, windows=int(d[0].shape[0])))
             vm = np.degrees(sm.unpack(th["REG"])["vmax"][0].numpy()).round(1)

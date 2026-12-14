@@ -437,7 +437,8 @@ SE_STAGES = [("calibration", "Calibration (R0)", "loop timing, range and speed p
              ("exploration", "Self-exploration (R1)", "closed-loop D-optimal rounds + fits"),
              ("test", "Held-out test", "new program, never used for fitting"),
              ("fit", "Delay-model fit", "servo model + command delay"),
-             ("report", "Report", "curves + parameter table (JPEG)")]
+             ("report", "Report", "curves + parameter table (JPEG)"),
+             ("model", "Learned model", "equations, parameter table, curves")]
 
 
 class SelfExploreWindow:
@@ -453,11 +454,11 @@ class SelfExploreWindow:
         self.start_b = ctk.CTkButton(top, text="START", width=120, height=40, corner_radius=12, font=F(14, "bold"), fg_color="#16a34a",
                                      hover_color="#15803d", command=self.start); self.start_b.pack(side="right", padx=4)
         opts = ctk.CTkFrame(top, fg_color="transparent"); opts.pack(side="right", padx=14)
-        self.mode = tk.StringVar(value="quick")
-        ctk.CTkSegmentedButton(opts, values=["quick", "full"], variable=self.mode, font=F(12)).pack(side="left", padx=6)
-        self.cal = tk.BooleanVar(value=True)
+        self.mode = tk.StringVar(value="demo")
+        ctk.CTkSegmentedButton(opts, values=["demo", "quick", "full"], variable=self.mode, font=F(12)).pack(side="left", padx=6)
+        self.cal = tk.BooleanVar(value=False)
         ctk.CTkCheckBox(opts, text="calibrate first (R0)", variable=self.cal, font=F(12), text_color=INK).pack(side="left", padx=6)
-        ctk.CTkLabel(w, text="quick ≈ 6 min (60 s exploration, 30 s test, delay fit) · full ≈ 12 min (180 s, 60 s, all model variants) · "
+        ctk.CTkLabel(w, text="demo ≈ 40 s (30 s exploration, then the stored learned model is shown) · quick ≈ 6 min (60 s exploration, 30 s test, new delay fit) · full ≈ 12 min (180 s, 60 s, all model variants) · "
                      "calibration adds ≈ 3 min and is saved in the session folder (the shared servo map is not changed)",
                      font=F(11), text_color=MUTED).pack(anchor="w", padx=20)
         body = ctk.CTkFrame(w, fg_color=BG); body.pack(fill="both", expand=True, padx=18, pady=10)
@@ -479,8 +480,11 @@ class SelfExploreWindow:
         self.log = ctk.CTkTextbox(lc, font=ctk.CTkFont(family="Ubuntu Mono", size=10), fg_color=CARD2, text_color=INK, wrap="none")
         self.log.pack(fill="both", expand=True, padx=10, pady=(0, 10))
         right = ctk.CTkFrame(body, fg_color=BG); right.pack(side="left", fill="both", expand=True)
-        pc = card(right); pc.pack(fill="both", expand=True)
-        self.fig = Figure(figsize=(10.4, 8.6), dpi=100); self.fig.subplots_adjust(left=0.07, right=0.985, top=0.95, bottom=0.06, hspace=0.55, wspace=0.22)
+        self.tabs = ctk.CTkTabview(right, fg_color=CARD, segmented_button_selected_color="#7c3aed", corner_radius=16)
+        self.tabs.pack(fill="both", expand=True)
+        pc = self.tabs.add("Live exploration"); mt = self.tabs.add("Learned model")
+        self.build_model_tab(mt); self.show_model(Path(args.run), stored=True)
+        self.fig = Figure(figsize=(10.4, 8.3), dpi=100); self.fig.subplots_adjust(left=0.07, right=0.985, top=0.95, bottom=0.06, hspace=0.55, wspace=0.22)
         gs = self.fig.add_gridspec(3, 2, height_ratios=[1.3, 0.8, 1.0])
         self.ax_p = self.fig.add_subplot(gs[0, :]); self.ax_f = self.fig.add_subplot(gs[1, :]); self.ax_v = self.fig.add_subplot(gs[2, 0]); self.ax_e = self.fig.add_subplot(gs[2, 1])
         self.cv = FigureCanvasTkAgg(self.fig, master=pc); self.cv.get_tk_widget().configure(bg=CARD, highlightthickness=0); self.cv.get_tk_widget().pack(fill="both", expand=True, padx=10, pady=10)
@@ -493,6 +497,35 @@ class SelfExploreWindow:
         self.ax_v.set_title("Speed limits learned per round"); self.ax_v.set_xlabel("exploration data (s)"); self.ax_v.set_ylabel("°/s"); self.ax_v.grid(True)
         self.ax_e.set_title("Held-out 0.6 s prediction error"); self.ax_e.set_ylabel("°"); self.ax_e.grid(True, axis="y")
         w.protocol("WM_DELETE_WINDOW", self.close); self.tick()
+
+    # ---------------------------------------------------------------- learned-model tab
+    def build_model_tab(self, mt):
+        self.model_title = ctk.CTkLabel(mt, text="", font=F(15, "bold"), text_color=INK, anchor="w"); self.model_title.pack(fill="x", padx=10, pady=(4, 0))
+        self.model_where = ctk.CTkLabel(mt, text="", font=ctk.CTkFont(family="Ubuntu Mono", size=10), text_color=MUTED, anchor="w", justify="left")
+        self.model_where.pack(fill="x", padx=10)
+        self.mscroll = ctk.CTkScrollableFrame(mt, fg_color=CARD); self.mscroll.pack(fill="both", expand=True, padx=4, pady=4)
+        ef = Figure(figsize=(10.2, 3.3), dpi=100, facecolor=CARD); ax = ef.add_axes([0, 0, 1, 1]); ax.axis("off")
+        eqs = [r"$\mathbf{Servo\ model}$  (each of the 6 servos, 6 substeps of $h=8.3$ ms per 50 ms command, Eqs. of Sec. IV-C):",
+               r"$\tilde v=\dfrac{m\,v+h\,[K(u_d-q)-g(q)]}{m+hD+h^2K},\quad g(q)=g_1\cos q+g_2\sin q$   (implicit spring-damper toward the command)",
+               r"$\tau=\dfrac{m}{h}(\tilde v-v)+g,\ \ |\tau|\leq u_{\max};\qquad v^+=\mathrm{clip}(v,\pm v_{\max}),\qquad q^+=\mathrm{clip}(q+h\,v^+,\,q_{\min},q_{\max})$",
+               r"$\mathbf{Command\ delay:}\ u_d(t)=u(t-T_d)$, one lumped $T_d$ for the hand (serial link + servo controller), fitted with the rest",
+               r"$\mathbf{Fit:}\ \min_\theta\ \sum_{\mathrm{windows}}\sum_{t=1}^{12}\rho_{0.5^\circ}\!\left(\hat q_t(\theta)-q_t\right)+\lambda\,\Vert\theta-\theta_{\mathrm{spec}}\Vert^2_{\Sigma}$   (0.6 s open-loop windows, Huber loss)"]
+        for i, e in enumerate(eqs): ax.text(0.01, 0.95 - i * 0.185, e, fontsize=12 if i else 13, color=INK, va="top")
+        cv = FigureCanvasTkAgg(ef, master=self.mscroll); cv.get_tk_widget().configure(bg=CARD, highlightthickness=0); cv.get_tk_widget().pack(fill="x", pady=(0, 6)); cv.draw()
+        self.img_par = ctk.CTkLabel(self.mscroll, text=""); self.img_par.pack(pady=4)
+        self.img_cur = ctk.CTkLabel(self.mscroll, text=""); self.img_cur.pack(pady=4)
+
+    def show_model(self, run, stored):
+        rep_d = run / "report"
+        if not (rep_d / "model_parameters.jpg").exists():
+            self.model_title.configure(text=f"no report for {run.name} yet"); return
+        self.model_title.configure(text=("Stored learned model (used by the controllers)" if stored else "Model learned in this session") + f" — run {run.name}")
+        self.model_where.configure(text=f"stored in  {rep_d}/model_parameters.jpg · model_curves.jpg · model_report.jpg\n"
+                                        f"parameters {run}/ext_fit/fits_ext.pt (+delay) and fits.pt · equations: INSPIRE/inspire_dynamics/servo_model(_ext).py, report Sec. IV-C")
+        W = 1000
+        for lbl, f in ((self.img_par, "model_parameters.jpg"), (self.img_cur, "model_curves.jpg")):
+            im = Image.open(rep_d / f); im = im.resize((W, int(im.height * W / im.width)))
+            lbl.configure(image=ctk.CTkImage(light_image=im, dark_image=im, size=im.size))
 
     # ---------------------------------------------------------------- control
     def start(self):
@@ -514,7 +547,11 @@ class SelfExploreWindow:
         self.proc = _sp.Popen(cmd, stdout=_sp.PIPE, stderr=_sp.STDOUT, text=True, bufsize=1, cwd=ROOT.parent, start_new_session=True)
         threading.Thread(target=self._reader, daemon=True).start()
         self.start_b.configure(state="disabled"); self.stop_b.configure(state="normal")
-        for k in self.stage_w: self.set_stage(k, "skip" if (k == "calibration" and not self.cal.get()) else "wait")
+        demo = self.mode.get() == "demo"
+        for k in self.stage_w:
+            skip = (k == "calibration" and not self.cal.get()) or (demo and k in ("test", "fit", "report"))
+            self.set_stage(k, "skip" if skip else "wait")
+        self.tabs.set("Live exploration")
         self.say(f"started on {hand} ({self.mode.get()} mode)")
 
     def stop(self):
@@ -555,6 +592,9 @@ class SelfExploreWindow:
             if ln.startswith("@@STAGE"):
                 parts = ln.split(None, 3); k, st = parts[1], parts[2]
                 self.set_stage(k, {"start": "run", "done": "done", "fail": "fail"}[st], "running…" if st == "start" else (parts[3] if len(parts) > 3 and st == "fail" else None))
+                if k == "model" and st == "done" and len(parts) > 3:
+                    mp = Path(parts[3]); mp = mp if mp.is_absolute() else ROOT.parent / mp
+                    self.show_model(mp, stored=self.mode.get() == "demo"); self.tabs.set("Learned model")
                 continue
             if ln.startswith("@@SUMMARY"): self.finish(Path(ln.split(None, 1)[1])); continue
             if ln == "@@EXIT": self.done(); continue

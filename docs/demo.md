@@ -68,7 +68,11 @@ In the GUI: **ARM** → pick a controller → click a gesture. **STOP** (or Esc)
 **SELF-EXPLORATION button** (purple, in the header). It opens a second window that runs a whole session on the hand the GUI is
 connected to (the GUI hands the serial port over and takes it back, DISARMED, at the end): optional R0 calibration (range, speed, loop
 timing; saved in the session folder, the shared servo map is not changed) → R1 closed-loop exploration → held-out test → delay-model
-fit → report JPEGs. `quick` ≈ 6 min, `full` ≈ 12 min, calibration ≈ 3 min more. Live: commands vs measured angles, largest servo force
+fit → report JPEGs. `demo` (default) ≈ 40 s: 30 s of exploration, no new fit, then the **stored** learned model (the one the
+controllers use) is shown. `quick` ≈ 6 min and `full` ≈ 12 min fit a new model. Calibration ≈ 3 min more. The **Learned model** tab
+shows the model equations, the full parameter table and the held-out curves, and says where they are stored:
+`INSPIRE/artifacts/exp05/r1_explore/<run>/report/model_{parameters,curves,report}.jpg`, the parameters in `<run>/ext_fit/fits_ext.pt`
+(+delay) and `<run>/fits.pt`, the equations in `INSPIRE/inspire_dynamics/servo_model.py` / `servo_model_ext.py` (report Sec. IV-C). Live: commands vs measured angles, largest servo force
 against the abort level, speed limits learned per round, held-out error (spec / learned / learned + delay), a log, and the stage list.
 On the real hand it first asks for confirmation that an operator is at the E-stop. The stats are saved in
 `INSPIRE/artifacts/demo/self_explore/<time>/summary.json` and `summary.txt` (calibration, rounds, contacts, held-out errors, delay,
