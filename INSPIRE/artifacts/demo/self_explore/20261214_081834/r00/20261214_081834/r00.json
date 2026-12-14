@@ -5,9 +5,9 @@
   "fake": false,
   "sigma": 300,
   "force_set": 300,
-  "output": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r00",
-  "write_map": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/servo_map.json",
-  "live_log": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/live.jsonl"
+  "output": "INSPIRE/artifacts/demo/self_explore/20261214_081834/r00",
+  "write_map": "INSPIRE/artifacts/demo/self_explore/20261214_081834/servo_map.json",
+  "live_log": "INSPIRE/artifacts/demo/self_explore/20261214_081834/live.jsonl"
  },
  "servos": {
   "index_proximal_joint": {
@@ -271,6 +271,6 @@
     499.98932716037416
    ]
   },
-  "r00_run": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r00/20261214_081834"
+  "r00_run": "INSPIRE/artifacts/demo/self_explore/20261214_081834/r00/20261214_081834"
  }
 }

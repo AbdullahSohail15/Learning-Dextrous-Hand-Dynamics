@@ -1,15 +1,15 @@
 {
- "session": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834",
+ "session": "INSPIRE/artifacts/demo/self_explore/20261214_081834",
  "mode": "quick",
  "hand": "real RH56E2",
  "sigma": 300,
  "started": "2026-12-14 08:18:34",
  "stages": {
-  "calibration": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r00/20261214_081834",
-  "exploration": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927",
-  "test": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/test_20261214_082434",
-  "fit": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/ext_fit",
-  "report": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/report/model_report.jpg"
+  "calibration": "INSPIRE/artifacts/demo/self_explore/20261214_081834/r00/20261214_081834",
+  "exploration": "INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927",
+  "test": "INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/test_20261214_082434",
+  "fit": "INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/ext_fit",
+  "report": "INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/report/model_report.jpg"
  },
  "calibration": {
   "loop_timing_ms": {
@@ -72,7 +72,7 @@
     "closed": 0.0
    }
   },
-  "servo_map": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/servo_map.json"
+  "servo_map": "INSPIRE/artifacts/demo/self_explore/20261214_081834/servo_map.json"
  },
  "exploration": {
   "status": "complete",
@@ -165,10 +165,10 @@
   }
  },
  "outputs": {
-  "run": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927",
-  "report_jpg": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/report/model_report.jpg",
-  "curves_jpg": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/report/model_curves.jpg",
-  "parameters_jpg": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/report/model_parameters.jpg"
+  "run": "INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927",
+  "report_jpg": "INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/report/model_report.jpg",
+  "curves_jpg": "INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/report/model_curves.jpg",
+  "parameters_jpg": "INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/report/model_parameters.jpg"
  },
  "finished": "2026-12-14 08:27:15"
 }

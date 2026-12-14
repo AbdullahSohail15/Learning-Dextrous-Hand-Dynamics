@@ -4,7 +4,7 @@
   "port": "/dev/ttyUSB0",
   "fake": false,
   "fake_contact_raw": null,
-  "servo_map": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/servo_map.json",
+  "servo_map": "INSPIRE/artifacts/demo/self_explore/20261214_081834/servo_map.json",
   "sigma": 300,
   "force_set": 500,
   "rounds": "5,5,10",
@@ -18,8 +18,8 @@
   "margin_mm": 2.0,
   "thumb_margin_mm": 8.0,
   "seed": 0,
-  "output": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r1",
-  "live_log": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/live.jsonl"
+  "output": "INSPIRE/artifacts/demo/self_explore/20261214_081834/r1",
+  "live_log": "INSPIRE/artifacts/demo/self_explore/20261214_081834/live.jsonl"
  },
  "status": "complete",
  "design": [

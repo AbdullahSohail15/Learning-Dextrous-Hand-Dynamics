@@ -30,12 +30,12 @@ LEARNED MODEL  command delay 84.0 ms
   little       speed limit   41.6 deg/s   held-out error 0.503 deg
 
 OUTPUTS
-  run: /Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927
-  report_jpg: /Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/report/model_report.jpg
-  curves_jpg: /Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/report/model_curves.jpg
-  parameters_jpg: /Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/report/model_parameters.jpg
-  stage calibration: /Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r00/20261214_081834
-  stage exploration: /Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927
-  stage test: /Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/test_20261214_082434
-  stage fit: /Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/ext_fit
-  stage report: /Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/report/model_report.jpg
+  run: INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927
+  report_jpg: INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/report/model_report.jpg
+  curves_jpg: INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/report/model_curves.jpg
+  parameters_jpg: INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/report/model_parameters.jpg
+  stage calibration: INSPIRE/artifacts/demo/self_explore/20261214_081834/r00/20261214_081834
+  stage exploration: INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927
+  stage test: INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/test_20261214_082434
+  stage fit: INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/ext_fit
+  stage report: INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/report/model_report.jpg
