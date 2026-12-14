@@ -20,6 +20,7 @@ from inspire_dynamics import servo_model as sm, servo_model_ext as se
 
 ap = argparse.ArgumentParser(); ap.add_argument("--run", required=True); ap.add_argument("--iters", type=int, default=600)
 ap.add_argument("--contact-g", type=float, default=200.0); ap.add_argument("--prior-weight", type=float, default=1e-3)
+ap.add_argument("--variants", default="base,+delay,all", help="which variants to fit (demo quick mode: +delay)")
 args = ap.parse_args(); torch.set_num_threads(6)
 run = Path(args.run); out = run / "ext_fit"; out.mkdir(exist_ok=True)
 kin = InspireKin("cpu"); z = np.load(run / "explore.npz"); F = torch.load(run / "fits.pt", weights_only=False)
@@ -46,6 +47,7 @@ prior, _ = se.from_base(th_n0); sig = torch.tensor([math.log(1.5)] * 3 + [math.l
 base_err = sm.window_error(th_reg, [(test[0], test[1], test[3], test[4])], lo, hi)[0][0]  # same windows (s >= KD)
 print(f"servo_model REG on held-out: {base_err:.3f} deg", flush=True)
 VARIANTS = {"base": {}, "+delay": dict(use_delay=True), "all": dict(use_delay=True, use_bias=True, use_asym=True)}
+VARIANTS = {k: v for k, v in VARIANTS.items() if k in args.variants.split(",")}
 rep = dict(run=str(run), test=str(tests[-1]), train_windows=int(train[0].shape[0]), test_windows=int(test[0].shape[0]),
            servo_model_REG_err_deg=base_err, variants={})
 fits = {}

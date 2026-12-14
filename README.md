@@ -182,6 +182,14 @@ REAL_WORLD/host_setup/start_grasp_model.sh                       # VM: adaptive 
 REAL_WORLD/host_setup/start_gesture_gui.sh --fake                # either one without the hand (simulated RS485 hand)
 ```
 
+Demo (one script for every step: exploration + report, two-stack gesture GUI, MuJoCo cube; [docs/demo.md](docs/demo.md)):
+
+```bash
+./demo.sh help
+./demo.sh gestures-sim      # gesture benchmark GUI on the learned-model hand + RViz (no hardware)
+./demo.sh cube              # MuJoCo cube rotation on the Mac (CEM-MPC + learned servo model)
+```
+
 ## Documentation
 
 | Page | Contents |
@@ -190,6 +198,7 @@ REAL_WORLD/host_setup/start_gesture_gui.sh --fake                # either one wi
 | [docs/shadow.md](docs/shadow.md) | Shadow Hand commands: self-exploration → fit → gesture and cube benchmarks → analysis → videos → demo |
 | [docs/inspire.md](docs/inspire.md) | Inspire RH56 commands: setup → self-exploration → gestures → cube → analysis → videos → demo |
 | [docs/real_world.md](docs/real_world.md) | Real Inspire RH56E2: Mac/VM setup, RS485 driver, R0 range → R1 self-exploration + learned model → R2 gestures → gesture GUI → R3 adaptive grasp, results, troubleshooting |
+| [docs/demo.md](docs/demo.md) | Demo runbook: `./demo.sh` commands, two-stack gesture GUI (real hand or learned-model simulation), MuJoCo cube, model report JPEGs |
 | [docs/method.md](docs/method.md) | The model, D-optimal exploration, CEM, RRT, iLQR/TVLQR, CBF, terminal state and fallback (with equations) |
 | [SHADOW/README.md](SHADOW/README.md), [INSPIRE/README.md](INSPIRE/README.md) | Code layout: what every module and script does |
 | `*/experiments/`, `*/result_summaries/` | Plan and full results of every experiment above |
