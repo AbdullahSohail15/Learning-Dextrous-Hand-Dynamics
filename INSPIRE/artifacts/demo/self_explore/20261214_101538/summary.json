@@ -1,0 +1,74 @@
+{
+ "session": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_101538",
+ "mode": "demo",
+ "hand": "real RH56E2",
+ "sigma": 300,
+ "started": "2026-12-14 10:15:38",
+ "stages": {
+  "calibration": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_101538/r00/20261214_101539"
+ },
+ "calibration": {
+  "loop_timing_ms": {
+   "steps": 200,
+   "period_ms_median": 49.99896600020293,
+   "period_ms_p95": 64.18586200070422,
+   "period_ms_max": 96.87900400058425,
+   "io_ms_median": 41.12827450080658,
+   "io_ms_p95": 62.38229390000924
+  },
+  "speed_raw_per_s": {
+   "index_proximal_joint": {
+    "open": 496.8041285499534,
+    "closed": null
+   },
+   "middle_proximal_joint": {
+    "open": 480.8210796751817,
+    "closed": null
+   },
+   "ring_proximal_joint": {
+    "open": 474.2079459881281,
+    "closed": null
+   },
+   "pinky_proximal_joint": {
+    "open": 488.4762562629258,
+    "closed": null
+   },
+   "thumb_proximal_pitch_joint": {
+    "open": 344.35727284174783,
+    "closed": null
+   },
+   "thumb_proximal_yaw_joint": {
+    "open": 679.7412601111522,
+    "closed": 732.6175006805113
+   }
+  },
+  "reached_raw": {
+   "index_proximal_joint": {
+    "open": 996.0,
+    "closed": 1.0
+   },
+   "middle_proximal_joint": {
+    "open": 995.0,
+    "closed": 0.0
+   },
+   "ring_proximal_joint": {
+    "open": 997.0,
+    "closed": 0.0
+   },
+   "pinky_proximal_joint": {
+    "open": 998.0,
+    "closed": 0.0
+   },
+   "thumb_proximal_pitch_joint": {
+    "open": 998.0,
+    "closed": null
+   },
+   "thumb_proximal_yaw_joint": {
+    "open": 971.0,
+    "closed": 0.0
+   }
+  },
+  "servo_map": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_101538/servo_map.json"
+ },
+ "finished": "2026-12-14 10:18:23"
+}

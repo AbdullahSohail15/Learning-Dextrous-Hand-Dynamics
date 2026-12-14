@@ -1,0 +1,276 @@
+{
+ "args": {
+  "at_bench": true,
+  "port": "/dev/ttyUSB0",
+  "fake": false,
+  "sigma": 300,
+  "force_set": 300,
+  "output": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_101538/r00",
+  "write_map": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_101538/servo_map.json",
+  "live_log": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_101538/live.jsonl"
+ },
+ "servos": {
+  "index_proximal_joint": {
+   "open": {
+    "raw_target": 1000,
+    "raw_reached": 996.0,
+    "blocked": false,
+    "seconds": 2.59,
+    "speed_raw_per_s": 496.8041285499534,
+    "max_force_g": 155.0
+   },
+   "back_from_open": {
+    "raw_target": 49.999999999999886,
+    "raw_reached": 49.0,
+    "blocked": false,
+    "seconds": 2.5,
+    "speed_raw_per_s": 500.4410609696146,
+    "max_force_g": 144.0
+   },
+   "closed": {
+    "raw_target": 0,
+    "raw_reached": 1.0,
+    "blocked": false,
+    "seconds": 0.78,
+    "speed_raw_per_s": null,
+    "max_force_g": 27.0
+   },
+   "back_from_closed": {
+    "raw_target": 49.999999999999886,
+    "raw_reached": 46.0,
+    "blocked": false,
+    "seconds": 0.91,
+    "speed_raw_per_s": null,
+    "max_force_g": 59.0
+   }
+  },
+  "middle_proximal_joint": {
+   "open": {
+    "raw_target": 1000,
+    "raw_reached": 995.0,
+    "blocked": false,
+    "seconds": 2.54,
+    "speed_raw_per_s": 480.8210796751817,
+    "max_force_g": 76.2
+   },
+   "back_from_open": {
+    "raw_target": 49.999999999999886,
+    "raw_reached": 48.0,
+    "blocked": false,
+    "seconds": 2.63,
+    "speed_raw_per_s": 517.6323205806215,
+    "max_force_g": 74.2
+   },
+   "closed": {
+    "raw_target": 0,
+    "raw_reached": 0.0,
+    "blocked": false,
+    "seconds": 0.78,
+    "speed_raw_per_s": null,
+    "max_force_g": 59.8
+   },
+   "back_from_closed": {
+    "raw_target": 49.999999999999886,
+    "raw_reached": 49.0,
+    "blocked": false,
+    "seconds": 0.82,
+    "speed_raw_per_s": null,
+    "max_force_g": 56.8
+   }
+  },
+  "ring_proximal_joint": {
+   "open": {
+    "raw_target": 1000,
+    "raw_reached": 997.0,
+    "blocked": false,
+    "seconds": 2.62,
+    "speed_raw_per_s": 474.2079459881281,
+    "max_force_g": 78.0
+   },
+   "back_from_open": {
+    "raw_target": 49.999999999999886,
+    "raw_reached": 51.0,
+    "blocked": false,
+    "seconds": 2.58,
+    "speed_raw_per_s": 495.8283836566553,
+    "max_force_g": 71.0
+   },
+   "closed": {
+    "raw_target": 0,
+    "raw_reached": 0.0,
+    "blocked": false,
+    "seconds": 0.73,
+    "speed_raw_per_s": null,
+    "max_force_g": 113.0
+   },
+   "back_from_closed": {
+    "raw_target": 49.999999999999886,
+    "raw_reached": 51.0,
+    "blocked": false,
+    "seconds": 0.73,
+    "speed_raw_per_s": null,
+    "max_force_g": 110.0
+   }
+  },
+  "pinky_proximal_joint": {
+   "open": {
+    "raw_target": 1000,
+    "raw_reached": 998.0,
+    "blocked": false,
+    "seconds": 2.58,
+    "speed_raw_per_s": 488.4762562629258,
+    "max_force_g": 127.3
+   },
+   "back_from_open": {
+    "raw_target": 49.999999999999886,
+    "raw_reached": 50.0,
+    "blocked": false,
+    "seconds": 2.61,
+    "speed_raw_per_s": 502.6101516852736,
+    "max_force_g": 125.3
+   },
+   "closed": {
+    "raw_target": 0,
+    "raw_reached": 0.0,
+    "blocked": false,
+    "seconds": 0.78,
+    "speed_raw_per_s": null,
+    "max_force_g": 22.7
+   },
+   "back_from_closed": {
+    "raw_target": 49.999999999999886,
+    "raw_reached": 50.0,
+    "blocked": false,
+    "seconds": 0.82,
+    "speed_raw_per_s": null,
+    "max_force_g": 44.3
+   }
+  },
+  "thumb_proximal_pitch_joint": {
+   "open": {
+    "raw_target": 1000,
+    "raw_reached": 998.0,
+    "blocked": false,
+    "seconds": 1.19,
+    "speed_raw_per_s": 344.35727284174783,
+    "max_force_g": 18.0
+   },
+   "back_from_open": {
+    "raw_target": 790.0,
+    "raw_reached": 793.0,
+    "blocked": false,
+    "seconds": 1.19,
+    "speed_raw_per_s": 335.9851675490369,
+    "max_force_g": 16.0
+   },
+   "closed": {
+    "skipped": "target pose penetrates 6.6 mm (hull model)"
+   },
+   "back_from_closed": {
+    "raw_target": 790.0,
+    "raw_reached": 791.0,
+    "blocked": false,
+    "seconds": 0.53,
+    "speed_raw_per_s": null,
+    "max_force_g": 2.0
+   }
+  },
+  "thumb_proximal_yaw_joint": {
+   "open": {
+    "raw_target": 1000,
+    "raw_reached": 971.0,
+    "blocked": false,
+    "seconds": 1.27,
+    "speed_raw_per_s": 679.7412601111522,
+    "max_force_g": 25.200000000000003
+   },
+   "back_from_open": {
+    "raw_target": 608.0,
+    "raw_reached": 579.0,
+    "blocked": false,
+    "seconds": 1.3,
+    "speed_raw_per_s": 679.8221632589709,
+    "max_force_g": 18.200000000000003
+   },
+   "closed": {
+    "raw_target": 0,
+    "raw_reached": 0.0,
+    "blocked": false,
+    "seconds": 1.81,
+    "speed_raw_per_s": 732.6175006805113,
+    "max_force_g": 13.799999999999997
+   },
+   "back_from_closed": {
+    "raw_target": 608.0,
+    "raw_reached": 579.0,
+    "blocked": false,
+    "seconds": 1.84,
+    "speed_raw_per_s": 656.7253390026809,
+    "max_force_g": 11.200000000000003
+   }
+  }
+ },
+ "timing_hold": {
+  "steps": 200,
+  "period_ms_median": 49.99896600020293,
+  "period_ms_p95": 64.18586200070422,
+  "period_ms_max": 96.87900400058425,
+  "io_ms_median": 41.12827450080658,
+  "io_ms_p95": 62.38229390000924
+ },
+ "timing_moves": {
+  "steps": 922,
+  "period_ms_median": 49.99992700140865,
+  "period_ms_p95": 71.84778900045785,
+  "period_ms_max": 407.02497699930973,
+  "io_ms_median": 40.4294244999619,
+  "io_ms_p95": 63.89401505075511
+ },
+ "servo_map": {
+  "note": "experiment 05 R0: linear servo map, raw 1000 = URDF lower limit (open), raw 0 = upper limit (closed); model order thumb_proximal_yaw_joint,thumb_proximal_pitch_joint,index_proximal_joint,middle_proximal_joint,ring_proximal_joint,pinky_proximal_joint",
+  "raw_open": [
+   1000.0,
+   1000.0,
+   1000.0,
+   1000.0,
+   1000.0,
+   1000.0
+  ],
+  "raw_closed": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "raw_reach_min": [
+   5.0,
+   795.0,
+   6.0,
+   5.0,
+   5.0,
+   5.0
+  ],
+  "raw_reach_max": [
+   966.0,
+   993.0,
+   991.0,
+   990.0,
+   992.0,
+   993.0
+  ],
+  "measured_speed_raw_per_s_at_sigma": {
+   "sigma": 300,
+   "speeds": [
+    706.1793803958317,
+    344.35727284174783,
+    496.8041285499534,
+    480.8210796751817,
+    474.2079459881281,
+    488.4762562629258
+   ]
+  },
+  "r00_run": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_101538/r00/20261214_101539"
+ }
+}

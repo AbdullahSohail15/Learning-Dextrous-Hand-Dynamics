@@ -1,0 +1,47 @@
+{
+ "note": "experiment 05 R0: linear servo map, raw 1000 = URDF lower limit (open), raw 0 = upper limit (closed); model order thumb_proximal_yaw_joint,thumb_proximal_pitch_joint,index_proximal_joint,middle_proximal_joint,ring_proximal_joint,pinky_proximal_joint",
+ "raw_open": [
+  1000.0,
+  1000.0,
+  1000.0,
+  1000.0,
+  1000.0,
+  1000.0
+ ],
+ "raw_closed": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "raw_reach_min": [
+  5.0,
+  795.0,
+  6.0,
+  5.0,
+  5.0,
+  5.0
+ ],
+ "raw_reach_max": [
+  966.0,
+  993.0,
+  991.0,
+  990.0,
+  992.0,
+  993.0
+ ],
+ "measured_speed_raw_per_s_at_sigma": {
+  "sigma": 300,
+  "speeds": [
+   706.1793803958317,
+   344.35727284174783,
+   496.8041285499534,
+   480.8210796751817,
+   474.2079459881281,
+   488.4762562629258
+  ]
+ },
+ "r00_run": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_101538/r00/20261214_101539"
+}

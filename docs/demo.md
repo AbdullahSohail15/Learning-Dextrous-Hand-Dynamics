@@ -100,10 +100,12 @@ the stacks differ in accuracy, path and safety margin rather than speed.
 
 Sliders scale the learned servo model of one servo or all six (stiffness, damping, inertia, speed limit, torque cap) and set the
 command delay and a position offset; presets (learned, no delay, too fast/slow, too soft, heavy, offset +10°, weak torque, wrong
-everything). Three views update live: the real hand's held-out program with the learned and the tweaked predictions and their
-held-out errors (badge: OK / a bit off / WRONG), the step response of a servo, and CEM-MPC on a gesture planned with the tweaked model
-while the hand is the learned model (simulation only). Example: "wrong everything" gives 7.75° against 0.69° and misses the fist
-(3.7° vs 0.5°). Code: `INSPIRE/scripts/demo/model_lab_gui.py`.
+everything). Click a gesture: CEM-MPC planning with the learned model and CEM-MPC planning with your model run side by side, live,
+on the simulated hand (the learned model), from the open hand; result cards, servo angles, error over time, per-servo error and a run
+table. The second tab compares the predictions against the real hand's held-out data (badge: OK / a bit off / WRONG) and shows a step
+response. Example: "wrong everything" gives 7.75° against 0.69° and misses the fist (3.7° vs 0.5°).
+"Use this model in the gesture GUI" sends the tweak to the real-hand gesture GUI (controller "CEM-MPC · Model Lab model").
+Code: `INSPIRE/scripts/demo/model_lab_gui.py`.
 
 ## Teleoperation from the asMagic iPhone app
 

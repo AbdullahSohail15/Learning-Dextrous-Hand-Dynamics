@@ -100,6 +100,23 @@ def closed_loop(th_ctl, dl_ctl, goal_name, seconds=5.0):
     return np.array(ts), np.array(rm), x[0, :6].numpy()
 
 
+def live_pair(th_ctl, dl_ctl, goal_name, seconds=5.0):
+    """Both planners run side by side on their own copy of the simulated hand (= the learned model), from the open hand.
+    Yields one dict per 50 ms step: time, hand pose and current target (deg) of each planner."""
+    lod, hid = LO / D2R, HI / D2R; goal = torch.tensor(G.goal[goal_name] / D2R, dtype=torch.float32)[None]
+    start = torch.tensor(G.goal["open"] / D2R, dtype=torch.float32); sims = {}
+    for key, (th, dl, sw) in (("learned", (TH0, DL0, FX["switches"])), ("yours", (th_ctl, dl_ctl, SW))):
+        sims[key] = dict(plant=CX.ModelStepExt(TH0, DL0, LO, HI, FX["switches"]), ctl=CX.CEM(CX.ModelStepExt(th, dl, LO, HI, sw), lod, hid, seed=0),
+                         x=torch.cat([start, torch.zeros(6)] + [start] * se.KD)[None], prev=start[None].clone(), q=None)
+    for k in range(int(seconds / 0.05)):
+        out = dict(t=(k + 1) * 0.05)
+        for key, d in sims.items():
+            if k % 3 == 0: d["q"] = d["ctl"].plan(d["x"], d["prev"], goal)
+            u = d["q"][:, k % 3]; d["x"] = d["plant"](d["x"], u); d["prev"] = u
+            out[key] = (d["x"][0, :6].numpy().copy(), u[0].numpy().copy())
+        yield out
+
+
 BASE_ERR = held_out_error(TH0, DL0); BASE_PRED = predict_segment(TH0, DL0)
 if args.no_gui_test:
     st = dict(servo=-1, mult={k: 1.0 for k, _, _ in PARAMS}, delay_ms=0.0, offset_deg=0.0)
@@ -114,7 +131,7 @@ GOOD, WARN, BAD, LRN, TWK = "#22c55e", "#f59e0b", "#ef4444", "#fb923c", "#c084fc
 UI = float(__import__("os").environ.get("RH56_UI_SCALE", "1.5"))     # the VM screen is 3840x2400: draw everything 1.5x larger
 ctk.set_widget_scaling(UI); ctk.set_window_scaling(UI)
 ctk.set_appearance_mode("dark")
-root = ctk.CTk(fg_color=BG); root.title("Inspire RH56E2 — Model Lab"); root.geometry("1800x1150+0+0")
+root = ctk.CTk(fg_color=BG); root.title("Inspire RH56E2 — Model Lab"); root.geometry("1800x1260+0+0")
 F = lambda s, w="normal": ctk.CTkFont(family="Ubuntu", size=s, weight=w)
 import matplotlib as mpl
 mpl.rcParams.update({"font.family": "Ubuntu", "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#334155", "axes.facecolor": CARD,
@@ -193,15 +210,30 @@ for i, (name, d) in enumerate(PRESETS):
     ctk.CTkButton(gp, text=name, height=34, corner_radius=10, font=F(12, "bold"), fg_color=CARD2, hover_color="#334155", border_width=1,
                   border_color=LINE, command=lambda d=d: apply_preset(d)).grid(row=i // 3, column=i % 3, padx=3, pady=3, sticky="ew")
 for c in range(3): gp.grid_columnconfigure(c, weight=1)
-note = ctk.CTkLabel(left, text="For reference: the datasheet (spec) model scores 2.06° on the same real data,\n"
-                    "the learned model without the delay 1.29°, with the delay 0.69°.", font=F(10), text_color=MUTED, justify="left"); note.pack(anchor="w", pady=(6, 0))
+note = ctk.CTkLabel(left, text="reference on the same real data: spec model 2.06°, learned without delay 1.29°, with delay 0.69°",
+                    font=F(11), text_color=MUTED, justify="left"); note.pack(anchor="w", pady=(4, 0))
 
-cc = card(left, "Consequence for control"); cc.pack(fill="x", pady=(12, 0))
-gest_var = tk.StringVar(value="fist")
-ctk.CTkOptionMenu(cc, values=[g for g in G.names if g != "open"], variable=gest_var, font=F(12), fg_color=CARD2, button_color="#334155").pack(fill="x", padx=14)
-run_b = ctk.CTkButton(cc, text="Run CEM-MPC with this model  (open → gesture)", height=40, corner_radius=12, font=F(13, "bold"),
-                      fg_color="#7c3aed", hover_color="#6d28d9", command=lambda: start_closed_loop()); run_b.pack(fill="x", padx=14, pady=10)
-cl_lbl = ctk.CTkLabel(cc, text="planner uses your model · the 'hand' is the learned model", font=F(11), text_color=MUTED); cl_lbl.pack(pady=(0, 10))
+from PIL import Image
+THUMBS = ROOT / "assets/inspire_hand/gesture_thumbs"
+
+
+def _thumb(g, size):
+    im = Image.open(THUMBS / f"{g}.png").convert("RGBA"); a_ = np.asarray(im).copy(); a_[a_[..., :3].min(-1) > 235, 3] = 0
+    im = Image.fromarray(a_); bb = im.getbbox(); im = im.crop(bb) if bb else im
+    im.thumbnail((size, size)); return ctk.CTkImage(light_image=im, dark_image=im, size=im.size)
+
+
+thumb_s = {g: _thumb(g, 52) for g in G.names}; thumb_l = {g: _thumb(g, 120) for g in G.names}
+cc = card(left, "Gestures: click to test your model"); cc.pack(fill="x", pady=(12, 0))
+gg = ctk.CTkFrame(cc, fg_color="transparent"); gg.pack(fill="x", padx=10)
+gbtn = {}
+for i, g in enumerate([g for g in G.names if g != "open"]):
+    b_ = ctk.CTkButton(gg, image=thumb_s[g], text=g.replace("_", " "), compound="top", height=84, corner_radius=12, font=F(11),
+                       fg_color=CARD2, hover_color="#334155", border_width=2, border_color=CARD2, command=lambda g=g: start_gesture(g))
+    b_.grid(row=i // 4, column=i % 4, padx=3, pady=3, sticky="ew"); gbtn[g] = b_
+for c in range(4): gg.grid_columnconfigure(c, weight=1)
+cl_lbl = ctk.CTkLabel(cc, text="both planners start from the open hand · the hand is the simulated (learned-model) hand", font=F(11),
+                      text_color=MUTED, wraplength=390, justify="left"); cl_lbl.pack(padx=14, pady=(4, 10), anchor="w")
 
 lk = card(left, "Use it on the real hand"); lk.pack(fill="x", pady=(12, 0))
 ctk.CTkButton(lk, text="Use this model in the gesture GUI", height=40, corner_radius=12, font=F(13, "bold"), fg_color="#0e7490",
@@ -216,10 +248,14 @@ def send_to_gesture_gui():
     lk_lbl.configure(text=f"saved {time.strftime('%H:%M:%S')}: {mt.describe(snap, DL0.item() * 1000)} (held-out {err:.2f}°)\n"
                           f"→ gesture GUI: 'CEM-MPC · Model Lab model'", text_color="#22d3ee")
 
-right = card(body); right.pack(side="left", fill="both", expand=True)
+rightc = card(body); rightc.pack(side="left", fill="both", expand=True)
+tabs = ctk.CTkTabview(rightc, fg_color=CARD, segmented_button_fg_color=CARD2, segmented_button_selected_color="#7c3aed",
+                      segmented_button_selected_hover_color="#6d28d9", text_color=INK); tabs.pack(fill="both", expand=True, padx=6, pady=(0, 6))
+tabs._segmented_button.configure(font=F(15, "bold"), height=36)
+T_G = tabs.add("Gesture response"); right = tabs.add("Prediction vs real data")
 kpi = ctk.CTkFrame(right, fg_color="transparent"); kpi.pack(fill="x", padx=14, pady=(12, 0))
 K_ERR = ctk.CTkLabel(kpi, text="", font=F(15, "bold"), text_color=INK, justify="left", anchor="w"); K_ERR.pack(side="left")
-fig = Figure(figsize=(12.6, 9.4), dpi=int(100 * UI)); fig.subplots_adjust(left=0.06, right=0.985, top=0.95, bottom=0.06, hspace=0.42, wspace=0.18)
+fig = Figure(figsize=(12.6, 9.0), dpi=int(100 * UI)); fig.subplots_adjust(left=0.06, right=0.985, top=0.95, bottom=0.06, hspace=0.42, wspace=0.18)
 gs = fig.add_gridspec(3, 6, height_ratios=[1, 1, 1.25])
 ax_s = [fig.add_subplot(gs[r_, c_ * 2:c_ * 2 + 2]) for r_ in range(2) for c_ in range(3)]
 ax_step = fig.add_subplot(gs[2, 0:3]); ax_cl = fig.add_subplot(gs[2, 3:6])
@@ -271,24 +307,123 @@ def draw_cl():
     ax_cl.cla(); ax_cl.axhline(2, color="#475569", ls=":", lw=1); ax_cl.grid(True)
     ax_cl.set_title("Consequence: CEM-MPC on a gesture (hand = learned model)"); ax_cl.set_xlabel("time (s)"); ax_cl.set_ylabel("RMSE to the goal (°)")
     if CL["learned"] is None:
-        ax_cl.text(0.5, 0.5, "press 'Run CEM-MPC with this model'", transform=ax_cl.transAxes, ha="center", color=MUTED); return
+        ax_cl.text(0.5, 0.5, "click a gesture on the left", transform=ax_cl.transAxes, ha="center", color=MUTED); return
     for key, col, lab in (("learned", LRN, "learned model"), ("tweaked", TWK, "your model")):
         t, r, _ = CL[key]; ax_cl.plot(t, r, color=col, lw=2.2, ls="-" if key == "learned" else "--", label=f"{lab}: final {r[-1]:.2f}°")
     ax_cl.legend(fontsize=9, loc="upper right")
 
 
-def start_closed_loop():
-    run_b.configure(state="disabled", text="running …"); snap = {k: (dict(v) if isinstance(v, dict) else v) for k, v in S.items()}; g = gest_var.get()
+# ------------------------------------------------------------------------------------------------ gesture response tab
+SCOL = ["#f87171", "#facc15", "#34d399", "#60a5fa", "#a78bfa", "#e5e7eb"]
+top_ = ctk.CTkFrame(T_G, fg_color="transparent"); top_.pack(fill="x", padx=6, pady=(2, 0))
+tgt_img = ctk.CTkLabel(top_, text="", image=thumb_l["fist"], width=130); tgt_img.pack(side="left")
+tcol = ctk.CTkFrame(top_, fg_color="transparent"); tcol.pack(side="left", padx=10)
+tgt_name = ctk.CTkLabel(tcol, text="click a gesture on the left", font=F(22, "bold"), text_color=INK, anchor="w"); tgt_name.pack(anchor="w")
+tgt_sub = ctk.CTkLabel(tcol, text="", font=F(12), text_color=MUTED, anchor="w", justify="left"); tgt_sub.pack(anchor="w")
+chips = {}
+for key, col, ttl in (("yours", TWK, "YOUR MODEL"), ("learned", LRN, "LEARNED MODEL")):
+    f_ = ctk.CTkFrame(top_, fg_color=CARD2, corner_radius=14, border_width=2, border_color=col); f_.pack(side="right", padx=6)
+    ctk.CTkLabel(f_, text=ttl, font=F(11, "bold"), text_color=col).pack(anchor="w", padx=14, pady=(8, 0))
+    v_ = ctk.CTkLabel(f_, text="—", font=F(24, "bold"), text_color=INK, width=230, anchor="w"); v_.pack(anchor="w", padx=14)
+    d_ = ctk.CTkLabel(f_, text="", font=F(11), text_color=MUTED, anchor="w"); d_.pack(anchor="w", padx=14, pady=(0, 8)); chips[key] = (f_, v_, d_)
+gfig = Figure(figsize=(12.6, 6.4), dpi=int(100 * UI)); gfig.subplots_adjust(left=0.06, right=0.985, top=0.93, bottom=0.09, hspace=0.45, wspace=0.16)
+gax_l, gax_y = gfig.add_subplot(2, 2, 1), gfig.add_subplot(2, 2, 2); gax_r, gax_b = gfig.add_subplot(2, 2, 3), gfig.add_subplot(2, 2, 4)
+gcanvas = FigureCanvasTkAgg(gfig, master=T_G); gcanvas.get_tk_widget().configure(bg=CARD, highlightthickness=0)
+gcanvas.get_tk_widget().pack(fill="both", expand=True, padx=4, pady=4)
+from tkinter import ttk
+st_ = ttk.Style(); st_.theme_use("default")
+st_.configure("L.Treeview", rowheight=int(24 * UI), font=("Ubuntu", int(11 * UI)), background=CARD, fieldbackground=CARD, foreground=INK, borderwidth=0)
+st_.configure("L.Treeview.Heading", font=("Ubuntu", int(10 * UI), "bold"), background=CARD2, foreground=MUTED, relief="flat")
+COLS_ = [("gesture", 110), ("your model", 330), ("yours: result", 120), ("yours RMSE °", 100), ("yours t→2° s", 100), ("learned RMSE °", 110), ("learned t→2° s", 110)]
+tree = ttk.Treeview(T_G, columns=[c for c, _ in COLS_], show="headings", height=5, style="L.Treeview")
+for c, w in COLS_: tree.heading(c, text=c); tree.column(c, width=int(w * UI), anchor="center")
+tree.tag_configure("ok", foreground=GOOD); tree.tag_configure("bad", foreground=BAD); tree.pack(fill="x", padx=8, pady=(0, 8))
+LIVE = dict(run=False, data=[], goal=None, done=False)
+
+
+def t2(ts, r):
+    i = np.where(r < 2.0)[0]; return ts[i[0]] if len(i) else float("nan")
+
+
+def draw_live():
+    D = list(LIVE["data"]); g = LIVE["goal"]
+    for ax in (gax_l, gax_y, gax_r, gax_b): ax.cla(); ax.grid(True)
+    gax_l.set_title("Planner with the LEARNED model: hand (solid), target (dashed)"); gax_y.set_title("Planner with YOUR model: hand (solid), target (dashed)")
+    gax_r.set_title("Error to the gesture"); gax_r.set_xlabel("time (s)"); gax_r.set_ylabel("RMSE (°)"); gax_r.axhline(2, color="#475569", ls=":", lw=1)
+    gax_b.set_title("Error per servo now (°)")
+    for ax in (gax_l, gax_y): ax.set_xlim(0, 5); ax.set_ylim(-5, 95); ax.set_ylabel("angle (°)")
+    gax_r.set_xlim(0, 5)
+    if not D: canvas_msg(); gcanvas.draw_idle(); return
+    ts = np.array([d["t"] for d in D]); goal = G.goal[g] / D2R
+    for ax, key in ((gax_l, "learned"), (gax_y, "yours")):
+        P = np.array([d[key][0] for d in D]); U = np.array([d[key][1] for d in D])
+        for j in range(6):
+            ax.plot(ts, P[:, j], color=SCOL[j], lw=2, label=SERV[j]); ax.plot(ts, U[:, j], color=SCOL[j], lw=1, ls="--", alpha=0.7)
+            ax.plot([5], [goal[j]], marker="<", color=SCOL[j], ms=7)
+    gax_l.legend(fontsize=8, ncol=3, loc="upper right")
+    res = {}
+    for key, col, lab in (("learned", LRN, "learned model"), ("yours", TWK, "your model")):
+        P = np.array([d[key][0] for d in D]); r = np.sqrt(((P - goal) ** 2).mean(1)); res[key] = (r, P[-1])
+        gax_r.plot(ts, r, color=col, lw=2.4, ls="-" if key == "learned" else "--", label=f"{lab}: {r[-1]:.2f}°")
+    gax_r.legend(fontsize=9, loc="upper right")
+    x_ = np.arange(6); e_l = np.abs(res["learned"][1] - goal); e_y = np.abs(res["yours"][1] - goal)
+    gax_b.bar(x_ - 0.2, e_l, 0.38, color=LRN, label="learned model"); gax_b.bar(x_ + 0.2, e_y, 0.38, color=TWK, label="your model")
+    gax_b.set_xticks(x_); gax_b.set_xticklabels(SERV, fontsize=9); gax_b.axhline(2, color="#475569", ls=":", lw=1); gax_b.legend(fontsize=9)
+    for key in ("learned", "yours"):
+        r = res[key][0]; ok = r[-1] < 2.0; f_, v_, d_ = chips[key]
+        if LIVE["done"]:
+            v_.configure(text=("✔ reached" if ok else "✘ missed"), text_color=GOOD if ok else BAD)
+            d_.configure(text=f"final {r[-1]:.2f}°  ·  2° at {t2(ts, r):.2f} s" if ok else f"final {r[-1]:.2f}° (needs < 2°)")
+        else:
+            v_.configure(text=f"{r[-1]:.1f}°", text_color=INK); d_.configure(text=f"t = {ts[-1]:.2f} s  ·  running …")
+    gcanvas.draw_idle()
+
+
+def canvas_msg():
+    gax_r.text(0.5, 0.5, "click a gesture on the left", transform=gax_r.transAxes, ha="center", color=MUTED)
+
+
+def tick_live():
+    if LIVE["run"] or LIVE["done"]: draw_live()
+    if LIVE["done"]:
+        LIVE["done"] = False; finish_run()
+    root.after(100, tick_live)
+
+
+def start_gesture(g):
+    if LIVE["run"]: return
+    tabs.set("Gesture response"); snap = {k: (dict(v) if isinstance(v, dict) else v) for k, v in S.items()}
+    LIVE.update(run=True, data=[], goal=g, snap=snap, done=False)
+    for k_, b_ in gbtn.items(): b_.configure(border_color=TWK if k_ == g else CARD2)
+    tgt_img.configure(image=thumb_l[g]); tgt_name.configure(text=g.replace("_", " "))
+    tgt_sub.configure(text=f"your model: {mt.describe(snap, DL0.item() * 1000)}\nboth planners: CEM-MPC, 5 s from the open hand, on the simulated hand")
+    cl_lbl.configure(text=f"running {g} …", text_color=MUTED)
 
     def work():
-        th, dl = tweaked(snap)
-        if CL["goal"] != g or CL["learned"] is None: CL["learned"] = closed_loop(TH0, DL0, g)
-        CL["tweaked"] = closed_loop(th, dl, g); CL["goal"] = g
-        r0, r1 = CL["learned"][1][-1], CL["tweaked"][1][-1]
-        msg = f"{g}: learned planner {r0:.2f}° · your planner {r1:.2f}° " + ("✔ still reaches it" if r1 < 2 else "✘ misses the gesture")
-        root.after(0, lambda: (cl_lbl.configure(text=msg, text_color=GOOD if r1 < 2 else BAD), run_b.configure(state="normal", text="Run CEM-MPC with this model  (open → gesture)"),
-                               draw_cl(), canvas.draw_idle()))
+        th, dl = tweaked(snap); t0 = time.time()
+        for k, d in enumerate(live_pair(th, dl, g)):
+            LIVE["data"].append(d); time.sleep(max(0.0, t0 + d["t"] - time.time()))   # play at real speed
+        LIVE["run"] = False; LIVE["done"] = True
     threading.Thread(target=work, daemon=True).start()
 
 
+def nz(v):
+    return "—" if not np.isfinite(v) else f"{v:.2f}"
+
+
+def finish_run():
+    D = LIVE["data"]; g = LIVE["goal"]; goal = G.goal[g] / D2R; ts = np.array([d["t"] for d in D]); out = {}
+    for key in ("learned", "yours"):
+        P = np.array([d[key][0] for d in D]); r = np.sqrt(((P - goal) ** 2).mean(1)); out[key] = (r[-1], t2(ts, r))
+    ok = out["yours"][0] < 2.0
+    tree.insert("", 0, values=(g.replace("_", " "), mt.describe(LIVE["snap"], DL0.item() * 1000), "✔ reached" if ok else "✘ missed",
+                               f"{out['yours'][0]:.2f}", nz(out['yours'][1]), f"{out['learned'][0]:.2f}", nz(out['learned'][1])), tags=("ok" if ok else "bad",))
+    CL.update(learned=(ts, np.sqrt(((np.array([d["learned"][0] for d in D]) - goal) ** 2).mean(1)), None),
+              tweaked=(ts, np.sqrt(((np.array([d["yours"][0] for d in D]) - goal) ** 2).mean(1)), None), goal=g)
+    cl_lbl.configure(text=f"{g}: your model {'✔ reaches it' if ok else '✘ misses it'} ({out['yours'][0]:.2f}° vs {out['learned'][0]:.2f}° learned)",
+                     text_color=GOOD if ok else BAD)
+    draw_cl(); canvas.draw_idle()
+
+
+draw_live(); root.after(100, tick_live)
 update(); root.mainloop()

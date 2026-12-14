@@ -1,0 +1,14 @@
+Self-exploration session  2026-12-14 10:15:38 -> 2026-12-14 10:18:23
+hand: real RH56E2   mode: demo   sigma: 300
+
+CALIBRATION (R0)
+  loop period median 50.0 ms
+  index_proximal_joint         open    497 raw/s   close      – raw/s   reached {'open': 996.0, 'closed': 1.0}
+  middle_proximal_joint        open    481 raw/s   close      – raw/s   reached {'open': 995.0, 'closed': 0.0}
+  ring_proximal_joint          open    474 raw/s   close      – raw/s   reached {'open': 997.0, 'closed': 0.0}
+  pinky_proximal_joint         open    488 raw/s   close      – raw/s   reached {'open': 998.0, 'closed': 0.0}
+  thumb_proximal_pitch_joint   open    344 raw/s   close      – raw/s   reached {'open': 998.0, 'closed': None}
+  thumb_proximal_yaw_joint     open    680 raw/s   close    733 raw/s   reached {'open': 971.0, 'closed': 0.0}
+
+OUTPUTS
+  stage calibration: /Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_101538/r00/20261214_101539
