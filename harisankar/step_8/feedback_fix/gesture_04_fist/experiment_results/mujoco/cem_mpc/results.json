@@ -1,0 +1,47 @@
+{
+  "status": "complete",
+  "controller": "cem_mpc",
+  "trial": 1,
+  "mode": "mujoco",
+  "transitions": [
+    {
+      "name": "Fist",
+      "start_index": 0,
+      "goal_deg": [
+        9.367859724992718,
+        2.887707402206527,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "status": "complete",
+      "hold_start_index": 71,
+      "end_index": 83,
+      "final_rmse_deg": 0.021334309182926045,
+      "elapsed_s": 4.0999999999997705,
+      "time_to_2_s": 3.5499999999998306,
+      "min_clearance_mm": 14.141026496887207,
+      "min_hold_clearance_mm": 14.141026496887207
+    }
+  ],
+  "events": [],
+  "mujoco_contact_substeps": 0,
+  "global_replans": 0,
+  "fallback_holds": 0,
+  "adjusted_commands": 0,
+  "time_s": 4.0999999999997705,
+  "final_rmse_deg": 0.021334309182926045,
+  "min_clearance_mm": 14.141026496887207,
+  "min_hold_clearance_mm": 14.141026496887207,
+  "peak_force_g": null,
+  "median_sample_interval_s": 0.049999999999994715,
+  "measured_start_deg": [
+    8.693373824793241,
+    1.1688339485121657,
+    2.610968723227769,
+    2.7794183182747214,
+    2.7794183182747214,
+    2.863643115798198
+  ]
+}

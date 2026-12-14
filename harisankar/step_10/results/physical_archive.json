@@ -1,0 +1,944 @@
+{
+  "mode": "physical_archive",
+  "reversal_threshold_deg": 1.0,
+  "rate_limit_deg_s": null,
+  "trials": [
+    {
+      "gesture": "gesture_01_open",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        9.967402747392251,
+        1.1688339485121657,
+        41.35437558402692,
+        41.35437558402692,
+        41.35437558402692,
+        41.4386003815504
+      ],
+      "goal_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        2.610968723227769,
+        2.7794183182747214,
+        2.7794183182747214,
+        2.863643115798198
+      ],
+      "source": "step_8/gesture_01_open/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 2,
+      "reversals_by_joint": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.5646719318010881,
+      "settling_s": 2.1552937499945983,
+      "clearance_mm": 40.90380859375,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_01_open",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        9.89245986959231,
+        1.1344564794382785,
+        41.35437558402692,
+        41.4386003815504,
+        41.4386003815504,
+        41.4386003815504
+      ],
+      "goal_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        2.610968723227769,
+        2.7794183182747214,
+        2.7794183182747214,
+        2.863643115798198
+      ],
+      "source": "step_8/feedback_fix/gesture_01_open/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.5051746839698323,
+      "settling_s": 2.1407469579717144,
+      "clearance_mm": 41.46640396118164,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_02_thumbs_up",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        9.89245986959231,
+        1.2032114175860529,
+        2.863643115798198,
+        2.9478679133216747,
+        2.863643115798198,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "source": "step_8/gesture_02_thumbs_up/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 5,
+      "reversals_by_joint": [
+        4,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.5016518245407708,
+      "settling_s": 3.839001915999688,
+      "clearance_mm": 14.456043243408203,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_02_thumbs_up",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        9.89245986959231,
+        1.1344564794382785,
+        2.6951935207512454,
+        2.9478679133216747,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "source": "step_8/feedback_fix/gesture_02_thumbs_up/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 1,
+      "reversals_by_joint": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.522576810787094,
+      "settling_s": 3.7910711669828743,
+      "clearance_mm": 14.430876731872559,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_03_call",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        9.967402747392251,
+        1.1344564794382785,
+        2.6951935207512454,
+        2.9478679133216747,
+        2.863643115798198,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026,
+        2.863643115798198
+      ],
+      "source": "step_8/gesture_03_call/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 5,
+      "reversals_by_joint": [
+        1,
+        3,
+        0,
+        0,
+        0,
+        1
+      ],
+      "final_rmse_deg": 0.4969158299482627,
+      "settling_s": 3.8538019999978133,
+      "clearance_mm": 14.456043243408203,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_03_call",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        9.967402747392251,
+        1.1344564794382785,
+        2.6951935207512454,
+        2.9478679133216747,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026,
+        2.863643115798198
+      ],
+      "source": "step_8/feedback_fix/gesture_03_call/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.5304362755725321,
+      "settling_s": 3.7910276250331663,
+      "clearance_mm": 14.430876731872559,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_04_fist",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        10.042345625192194,
+        1.1688339485121657,
+        2.6951935207512454,
+        2.9478679133216747,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        9.367859724992718,
+        2.887707402206527,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "source": "step_8/gesture_04_fist/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 9,
+      "reversals_by_joint": [
+        5,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.4614985541592676,
+      "settling_s": 3.8868410409777425,
+      "clearance_mm": 13.76506519317627,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_04_fist",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        9.967402747392251,
+        1.2032114175860529,
+        2.6951935207512454,
+        2.863643115798198,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        9.367859724992718,
+        2.887707402206527,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "source": "step_8/feedback_fix/gesture_04_fist/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.4655371007198934,
+      "settling_s": 3.7910138750448823,
+      "clearance_mm": 13.781340599060059,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_05_point",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        9.89245986959231,
+        1.2032114175860529,
+        2.6951935207512454,
+        2.9478679133216747,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        26.82955025237914,
+        29.942775563355774,
+        2.610968723227769,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "source": "step_8/gesture_05_point/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 10,
+      "reversals_by_joint": [
+        5,
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.49987985356782016,
+      "settling_s": 3.7910121669992805,
+      "clearance_mm": 13.893121719360352,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_05_point",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        9.967402747392251,
+        1.1344564794382785,
+        2.6951935207512454,
+        2.9478679133216747,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        26.82955025237914,
+        29.942775563355774,
+        2.610968723227769,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "source": "step_8/feedback_fix/gesture_05_point/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.4661702613751138,
+      "settling_s": 3.7909833330195397,
+      "clearance_mm": 13.894991874694824,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_06_victory",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        10.042345625192194,
+        1.2032114175860529,
+        2.6951935207512454,
+        2.863643115798198,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        37.84615328897058,
+        30.767834821129068,
+        2.610968723227769,
+        2.7794183182747214,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "source": "step_8/gesture_06_victory/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 7,
+      "reversals_by_joint": [
+        2,
+        0,
+        2,
+        3,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.4684899594152454,
+      "settling_s": 3.775028250005562,
+      "clearance_mm": 14.136433601379395,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_06_victory",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        9.89245986959231,
+        1.2032114175860529,
+        2.6951935207512454,
+        2.9478679133216747,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        37.84615328897058,
+        30.767834821129068,
+        2.610968723227769,
+        2.7794183182747214,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "source": "step_8/feedback_fix/gesture_06_victory/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.4674376964790351,
+      "settling_s": 3.7748590410337783,
+      "clearance_mm": 14.128286361694336,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_07_rock",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        9.967402747392251,
+        1.1344564794382785,
+        2.863643115798198,
+        2.9478679133216747,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        29.37760809757716,
+        29.08333883650859,
+        2.610968723227769,
+        80.0135576473026,
+        80.0135576473026,
+        2.863643115798198
+      ],
+      "source": "step_8/gesture_07_rock/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 5,
+      "reversals_by_joint": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        3
+      ],
+      "final_rmse_deg": 0.5090597352012936,
+      "settling_s": 3.711010958009865,
+      "clearance_mm": 14.292829513549805,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_07_rock",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        9.967402747392251,
+        1.2032114175860529,
+        2.863643115798198,
+        2.9478679133216747,
+        2.863643115798198,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        29.37760809757716,
+        29.08333883650859,
+        2.610968723227769,
+        80.0135576473026,
+        80.0135576473026,
+        2.863643115798198
+      ],
+      "source": "step_8/feedback_fix/gesture_07_rock/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.47971196237920094,
+      "settling_s": 3.839026790985372,
+      "clearance_mm": 14.361391067504883,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_08_three",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        9.967402747392251,
+        1.1688339485121657,
+        2.863643115798198,
+        2.863643115798198,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        31.476008675975528,
+        29.942775563355774,
+        2.610968723227769,
+        2.7794183182747214,
+        2.7794183182747214,
+        80.0135576473026
+      ],
+      "source": "step_8/gesture_08_three/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 3,
+      "reversals_by_joint": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "final_rmse_deg": 0.4699591693429107,
+      "settling_s": 3.726970874995459,
+      "clearance_mm": 15.052248001098633,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_08_three",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        9.967402747392251,
+        1.1344564794382785,
+        2.863643115798198,
+        2.863643115798198,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        31.476008675975528,
+        29.942775563355774,
+        2.610968723227769,
+        2.7794183182747214,
+        2.7794183182747214,
+        80.0135576473026
+      ],
+      "source": "step_8/feedback_fix/gesture_08_three/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.4467964105031587,
+      "settling_s": 3.7108267500298098,
+      "clearance_mm": 15.039520263671875,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_09_four",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        9.967402747392251,
+        1.1688339485121657,
+        2.7794183182747214,
+        2.9478679133216747,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        70.82101952094494,
+        32.48670827482343,
+        2.610968723227769,
+        2.7794183182747214,
+        2.7794183182747214,
+        2.863643115798198
+      ],
+      "source": "step_8/gesture_09_four/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 5,
+      "reversals_by_joint": [
+        0,
+        0,
+        2,
+        0,
+        1,
+        2
+      ],
+      "final_rmse_deg": 0.23109159922397457,
+      "settling_s": 3.3110477500013076,
+      "clearance_mm": 14.551453590393066,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_09_four",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        9.967402747392251,
+        1.2032114175860529,
+        2.7794183182747214,
+        2.9478679133216747,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        70.82101952094494,
+        32.48670827482343,
+        2.610968723227769,
+        2.7794183182747214,
+        2.7794183182747214,
+        2.863643115798198
+      ],
+      "source": "step_8/feedback_fix/gesture_09_four/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.21519644679692898,
+      "settling_s": 3.262789916014299,
+      "clearance_mm": 14.559290885925293,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_10_pinch_index",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        9.89245986959231,
+        1.2032114175860529,
+        2.6951935207512454,
+        2.9478679133216747,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        50.511499637160725,
+        12.616531150116613,
+        45.56561546020074,
+        2.7794183182747214,
+        2.7794183182747214,
+        2.863643115798198
+      ],
+      "source": "step_8/gesture_10_pinch_index/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 1,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "final_rmse_deg": 0.47558723087411875,
+      "settling_s": 2.127304167021066,
+      "clearance_mm": 14.312164306640625,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_10_pinch_index",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        9.89245986959231,
+        1.2032114175860529,
+        2.6951935207512454,
+        2.863643115798198,
+        2.863643115798198,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        50.511499637160725,
+        12.616531150116613,
+        45.56561546020074,
+        2.7794183182747214,
+        2.7794183182747214,
+        2.863643115798198
+      ],
+      "source": "step_8/feedback_fix/gesture_10_pinch_index/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.468069864072279,
+      "settling_s": 2.1238441669847816,
+      "clearance_mm": 14.312164306640625,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_11_cylinder",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        9.89245986959231,
+        1.1688339485121657,
+        2.6951935207512454,
+        2.9478679133216747,
+        2.863643115798198,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        71.57044829894436,
+        8.594367268471807,
+        42.112398761738206,
+        42.112398761738206,
+        42.112398761738206,
+        42.112398761738206
+      ],
+      "source": "step_8/gesture_11_cylinder/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.18570536660053513,
+      "settling_s": 2.5751644580159336,
+      "clearance_mm": 27.526691436767578,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_11_cylinder",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        9.89245986959231,
+        1.1344564794382785,
+        2.6951935207512454,
+        2.9478679133216747,
+        2.863643115798198,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        71.57044829894436,
+        8.594367268471807,
+        42.112398761738206,
+        42.112398761738206,
+        42.112398761738206,
+        42.112398761738206
+      ],
+      "source": "step_8/feedback_fix/gesture_11_cylinder/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.19196637385280765,
+      "settling_s": 2.575399000023026,
+      "clearance_mm": 27.661558151245117,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_12_tripod",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        9.967402747392251,
+        1.2032114175860529,
+        2.863643115798198,
+        2.9478679133216747,
+        2.863643115798198,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        52.23518582655939,
+        11.825849361417205,
+        46.323638637912026,
+        46.323638637912026,
+        2.7794183182747214,
+        2.863643115798198
+      ],
+      "source": "step_8/gesture_12_tripod/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 1,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "final_rmse_deg": 0.5004720275021427,
+      "settling_s": 2.2232918749796227,
+      "clearance_mm": 15.021133422851562,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_12_tripod",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "cem_mpc",
+      "status": "complete",
+      "start_deg": [
+        9.967402747392251,
+        1.2032114175860529,
+        2.6951935207512454,
+        2.863643115798198,
+        2.863643115798198,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        52.23518582655939,
+        11.825849361417205,
+        46.323638637912026,
+        46.323638637912026,
+        2.7794183182747214,
+        2.863643115798198
+      ],
+      "source": "step_8/feedback_fix/gesture_12_tripod/experiment_results/physical/cem_mpc/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.4992894426674042,
+      "settling_s": 2.2392340829828754,
+      "clearance_mm": 14.905488967895508,
+      "failure": 0
+    }
+  ],
+  "paired_differences": {
+    "original": {
+      "reversals": {
+        "pairs": 12,
+        "gestures": 12,
+        "mean_difference": -4.333333333333333,
+        "ci95": [
+          -6.083333333333333,
+          -2.6666666666666665
+        ]
+      },
+      "final_rmse_deg": {
+        "pairs": 12,
+        "gestures": 12,
+        "mean_difference": -0.008884979416845832,
+        "ci95": [
+          -0.02261245958259349,
+          0.004398232742454561
+        ]
+      },
+      "settling_s": {
+        "pairs": 12,
+        "gestures": 12,
+        "mean_difference": -0.012078875074318299,
+        "ci95": [
+          -0.039622080056384824,
+          0.01952967339372359
+        ]
+      },
+      "clearance_mm": {
+        "pairs": 12,
+        "gestures": 12,
+        "mean_difference": 0.05042950312296549,
+        "ci95": [
+          -0.02126045028368632,
+          0.15735690196355182
+        ]
+      },
+      "failure": {
+        "pairs": 12,
+        "gestures": 12,
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

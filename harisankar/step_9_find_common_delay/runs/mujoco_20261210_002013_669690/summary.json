@@ -1,0 +1,119 @@
+{
+  "gesture": "Open \u2192 Thumbs Up",
+  "fit_sha256": "c68b37d95acf55d6474463474f048c3ac4253e2079ad2768c8c9eb35fc7d4dfd",
+  "calibration_sha256": "e20ce199708c1cb9bcf201ea7b14f199dab69f4f515ba02f91f13629a0079bb5",
+  "start_raw": [
+    966,
+    967,
+    967,
+    969,
+    966,
+    884
+  ],
+  "target_raw": [
+    50,
+    50,
+    50,
+    50,
+    966,
+    884
+  ],
+  "sigma": 150,
+  "nominal_period_ms": 50.0,
+  "delays_ms": {
+    "without_delay": 0.0,
+    "with_delay": 85.90375632047653
+  },
+  "mode": "mujoco",
+  "trials": {
+    "without_delay": {
+      "status": "complete",
+      "samples": 83,
+      "final_goal_rmse_deg": 0.021771206514034448,
+      "settle_s": 3.5499999999998306,
+      "settled_peak_to_peak_deg": 2.6285858154296875,
+      "settled_peak_to_peak_per_joint_deg": [
+        0.0,
+        0.0,
+        1.1747665405273438,
+        0.00341033935546875,
+        2.11181640625,
+        2.6285858154296875
+      ],
+      "period_median_ms": 49.999999999994714,
+      "peak_tared_force_g": 0.0,
+      "onset": null,
+      "prediction": {
+        "without_delay": {
+          "one_step": {
+            "windows": 79,
+            "median_window_mae_deg": 0.04938157399495443,
+            "rmse_deg": 0.1971303390425488
+          },
+          "horizon_0_6_s": {
+            "windows": 68,
+            "median_window_mae_deg": 0.3425053324965881,
+            "rmse_deg": 0.5475772744206938
+          }
+        },
+        "with_delay": {
+          "one_step": {
+            "windows": 79,
+            "median_window_mae_deg": 0.15201890468597412,
+            "rmse_deg": 0.3770468156136764
+          },
+          "horizon_0_6_s": {
+            "windows": 68,
+            "median_window_mae_deg": 0.3121770371993351,
+            "rmse_deg": 0.5728450691791093
+          }
+        }
+      }
+    },
+    "with_delay": {
+      "status": "complete",
+      "samples": 83,
+      "final_goal_rmse_deg": 0.021771206514034448,
+      "settle_s": 3.5499999999998306,
+      "settled_peak_to_peak_deg": 2.6285858154296875,
+      "settled_peak_to_peak_per_joint_deg": [
+        0.0,
+        0.0,
+        1.1747665405273438,
+        0.00341033935546875,
+        2.11181640625,
+        2.6285858154296875
+      ],
+      "period_median_ms": 49.999999999994714,
+      "peak_tared_force_g": 0.0,
+      "onset": null,
+      "prediction": {
+        "without_delay": {
+          "one_step": {
+            "windows": 79,
+            "median_window_mae_deg": 0.08731808265055696,
+            "rmse_deg": 0.24959752492941897
+          },
+          "horizon_0_6_s": {
+            "windows": 68,
+            "median_window_mae_deg": 0.38114866904098094,
+            "rmse_deg": 0.5979441151576891
+          }
+        },
+        "with_delay": {
+          "one_step": {
+            "windows": 79,
+            "median_window_mae_deg": 0.15271556377409498,
+            "rmse_deg": 0.42219174486749433
+          },
+          "horizon_0_6_s": {
+            "windows": 68,
+            "median_window_mae_deg": 0.362451047119167,
+            "rmse_deg": 0.62779859409871
+          }
+        }
+      }
+    }
+  },
+  "passed": true
+}

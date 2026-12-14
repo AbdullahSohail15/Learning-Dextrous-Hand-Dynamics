@@ -1,0 +1,14 @@
+{
+  "mode": "real_robot",
+  "gesture": "open",
+  "controller": "direct",
+  "trial": 1,
+  "sigma": 150,
+  "learned_model": null,
+  "status": "complete",
+  "final_rmse_deg": 0.7527857878449316,
+  "time_to_2_deg_s": 2.962784916977398,
+  "peak_tared_force_g": 54.8,
+  "adjusted_commands": 0,
+  "ticks": 62
+}

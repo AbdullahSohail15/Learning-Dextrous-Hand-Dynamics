@@ -1,0 +1,952 @@
+{
+  "mode": "physical_full_archive",
+  "reversal_threshold_deg": 1.0,
+  "rate_limit_deg_s": null,
+  "trials": [
+    {
+      "gesture": "gesture_01_open",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        9.967402747392251,
+        1.1344564794382785,
+        41.35437558402692,
+        41.27015078650344,
+        41.35437558402692,
+        41.4386003815504
+      ],
+      "goal_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        2.610968723227769,
+        2.7794183182747214,
+        2.7794183182747214,
+        2.863643115798198
+      ],
+      "source": "step_8/gesture_01_open/experiment_results/physical/full/trace.npz",
+      "reversals": 8,
+      "reversals_by_joint": [
+        5,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.5016518245407711,
+      "settling_s": 2.4953366249683313,
+      "clearance_mm": 40.882938385009766,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_01_open",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        9.89245986959231,
+        1.1344564794382785,
+        41.35437558402692,
+        41.4386003815504,
+        41.4386003815504,
+        41.4386003815504
+      ],
+      "goal_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        2.610968723227769,
+        2.7794183182747214,
+        2.7794183182747214,
+        2.863643115798198
+      ],
+      "source": "step_8/feedback_fix/gesture_01_open/experiment_results/physical/full/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.538180974871937,
+      "settling_s": 2.4474620840046555,
+      "clearance_mm": 41.588470458984375,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_02_thumbs_up",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        9.967402747392251,
+        1.1344564794382785,
+        2.6951935207512454,
+        2.9478679133216747,
+        2.863643115798198,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "source": "step_8/gesture_02_thumbs_up/experiment_results/physical/full/trace.npz",
+      "reversals": 18,
+      "reversals_by_joint": [
+        12,
+        5,
+        0,
+        0,
+        1,
+        0
+      ],
+      "final_rmse_deg": 0.5259595340245723,
+      "settling_s": 4.542875624960288,
+      "clearance_mm": 13.806290626525879,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_02_thumbs_up",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        9.89245986959231,
+        1.1344564794382785,
+        2.6951935207512454,
+        2.9478679133216747,
+        2.863643115798198,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "source": "step_8/feedback_fix/gesture_02_thumbs_up/experiment_results/physical/full/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.46042977872284785,
+      "settling_s": 4.526887833024375,
+      "clearance_mm": 14.48119068145752,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_03_call",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        9.89245986959231,
+        1.1344564794382785,
+        2.863643115798198,
+        2.9478679133216747,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026,
+        2.863643115798198
+      ],
+      "source": "step_8/gesture_03_call/experiment_results/physical/full/trace.npz",
+      "reversals": 32,
+      "reversals_by_joint": [
+        13,
+        9,
+        1,
+        1,
+        1,
+        7
+      ],
+      "final_rmse_deg": 0.44080369892134036,
+      "settling_s": 4.414892665983643,
+      "clearance_mm": 13.424867630004883,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_03_call",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        9.89245986959231,
+        1.1344564794382785,
+        2.6951935207512454,
+        2.9478679133216747,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026,
+        2.863643115798198
+      ],
+      "source": "step_8/feedback_fix/gesture_03_call/experiment_results/physical/full/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.5259595340245724,
+      "settling_s": 4.238833459035959,
+      "clearance_mm": 14.430876731872559,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_04_fist",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        9.817516991792367,
+        1.2032114175860529,
+        2.863643115798198,
+        2.863643115798198,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        9.367859724992718,
+        2.887707402206527,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "source": "step_8/gesture_04_fist/experiment_results/physical/full/trace.npz",
+      "reversals": 20,
+      "reversals_by_joint": [
+        12,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.4324547560938719,
+      "settling_s": 4.510782082972582,
+      "clearance_mm": 13.665033340454102,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_04_fist",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        9.967402747392251,
+        1.1344564794382785,
+        2.6951935207512454,
+        2.9478679133216747,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        9.367859724992718,
+        2.887707402206527,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "source": "step_8/feedback_fix/gesture_04_fist/experiment_results/physical/full/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.5223883179931916,
+      "settling_s": 4.4789126249961555,
+      "clearance_mm": 13.716203689575195,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_05_point",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        9.967402747392251,
+        1.1344564794382785,
+        2.6951935207512454,
+        2.9478679133216747,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        26.82955025237914,
+        29.942775563355774,
+        2.610968723227769,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "source": "step_8/gesture_05_point/experiment_results/physical/full/trace.npz",
+      "reversals": 24,
+      "reversals_by_joint": [
+        11,
+        0,
+        13,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.43608326087420585,
+      "settling_s": 4.446883999975398,
+      "clearance_mm": 12.653812408447266,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_05_point",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        9.89245986959231,
+        1.1344564794382785,
+        2.863643115798198,
+        2.9478679133216747,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        26.82955025237914,
+        29.942775563355774,
+        2.610968723227769,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "source": "step_8/feedback_fix/gesture_05_point/experiment_results/physical/full/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.4762070291526253,
+      "settling_s": 4.238930708030239,
+      "clearance_mm": 13.926526069641113,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_06_victory",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        9.967402747392251,
+        1.2032114175860529,
+        2.6951935207512454,
+        2.9478679133216747,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        37.84615328897058,
+        30.767834821129068,
+        2.610968723227769,
+        2.7794183182747214,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "source": "step_8/gesture_06_victory/experiment_results/physical/full/trace.npz",
+      "reversals": 33,
+      "reversals_by_joint": [
+        11,
+        0,
+        12,
+        10,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.49492846045410427,
+      "settling_s": 4.158956750005018,
+      "clearance_mm": 14.144569396972656,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_06_victory",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        9.89245986959231,
+        1.1344564794382785,
+        2.6951935207512454,
+        2.9478679133216747,
+        2.863643115798198,
+        3.116317508368627
+      ],
+      "goal_deg": [
+        37.84615328897058,
+        30.767834821129068,
+        2.610968723227769,
+        2.7794183182747214,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "source": "step_8/feedback_fix/gesture_06_victory/experiment_results/physical/full/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.4684899594152454,
+      "settling_s": 4.158984542009421,
+      "clearance_mm": 14.136433601379395,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_07_rock",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        10.042345625192194,
+        1.1344564794382785,
+        2.6951935207512454,
+        2.863643115798198,
+        2.863643115798198,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        29.37760809757716,
+        29.08333883650859,
+        2.610968723227769,
+        80.0135576473026,
+        80.0135576473026,
+        2.863643115798198
+      ],
+      "source": "step_8/gesture_07_rock/experiment_results/physical/full/trace.npz",
+      "reversals": 33,
+      "reversals_by_joint": [
+        10,
+        0,
+        12,
+        0,
+        0,
+        11
+      ],
+      "final_rmse_deg": 0.48176006314678566,
+      "settling_s": 4.110955958953127,
+      "clearance_mm": 13.732828140258789,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_07_rock",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        9.89245986959231,
+        1.1344564794382785,
+        2.6951935207512454,
+        2.9478679133216747,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        29.37760809757716,
+        29.08333883650859,
+        2.610968723227769,
+        80.0135576473026,
+        80.0135576473026,
+        2.863643115798198
+      ],
+      "source": "step_8/feedback_fix/gesture_07_rock/experiment_results/physical/full/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.5090597352012932,
+      "settling_s": 4.031031416961923,
+      "clearance_mm": 14.384197235107422,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_08_three",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        9.89245986959231,
+        1.1688339485121657,
+        2.863643115798198,
+        2.9478679133216747,
+        2.863643115798198,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        31.476008675975528,
+        29.942775563355774,
+        2.610968723227769,
+        2.7794183182747214,
+        2.7794183182747214,
+        80.0135576473026
+      ],
+      "source": "step_8/gesture_08_three/experiment_results/physical/full/trace.npz",
+      "reversals": 36,
+      "reversals_by_joint": [
+        10,
+        1,
+        9,
+        8,
+        8,
+        0
+      ],
+      "final_rmse_deg": 0.5045880290047505,
+      "settling_s": 4.158931375015527,
+      "clearance_mm": 11.659571647644043,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_08_three",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        9.89245986959231,
+        1.1688339485121657,
+        2.863643115798198,
+        2.9478679133216747,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        31.476008675975528,
+        29.942775563355774,
+        2.610968723227769,
+        2.7794183182747214,
+        2.7794183182747214,
+        80.0135576473026
+      ],
+      "source": "step_8/feedback_fix/gesture_08_three/experiment_results/physical/full/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.5127233155277301,
+      "settling_s": 4.015066749998368,
+      "clearance_mm": 15.039520263671875,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_09_four",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        9.89245986959231,
+        1.2032114175860529,
+        2.6951935207512454,
+        2.863643115798198,
+        2.863643115798198,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        70.82101952094494,
+        32.48670827482343,
+        2.610968723227769,
+        2.7794183182747214,
+        2.7794183182747214,
+        2.863643115798198
+      ],
+      "source": "step_8/gesture_09_four/experiment_results/physical/full/trace.npz",
+      "reversals": 32,
+      "reversals_by_joint": [
+        2,
+        0,
+        10,
+        6,
+        8,
+        6
+      ],
+      "final_rmse_deg": 0.21519644679692898,
+      "settling_s": 3.4391226249863394,
+      "clearance_mm": 14.559290885925293,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_09_four",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        9.89245986959231,
+        1.2032114175860529,
+        2.863643115798198,
+        2.9478679133216747,
+        2.863643115798198,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        70.82101952094494,
+        32.48670827482343,
+        2.610968723227769,
+        2.7794183182747214,
+        2.7794183182747214,
+        2.863643115798198
+      ],
+      "source": "step_8/feedback_fix/gesture_09_four/experiment_results/physical/full/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.23615235069304505,
+      "settling_s": 3.4071424159919843,
+      "clearance_mm": 14.5436372756958,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_10_pinch_index",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        9.967402747392251,
+        1.1688339485121657,
+        2.6951935207512454,
+        2.9478679133216747,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        50.511499637160725,
+        12.616531150116613,
+        45.56561546020074,
+        2.7794183182747214,
+        2.7794183182747214,
+        2.863643115798198
+      ],
+      "source": "step_8/gesture_10_pinch_index/experiment_results/physical/full/trace.npz",
+      "reversals": 16,
+      "reversals_by_joint": [
+        2,
+        0,
+        0,
+        6,
+        5,
+        3
+      ],
+      "final_rmse_deg": 0.5016518245407704,
+      "settling_s": 2.33544154104311,
+      "clearance_mm": 14.081696510314941,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_10_pinch_index",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        9.967402747392251,
+        1.2032114175860529,
+        2.7794183182747214,
+        2.863643115798198,
+        2.863643115798198,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        50.511499637160725,
+        12.616531150116613,
+        45.56561546020074,
+        2.7794183182747214,
+        2.7794183182747214,
+        2.863643115798198
+      ],
+      "source": "step_8/feedback_fix/gesture_10_pinch_index/experiment_results/physical/full/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.468069864072279,
+      "settling_s": 2.2874916670261882,
+      "clearance_mm": 14.093562126159668,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_11_cylinder",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        9.89245986959231,
+        1.2032114175860529,
+        2.6951935207512454,
+        2.863643115798198,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        71.57044829894436,
+        8.594367268471807,
+        42.112398761738206,
+        42.112398761738206,
+        42.112398761738206,
+        42.112398761738206
+      ],
+      "source": "step_8/gesture_11_cylinder/experiment_results/physical/full/trace.npz",
+      "reversals": 7,
+      "reversals_by_joint": [
+        0,
+        4,
+        0,
+        1,
+        2,
+        0
+      ],
+      "final_rmse_deg": 0.2279825302821816,
+      "settling_s": 2.8632710000383668,
+      "clearance_mm": 24.44277572631836,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_11_cylinder",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        9.89245986959231,
+        1.2032114175860529,
+        2.6951935207512454,
+        2.9478679133216747,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        71.57044829894436,
+        8.594367268471807,
+        42.112398761738206,
+        42.112398761738206,
+        42.112398761738206,
+        42.112398761738206
+      ],
+      "source": "step_8/feedback_fix/gesture_11_cylinder/experiment_results/physical/full/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.18886181704414878,
+      "settling_s": 2.8312336659873836,
+      "clearance_mm": 28.335575103759766,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_12_tripod",
+      "repeat": 0,
+      "policy": "original",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        9.967402747392251,
+        1.2032114175860529,
+        2.6951935207512454,
+        2.9478679133216747,
+        2.863643115798198,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        52.23518582655939,
+        11.825849361417205,
+        46.323638637912026,
+        46.323638637912026,
+        2.7794183182747214,
+        2.863643115798198
+      ],
+      "source": "step_8/gesture_12_tripod/experiment_results/physical/full/trace.npz",
+      "reversals": 9,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        6,
+        3
+      ],
+      "final_rmse_deg": 0.4957247616371324,
+      "settling_s": 2.5114090419956483,
+      "clearance_mm": 13.909852981567383,
+      "failure": 0
+    },
+    {
+      "gesture": "gesture_12_tripod",
+      "repeat": 0,
+      "policy": "waypoint",
+      "controller": "full",
+      "status": "complete",
+      "start_deg": [
+        9.89245986959231,
+        1.1344564794382785,
+        2.6951935207512454,
+        2.863643115798198,
+        2.863643115798198,
+        3.0320927108451508
+      ],
+      "goal_deg": [
+        52.23518582655939,
+        11.825849361417205,
+        46.323638637912026,
+        46.323638637912026,
+        2.7794183182747214,
+        2.863643115798198
+      ],
+      "source": "step_8/feedback_fix/gesture_12_tripod/experiment_results/physical/full/trace.npz",
+      "reversals": 0,
+      "reversals_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_rmse_deg": 0.5004720275021427,
+      "settling_s": 2.4473289170418866,
+      "clearance_mm": 14.790166854858398,
+      "failure": 0
+    }
+  ],
+  "paired_differences": {
+    "original": {
+      "reversals": {
+        "pairs": 12,
+        "gestures": 12,
+        "mean_difference": -22.333333333333332,
+        "ci95": [
+          -28.0,
+          -16.416666666666668
+        ]
+      },
+      "final_rmse_deg": {
+        "pairs": 12,
+        "gestures": 12,
+        "mean_difference": 0.01235079282530359,
+        "ci95": [
+          -0.014064139331929508,
+          0.039241215850034636
+        ]
+      },
+      "settling_s": {
+        "pairs": 12,
+        "gestures": 12,
+        "mean_difference": -0.07329610056573681,
+        "ci95": [
+          -0.1132763832896065,
+          -0.03997448363528141
+        ]
+      },
+      "clearance_mm": {
+        "pairs": 12,
+        "gestures": 12,
+        "mean_difference": 1.0419027010599773,
+        "ci95": [
+          0.4169204036394755,
+          1.82142170270284
+        ]
+      },
+      "failure": {
+        "pairs": 12,
+        "gestures": 12,
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "session_stops": [
+    {
+      "gesture": "Victory",
+      "stage": "return to near-open",
+      "reason": "Preparation stopped: measured pose exceeded clearance tolerance",
+      "source": "step_8/feedback_fix/interrupted_victory_return/summary.json"
+    }
+  ]
+}

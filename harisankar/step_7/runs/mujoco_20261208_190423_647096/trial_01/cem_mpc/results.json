@@ -1,0 +1,95 @@
+{
+  "status": "complete",
+  "controller": "cem_mpc",
+  "trial": 1,
+  "mode": "mujoco",
+  "transitions": [
+    {
+      "name": "Open \u2192 Point",
+      "start_index": 0,
+      "goal_deg": [
+        26.82955025237914,
+        29.942775563355774,
+        0.5895735826643349,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "status": "complete",
+      "hold_start_index": 70,
+      "end_index": 82,
+      "final_rmse_deg": 0.010634961919891953,
+      "elapsed_s": 4.049999999999776,
+      "time_to_2_s": 3.499999999999836,
+      "min_clearance_mm": 14.331794738769531,
+      "min_hold_clearance_mm": 14.44126033782959
+    },
+    {
+      "name": "Point \u2192 Thumbs Up",
+      "start_index": 82,
+      "goal_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "status": "complete",
+      "hold_start_index": 152,
+      "end_index": 164,
+      "final_rmse_deg": 0.021771118841290453,
+      "elapsed_s": 4.049999999999621,
+      "time_to_2_s": 3.4999999999996145,
+      "min_clearance_mm": 14.454273223876953,
+      "min_hold_clearance_mm": 14.838296890258789
+    },
+    {
+      "name": "Thumbs Up \u2192 Open",
+      "start_index": 164,
+      "goal_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        2.610968723227769,
+        2.7794183182747214,
+        2.7794183182747214,
+        2.863643115798198
+      ],
+      "status": "complete",
+      "hold_start_index": 235,
+      "end_index": 246,
+      "final_rmse_deg": 0.018601816741500198,
+      "elapsed_s": 4.0500000000013525,
+      "time_to_2_s": 3.5500000000011855,
+      "min_clearance_mm": 14.838296890258789,
+      "min_hold_clearance_mm": 41.86992645263672
+    }
+  ],
+  "events": [
+    {
+      "kind": "scaled_command",
+      "tick": 6,
+      "transition": 0
+    },
+    {
+      "kind": "scaled_command",
+      "tick": 7,
+      "transition": 0
+    },
+    {
+      "kind": "scaled_command",
+      "tick": 8,
+      "transition": 0
+    }
+  ],
+  "mujoco_contact_substeps": 0,
+  "global_replans": 0,
+  "fallback_holds": 0,
+  "adjusted_commands": 3,
+  "time_s": 12.25000000000076,
+  "final_rmse_deg": 0.018601816741500198,
+  "min_clearance_mm": 14.331794738769531,
+  "min_hold_clearance_mm": 14.44126033782959,
+  "peak_force_g": null,
+  "median_sample_interval_s": 0.04999999999999999
+}

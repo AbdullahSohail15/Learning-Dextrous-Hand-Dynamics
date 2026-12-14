@@ -1,0 +1,14 @@
+{
+  "gesture": "open",
+  "model": "harisankar/step_2/runs/right_hand_20261208_123213_067458/20261208_123214/fits.pt",
+  "variant": "CL",
+  "command_delay_fitted": false,
+  "servo_speed_setting": 150,
+  "mode": "real_robot",
+  "status": "complete",
+  "final_rmse_deg": 0.9202674592220962,
+  "time_to_2_deg_s": 2.926726666977629,
+  "peak_tared_force_g": 75.2,
+  "adjusted_commands": 0,
+  "ticks": 50
+}

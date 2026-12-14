@@ -1,0 +1,15 @@
+{
+  "gesture": "open",
+  "model": "harisankar/step_2/runs/right_hand_20261208_123213_067458/20261208_123214/fits.pt",
+  "variant": "CL",
+  "command_delay_fitted": false,
+  "servo_speed_setting": 150,
+  "mode": "simulation",
+  "status": "complete",
+  "final_rmse_deg": 0.8893640903383907,
+  "time_to_2_deg_s": 2.85,
+  "peak_tared_force_g": null,
+  "adjusted_commands": 0,
+  "ticks": 60,
+  "plant": "learned_model_rollout"
+}

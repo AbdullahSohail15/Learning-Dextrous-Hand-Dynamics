@@ -1,0 +1,177 @@
+{
+  "gesture": "Open \u2192 Thumbs Up",
+  "fit_sha256": "c68b37d95acf55d6474463474f048c3ac4253e2079ad2768c8c9eb35fc7d4dfd",
+  "calibration_sha256": "e20ce199708c1cb9bcf201ea7b14f199dab69f4f515ba02f91f13629a0079bb5",
+  "start_raw": [
+    966,
+    967,
+    967,
+    969,
+    966,
+    884
+  ],
+  "target_raw": [
+    50,
+    50,
+    50,
+    50,
+    966,
+    884
+  ],
+  "sigma": 150,
+  "nominal_period_ms": 50.0,
+  "delays_ms": {
+    "without_delay": 0.0,
+    "with_delay": 85.90375632047653
+  },
+  "mode": "physical",
+  "bench_protocol": "Step 8",
+  "faults": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "preflight_temperature_bytes": null,
+  "start_clearance_ok": true,
+  "trials": {
+    "without_delay": {
+      "status": "complete",
+      "samples": 49,
+      "final_goal_rmse_deg": 0.5223883179931916,
+      "settle_s": 3.774997145985253,
+      "settled_peak_to_peak_deg": 1.6002711529460498,
+      "settled_peak_to_peak_per_joint_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.2526743925704267,
+        1.6002711529460498,
+        0.33689919009391645
+      ],
+      "period_median_ms": 80.03343775635585,
+      "peak_tared_force_g": 137.4,
+      "onset": {
+        "joint_index": 2,
+        "joint": "Index",
+        "command_sample": 0,
+        "first_detected_sample": 3,
+        "detection_deg": 0.3,
+        "earliest_ms": 95.99479200551286,
+        "latest_ms": 231.27604101318866,
+        "targets_written_before_detection": 3
+      },
+      "prediction": {
+        "without_delay": {
+          "one_step": {
+            "windows": 46,
+            "median_window_mae_deg": 0.3473703414468263,
+            "rmse_deg": 0.613928003235396
+          },
+          "horizon_0_6_s": {
+            "windows": 38,
+            "median_window_mae_deg": 0.6645744013280596,
+            "rmse_deg": 0.9617845116065953
+          }
+        },
+        "with_delay": {
+          "one_step": {
+            "windows": 46,
+            "median_window_mae_deg": 0.3096754737598172,
+            "rmse_deg": 0.5803340866877676
+          },
+          "horizon_0_6_s": {
+            "windows": 38,
+            "median_window_mae_deg": 0.5452099696285189,
+            "rmse_deg": 0.8411788663280287
+          }
+        }
+      },
+      "final_unchanged_encoder_s": 0.41591512446757406
+    },
+    "with_delay": {
+      "status": "complete",
+      "samples": 49,
+      "final_goal_rmse_deg": 0.46171190572449894,
+      "settle_s": 3.6788643960026093,
+      "settled_peak_to_peak_deg": 3.284767103415575,
+      "settled_peak_to_peak_per_joint_deg": [
+        0.0,
+        0.0,
+        2.021395140563442,
+        0.33689919009390223,
+        3.284767103415575,
+        2.6109687232277707
+      ],
+      "period_median_ms": 95.9487184882164,
+      "peak_tared_force_g": 131.4,
+      "onset": {
+        "joint_index": 2,
+        "joint": "Index",
+        "command_sample": 0,
+        "first_detected_sample": 2,
+        "detection_deg": 0.3,
+        "earliest_ms": 0.04087504930794239,
+        "latest_ms": 123.76162497093901,
+        "targets_written_before_detection": 2
+      },
+      "prediction": {
+        "without_delay": {
+          "one_step": {
+            "windows": 46,
+            "median_window_mae_deg": 0.3934518637778194,
+            "rmse_deg": 0.6123166962793012
+          },
+          "horizon_0_6_s": {
+            "windows": 38,
+            "median_window_mae_deg": 0.5406365111352505,
+            "rmse_deg": 0.9113693244602707
+          }
+        },
+        "with_delay": {
+          "one_step": {
+            "windows": 46,
+            "median_window_mae_deg": 0.2661492773709085,
+            "rmse_deg": 0.5566255100481222
+          },
+          "horizon_0_6_s": {
+            "windows": 38,
+            "median_window_mae_deg": 0.49769560332259066,
+            "rmse_deg": 0.8078394358194624
+          }
+        }
+      },
+      "final_unchanged_encoder_s": 0.2879310005810112
+    }
+  },
+  "passed": true,
+  "post_run_readback": {
+    "actuator_fault_bytes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "current_reading": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "angle_raw": [
+      49,
+      51,
+      49,
+      50,
+      965,
+      854
+    ]
+  },
+  "max_start_difference_deg": 0.16844959504695245
+}

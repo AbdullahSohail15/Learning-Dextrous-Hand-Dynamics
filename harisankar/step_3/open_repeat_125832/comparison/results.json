@@ -1,0 +1,10 @@
+{
+  "gesture": "open",
+  "simulation_final_rmse_deg": 0.7897627347180628,
+  "real_final_rmse_deg": 0.9202674592220962,
+  "real_status": "complete",
+  "model_one_step_prediction_rmse_deg": 0.6356196205835309,
+  "model_prediction_step_s": 0.05,
+  "physical_median_sample_interval_s": 0.06363237503683195,
+  "physical_p95_sample_interval_s": 0.09034077540272846
+}

@@ -1,0 +1,41 @@
+{
+  "status": "complete",
+  "target_raw": [
+    50,
+    50,
+    50,
+    50,
+    916,
+    875
+  ],
+  "final_goal_rmse_deg": 0.5214443598500534,
+  "onsets": {
+    "Index": {
+      "earliest_ms": 33.84512499906123,
+      "latest_ms": 113.3870420162566,
+      "midpoint_ms": 73.61608350765891,
+      "first_sample": 3
+    },
+    "Middle": {
+      "earliest_ms": 33.84512499906123,
+      "latest_ms": 113.3870420162566,
+      "midpoint_ms": 73.61608350765891,
+      "first_sample": 3
+    },
+    "Ring": {
+      "earliest_ms": 33.84512499906123,
+      "latest_ms": 113.3870420162566,
+      "midpoint_ms": 73.61608350765891,
+      "first_sample": 3
+    },
+    "Little": {
+      "earliest_ms": 33.84512499906123,
+      "latest_ms": 113.3870420162566,
+      "midpoint_ms": 73.61608350765891,
+      "first_sample": 3
+    }
+  },
+  "samples": 149,
+  "max_tared_force_g": 152.9,
+  "first_second_poll_period_median_ms": 21.527895500184968
+}

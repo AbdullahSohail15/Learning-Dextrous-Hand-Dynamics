@@ -1,0 +1,80 @@
+{
+  "status": "complete",
+  "controller": "direct",
+  "trial": 2,
+  "mode": "physical",
+  "transitions": [
+    {
+      "name": "Open \u2192 Point",
+      "start_index": 0,
+      "goal_deg": [
+        26.82955025237914,
+        29.942775563355774,
+        0.5895735826643349,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "status": "complete",
+      "hold_start_index": 35,
+      "end_index": 43,
+      "final_rmse_deg": 0.4699591693429092,
+      "elapsed_s": 4.382960457995068,
+      "time_to_2_s": 3.8070691250031814,
+      "min_clearance_mm": 13.892203330993652,
+      "min_hold_clearance_mm": 13.925710678100586
+    },
+    {
+      "name": "Point \u2192 Thumbs Up",
+      "start_index": 43,
+      "goal_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026,
+        80.0135576473026
+      ],
+      "status": "complete",
+      "hold_start_index": 78,
+      "end_index": 86,
+      "final_rmse_deg": 0.5223883179931916,
+      "elapsed_s": 4.303022209031042,
+      "time_to_2_s": 3.7432339169899933,
+      "min_clearance_mm": 13.926526069641113,
+      "min_hold_clearance_mm": 14.424396514892578
+    },
+    {
+      "name": "Thumbs Up \u2192 Open",
+      "start_index": 86,
+      "goal_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        2.610968723227769,
+        2.7794183182747214,
+        2.7794183182747214,
+        2.863643115798198
+      ],
+      "status": "complete",
+      "hold_start_index": 123,
+      "end_index": 131,
+      "final_rmse_deg": 0.5346913923549909,
+      "elapsed_s": 4.415019207983278,
+      "time_to_2_s": 3.839131916000042,
+      "min_clearance_mm": 14.424396514892578,
+      "min_hold_clearance_mm": 42.17479705810547
+    }
+  ],
+  "events": [],
+  "mujoco_contact_substeps": null,
+  "global_replans": 0,
+  "fallback_holds": 0,
+  "adjusted_commands": 0,
+  "time_s": 13.260966499976348,
+  "final_rmse_deg": 0.5346913923549909,
+  "min_clearance_mm": 13.892203330993652,
+  "min_hold_clearance_mm": 13.925710678100586,
+  "peak_force_g": 153.8,
+  "median_sample_interval_s": 0.09601122952881269,
+  "post_sequence_hold_clearance_mm": 42.43365302681923
+}

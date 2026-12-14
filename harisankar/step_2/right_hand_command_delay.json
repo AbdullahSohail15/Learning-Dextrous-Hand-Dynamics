@@ -1,0 +1,176 @@
+{
+  "hand": "physical right Inspire RH56E2",
+  "estimated_effective_delay_ms": 85,
+  "fit_estimates_ms": [
+    84.31988209486008,
+    85.90375632047653
+  ],
+  "as_used_CL_median_window_prediction_error_deg": 1.1278996467590332,
+  "delay_model_median_window_prediction_errors_deg": [
+    0.5683943629264832,
+    0.5831454992294312
+  ],
+  "how_to_read": "The rounded estimate summarizes agreement between two optimizer starts. The range is not a confidence interval. The effective delay includes timing relative to the 50 ms model schedule, and is not a timestamped measurement of USB transmission to first motion.",
+  "recording": "inspire_right_hand/step_2/runs/right_hand_20261208_123213_067458/20261208_123214/explore.npz",
+  "fitted_model": "Reference extended servo model, delay only. Single delay shared by all six commands.",
+  "method": "Huber loss on 0.6 s prediction windows and the reference nominal parameter prior. Excluded contact and invalid timing samples including command history. Fitted on recorded steps 0\u2013599 only. Open-loop predictions scored on disjoint recorded steps 600\u2013779.",
+  "nominal_period_ms": 50.0,
+  "recorded_median_period_ms": 50.27716647600755,
+  "training_steps": 600,
+  "held_out_steps": 180,
+  "training_windows": 568,
+  "held_out_windows": 165,
+  "iterations": 300,
+  "variants": {
+    "as_used_CL": {
+      "delay_ms": 0.0,
+      "train": {
+        "median_window_mean_abs_error_deg": 0.768474817276001,
+        "overall_mean_abs_error_deg": 0.8145763278007507,
+        "median_final_abs_error_per_joint_deg": [
+          0.9384543299674988,
+          0.3702910244464874,
+          0.656261682510376,
+          0.714048445224762,
+          1.1548620462417603,
+          0.8288959860801697
+        ]
+      },
+      "held_out": {
+        "median_window_mean_abs_error_deg": 1.1278996467590332,
+        "overall_mean_abs_error_deg": 1.1580089330673218,
+        "median_final_abs_error_per_joint_deg": [
+          1.329742193222046,
+          0.44127076864242554,
+          1.315883755683899,
+          1.6295738220214844,
+          1.706259846687317,
+          0.9363574981689453
+        ]
+      }
+    },
+    "step2_REG": {
+      "delay_ms": 0.0,
+      "train": {
+        "median_window_mean_abs_error_deg": 0.8904736638069153,
+        "overall_mean_abs_error_deg": 0.9264592528343201,
+        "median_final_abs_error_per_joint_deg": [
+          0.9519678950309753,
+          0.45016154646873474,
+          1.0091092586517334,
+          1.093642234802246,
+          1.3106791973114014,
+          0.9817355275154114
+        ]
+      },
+      "held_out": {
+        "median_window_mean_abs_error_deg": 1.3221092224121094,
+        "overall_mean_abs_error_deg": 1.3422646522521973,
+        "median_final_abs_error_per_joint_deg": [
+          1.3444715738296509,
+          0.5690110921859741,
+          1.6071196794509888,
+          2.1575236320495605,
+          2.2807674407958984,
+          1.0798289775848389
+        ]
+      }
+    },
+    "refit_no_delay": {
+      "delay_ms": 0.0,
+      "initial_delay_ms": 0.0,
+      "train": {
+        "median_window_mean_abs_error_deg": 0.8535512685775757,
+        "overall_mean_abs_error_deg": 0.8955845236778259,
+        "median_final_abs_error_per_joint_deg": [
+          0.9365043044090271,
+          0.4416246712207794,
+          0.9289364814758301,
+          1.0684499740600586,
+          1.1431363821029663,
+          0.9603280425071716
+        ]
+      },
+      "held_out": {
+        "median_window_mean_abs_error_deg": 1.2565727233886719,
+        "overall_mean_abs_error_deg": 1.2991598844528198,
+        "median_final_abs_error_per_joint_deg": [
+          1.3387205600738525,
+          0.5735121965408325,
+          1.625441551208496,
+          2.23349928855896,
+          1.78206467628479,
+          1.0501552820205688
+        ]
+      }
+    },
+    "refit_delay_50ms_start": {
+      "delay_ms": 85.90375632047653,
+      "initial_delay_ms": 50.0,
+      "train": {
+        "median_window_mean_abs_error_deg": 0.38358455896377563,
+        "overall_mean_abs_error_deg": 0.42104214429855347,
+        "median_final_abs_error_per_joint_deg": [
+          0.2599126100540161,
+          0.17290368676185608,
+          0.27343979477882385,
+          0.4520663321018219,
+          0.4242367148399353,
+          0.4403115510940552
+        ]
+      },
+      "held_out": {
+        "median_window_mean_abs_error_deg": 0.5831454992294312,
+        "overall_mean_abs_error_deg": 0.6038591265678406,
+        "median_final_abs_error_per_joint_deg": [
+          0.4219861626625061,
+          0.3431589603424072,
+          0.3715384006500244,
+          0.8307934999465942,
+          0.7654592990875244,
+          0.49962833523750305
+        ]
+      }
+    },
+    "refit_delay_100ms_start": {
+      "delay_ms": 84.31988209486008,
+      "initial_delay_ms": 100.0,
+      "train": {
+        "median_window_mean_abs_error_deg": 0.38416939973831177,
+        "overall_mean_abs_error_deg": 0.421394944190979,
+        "median_final_abs_error_per_joint_deg": [
+          0.26093029975891113,
+          0.1764075607061386,
+          0.25397375226020813,
+          0.4640464782714844,
+          0.4261799156665802,
+          0.43834617733955383
+        ]
+      },
+      "held_out": {
+        "median_window_mean_abs_error_deg": 0.5683943629264832,
+        "overall_mean_abs_error_deg": 0.596696138381958,
+        "median_final_abs_error_per_joint_deg": [
+          0.42094457149505615,
+          0.3475302755832672,
+          0.3712959289550781,
+          0.8464380502700806,
+          0.7524921894073486,
+          0.5028111934661865
+        ]
+      }
+    }
+  },
+  "timing_limitation": "Per-sample read and write timestamps were not saved in this archive. The fit estimates response relative to the nominal control-step timeline.",
+  "fit_settings": {
+    "starting_weights": "Step 2 final REG fit",
+    "nominal_prior": "Step 2 th_N0 with reference standard deviations",
+    "prior_weight": 0.001,
+    "huber_delta_deg": 0.5,
+    "batch_size": 256,
+    "seed": 0,
+    "delay_cap_ms": 150.0,
+    "max_absolute_force_g": 200.0,
+    "max_modeled_penetration_mm": 0.5
+  }
+}

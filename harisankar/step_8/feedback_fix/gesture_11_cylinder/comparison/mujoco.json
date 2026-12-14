@@ -1,0 +1,149 @@
+{
+  "number": 11,
+  "name": "cylinder",
+  "label": "Cylinder",
+  "start_raw": [
+    966,
+    967,
+    967,
+    969,
+    966,
+    884
+  ],
+  "target_raw": [
+    500,
+    500,
+    500,
+    500,
+    750,
+    45
+  ],
+  "start_deg": [
+    8.693373824793241,
+    1.1688339485121657,
+    2.610968723227769,
+    2.7794183182747214,
+    2.7794183182747214,
+    2.863643115798198
+  ],
+  "target_deg": [
+    71.57044829894436,
+    8.594367268471807,
+    42.112398761738206,
+    42.112398761738206,
+    42.112398761738206,
+    42.112398761738206
+  ],
+  "target_thumb_clearance_mm": 28.16208079457283,
+  "order": [
+    "cem_mpc",
+    "full"
+  ],
+  "controllers": {
+    "cem_mpc": {
+      "status": "complete",
+      "controller": "cem_mpc",
+      "trial": 1,
+      "mode": "mujoco",
+      "transitions": [
+        {
+          "name": "Cylinder",
+          "start_index": 0,
+          "goal_deg": [
+            71.57044829894436,
+            8.594367268471807,
+            42.112398761738206,
+            42.112398761738206,
+            42.112398761738206,
+            42.112398761738206
+          ],
+          "status": "complete",
+          "hold_start_index": 47,
+          "end_index": 59,
+          "final_rmse_deg": 0.021131050656613637,
+          "elapsed_s": 2.899999999999902,
+          "time_to_2_s": 2.349999999999963,
+          "min_clearance_mm": 27.452789306640625,
+          "min_hold_clearance_mm": 28.244543075561523
+        }
+      ],
+      "events": [],
+      "mujoco_contact_substeps": 0,
+      "global_replans": 0,
+      "fallback_holds": 0,
+      "adjusted_commands": 0,
+      "time_s": 2.899999999999902,
+      "final_rmse_deg": 0.021131050656613637,
+      "min_clearance_mm": 27.452789306640625,
+      "min_hold_clearance_mm": 28.244543075561523,
+      "peak_force_g": null,
+      "median_sample_interval_s": 0.050000000000000044,
+      "measured_start_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        2.610968723227769,
+        2.7794183182747214,
+        2.7794183182747214,
+        2.863643115798198
+      ]
+    },
+    "full": {
+      "status": "complete",
+      "controller": "full",
+      "trial": 1,
+      "mode": "mujoco",
+      "transitions": [
+        {
+          "name": "Cylinder",
+          "start_index": 0,
+          "goal_deg": [
+            71.57044829894436,
+            8.594367268471807,
+            42.112398761738206,
+            42.112398761738206,
+            42.112398761738206,
+            42.112398761738206
+          ],
+          "status": "complete",
+          "hold_start_index": 47,
+          "end_index": 59,
+          "final_rmse_deg": 0.021131050656613637,
+          "elapsed_s": 2.899999999999902,
+          "time_to_2_s": 2.349999999999963,
+          "min_clearance_mm": 27.452789306640625,
+          "min_hold_clearance_mm": 28.244543075561523
+        }
+      ],
+      "events": [
+        {
+          "kind": "rrt",
+          "reason": "initial",
+          "tick": 0,
+          "solved": true,
+          "straight": true,
+          "planning_s": 0.030982017517089844,
+          "transition": 0
+        }
+      ],
+      "mujoco_contact_substeps": 0,
+      "global_replans": 0,
+      "fallback_holds": 0,
+      "adjusted_commands": 0,
+      "time_s": 2.899999999999902,
+      "final_rmse_deg": 0.021131050656613637,
+      "min_clearance_mm": 27.452789306640625,
+      "min_hold_clearance_mm": 28.244543075561523,
+      "peak_force_g": null,
+      "median_sample_interval_s": 0.050000000000000044,
+      "measured_start_deg": [
+        8.693373824793241,
+        1.1688339485121657,
+        2.610968723227769,
+        2.7794183182747214,
+        2.7794183182747214,
+        2.863643115798198
+      ]
+    }
+  },
+  "max_start_difference_deg": 0.0
+}

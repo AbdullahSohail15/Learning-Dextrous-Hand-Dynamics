@@ -1,0 +1,14 @@
+{
+  "mode": "real_robot",
+  "gesture": "point",
+  "controller": "cem_mpc",
+  "trial": 1,
+  "sigma": 150,
+  "learned_model": "harisankar/step_2/runs/right_hand_20261208_123213_067458/20261208_123214/fits.pt",
+  "status": "complete",
+  "final_rmse_deg": 1.133390911955243,
+  "time_to_2_deg_s": 3.705984125030227,
+  "peak_tared_force_g": 137.8,
+  "adjusted_commands": 3,
+  "ticks": 56
+}

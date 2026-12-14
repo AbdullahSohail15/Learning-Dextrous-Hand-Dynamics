@@ -1,0 +1,2657 @@
+{
+  "threshold_deg": 1.0,
+  "joint_order": [
+    "Thumb rotation",
+    "Thumb bend",
+    "Index",
+    "Middle",
+    "Ring",
+    "Little"
+  ],
+  "modes": {
+    "mujoco": {
+      "cem_mpc": {
+        "summary": {
+          "original": {
+            "trials": 12,
+            "completed": 12,
+            "measured_reversals": 136,
+            "command_reversals": 410,
+            "measured_reversals_per_joint": {
+              "Thumb rotation": 56,
+              "Thumb bend": 20,
+              "Index": 25,
+              "Middle": 8,
+              "Ring": 8,
+              "Little": 19
+            },
+            "command_reversals_per_joint": {
+              "Thumb rotation": 82,
+              "Thumb bend": 64,
+              "Index": 62,
+              "Middle": 58,
+              "Ring": 76,
+              "Little": 68
+            },
+            "mean_time_s": 3.4874999999998377,
+            "min_clearance_mm": 14.141026496887207,
+            "max_final_rmse_deg": 0.021771118841290453,
+            "max_force_g": null,
+            "contact_substeps": 0
+          },
+          "bounded": {
+            "trials": 12,
+            "completed": 12,
+            "measured_reversals": 0,
+            "command_reversals": 0,
+            "measured_reversals_per_joint": {
+              "Thumb rotation": 0,
+              "Thumb bend": 0,
+              "Index": 0,
+              "Middle": 0,
+              "Ring": 0,
+              "Little": 0
+            },
+            "command_reversals_per_joint": {
+              "Thumb rotation": 0,
+              "Thumb bend": 0,
+              "Index": 0,
+              "Middle": 0,
+              "Ring": 0,
+              "Little": 0
+            },
+            "mean_time_s": 3.4833333333331713,
+            "min_clearance_mm": 14.141026496887207,
+            "max_final_rmse_deg": 0.021771118841290453,
+            "max_force_g": null,
+            "contact_substeps": 0
+          }
+        },
+        "matched_gestures": {
+          "gesture_01_open": {
+            "original": {
+              "measured_deg": [
+                4,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                4,
+                1,
+                2,
+                3,
+                5,
+                7
+              ],
+              "time_s": 2.2999999999999683,
+              "min_clearance_mm": 41.160770416259766,
+              "final_rmse_deg": 0.018601816741500198,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 2.249999999999974,
+              "min_clearance_mm": 41.252716064453125,
+              "final_rmse_deg": 0.018601816741500198,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          },
+          "gesture_02_thumbs_up": {
+            "original": {
+              "measured_deg": [
+                9,
+                8,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                9,
+                9,
+                9,
+                8,
+                11,
+                10
+              ],
+              "time_s": 4.0999999999997705,
+              "min_clearance_mm": 14.838277816772461,
+              "final_rmse_deg": 0.021771118841290453,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 4.0999999999997705,
+              "min_clearance_mm": 14.838277816772461,
+              "final_rmse_deg": 0.021771118841290453,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          },
+          "gesture_03_call": {
+            "original": {
+              "measured_deg": [
+                7,
+                3,
+                0,
+                0,
+                0,
+                6
+              ],
+              "command_deg": [
+                7,
+                3,
+                5,
+                8,
+                10,
+                6
+              ],
+              "time_s": 4.049999999999776,
+              "min_clearance_mm": 14.838277816772461,
+              "final_rmse_deg": 0.021304316602244952,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 4.049999999999776,
+              "min_clearance_mm": 14.838277816772461,
+              "final_rmse_deg": 0.021304316602244952,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          },
+          "gesture_04_fist": {
+            "original": {
+              "measured_deg": [
+                9,
+                7,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                11,
+                7,
+                12,
+                4,
+                10,
+                6
+              ],
+              "time_s": 4.0999999999997705,
+              "min_clearance_mm": 14.141026496887207,
+              "final_rmse_deg": 0.021334309182926045,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 4.0999999999997705,
+              "min_clearance_mm": 14.141026496887207,
+              "final_rmse_deg": 0.021334309182926045,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          },
+          "gesture_05_point": {
+            "original": {
+              "measured_deg": [
+                10,
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                10,
+                9,
+                10,
+                8,
+                10,
+                10
+              ],
+              "time_s": 4.049999999999776,
+              "min_clearance_mm": 14.32984447479248,
+              "final_rmse_deg": 0.010639777446729544,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 4.049999999999776,
+              "min_clearance_mm": 14.331794738769531,
+              "final_rmse_deg": 0.010639777446729544,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          },
+          "gesture_06_victory": {
+            "original": {
+              "measured_deg": [
+                4,
+                0,
+                5,
+                5,
+                0,
+                0
+              ],
+              "command_deg": [
+                7,
+                8,
+                5,
+                5,
+                8,
+                6
+              ],
+              "time_s": 4.049999999999776,
+              "min_clearance_mm": 14.211625099182129,
+              "final_rmse_deg": 0.008899031169404492,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 4.049999999999776,
+              "min_clearance_mm": 14.211625099182129,
+              "final_rmse_deg": 0.008899031169404492,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          },
+          "gesture_07_rock": {
+            "original": {
+              "measured_deg": [
+                9,
+                0,
+                4,
+                0,
+                0,
+                8
+              ],
+              "command_deg": [
+                11,
+                9,
+                4,
+                13,
+                12,
+                8
+              ],
+              "time_s": 3.999999999999781,
+              "min_clearance_mm": 14.818424224853516,
+              "final_rmse_deg": 0.009907912704357404,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 3.999999999999781,
+              "min_clearance_mm": 14.818424224853516,
+              "final_rmse_deg": 0.009907912704357404,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          },
+          "gesture_08_three": {
+            "original": {
+              "measured_deg": [
+                4,
+                0,
+                5,
+                1,
+                3,
+                0
+              ],
+              "command_deg": [
+                9,
+                5,
+                5,
+                1,
+                3,
+                8
+              ],
+              "time_s": 3.999999999999781,
+              "min_clearance_mm": 15.262283325195312,
+              "final_rmse_deg": 0.00666428868251896,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 3.999999999999781,
+              "min_clearance_mm": 15.262283325195312,
+              "final_rmse_deg": 0.00666428868251896,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          },
+          "gesture_09_four": {
+            "original": {
+              "measured_deg": [
+                0,
+                0,
+                1,
+                2,
+                3,
+                1
+              ],
+              "command_deg": [
+                6,
+                6,
+                1,
+                2,
+                3,
+                1
+              ],
+              "time_s": 3.499999999999836,
+              "min_clearance_mm": 14.674100875854492,
+              "final_rmse_deg": 0.0033986005138571572,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 3.499999999999836,
+              "min_clearance_mm": 14.674100875854492,
+              "final_rmse_deg": 0.0033986005138571572,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          },
+          "gesture_10_pinch_index": {
+            "original": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              "command_deg": [
+                2,
+                1,
+                3,
+                0,
+                0,
+                2
+              ],
+              "time_s": 2.349999999999963,
+              "min_clearance_mm": 14.364727973937988,
+              "final_rmse_deg": 0.016321581651823503,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 2.349999999999963,
+              "min_clearance_mm": 14.364727973937988,
+              "final_rmse_deg": 0.016321581651823503,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          },
+          "gesture_11_cylinder": {
+            "original": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                2,
+                3,
+                2,
+                2,
+                2,
+                2
+              ],
+              "time_s": 2.899999999999902,
+              "min_clearance_mm": 27.452789306640625,
+              "final_rmse_deg": 0.021131050656613637,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 2.899999999999902,
+              "min_clearance_mm": 27.452789306640625,
+              "final_rmse_deg": 0.021131050656613637,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          },
+          "gesture_12_tripod": {
+            "original": {
+              "measured_deg": [
+                0,
+                1,
+                0,
+                0,
+                2,
+                2
+              ],
+              "command_deg": [
+                4,
+                3,
+                4,
+                4,
+                2,
+                2
+              ],
+              "time_s": 2.4499999999999518,
+              "min_clearance_mm": 15.083972930908203,
+              "final_rmse_deg": 0.018144267596943722,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 2.4499999999999518,
+              "min_clearance_mm": 15.083972930908203,
+              "final_rmse_deg": 0.018144267596943722,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          }
+        }
+      },
+      "full": {
+        "summary": {
+          "original": {
+            "trials": 12,
+            "completed": 12,
+            "measured_reversals": 528,
+            "command_reversals": 1851,
+            "measured_reversals_per_joint": {
+              "Thumb rotation": 302,
+              "Thumb bend": 0,
+              "Index": 0,
+              "Middle": 217,
+              "Ring": 6,
+              "Little": 3
+            },
+            "command_reversals_per_joint": {
+              "Thumb rotation": 446,
+              "Thumb bend": 319,
+              "Index": 349,
+              "Middle": 239,
+              "Ring": 219,
+              "Little": 279
+            },
+            "mean_time_s": 3.4874999999998377,
+            "min_clearance_mm": 13.811592102050781,
+            "max_final_rmse_deg": 0.021771118841290453,
+            "max_force_g": null,
+            "contact_substeps": 0
+          },
+          "bounded": {
+            "trials": 12,
+            "completed": 12,
+            "measured_reversals": 0,
+            "command_reversals": 0,
+            "measured_reversals_per_joint": {
+              "Thumb rotation": 0,
+              "Thumb bend": 0,
+              "Index": 0,
+              "Middle": 0,
+              "Ring": 0,
+              "Little": 0
+            },
+            "command_reversals_per_joint": {
+              "Thumb rotation": 0,
+              "Thumb bend": 0,
+              "Index": 0,
+              "Middle": 0,
+              "Ring": 0,
+              "Little": 0
+            },
+            "mean_time_s": 3.4833333333331713,
+            "min_clearance_mm": 14.141026496887207,
+            "max_final_rmse_deg": 0.021771118841290453,
+            "max_force_g": null,
+            "contact_substeps": 0
+          }
+        },
+        "matched_gestures": {
+          "gesture_01_open": {
+            "original": {
+              "measured_deg": [
+                19,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                30,
+                32,
+                2,
+                1,
+                3,
+                2
+              ],
+              "time_s": 2.249999999999974,
+              "min_clearance_mm": 41.327850341796875,
+              "final_rmse_deg": 0.018601816741500198,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 2.249999999999974,
+              "min_clearance_mm": 41.252716064453125,
+              "final_rmse_deg": 0.018601816741500198,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          },
+          "gesture_02_thumbs_up": {
+            "original": {
+              "measured_deg": [
+                40,
+                0,
+                0,
+                2,
+                0,
+                0
+              ],
+              "command_deg": [
+                63,
+                68,
+                2,
+                2,
+                3,
+                2
+              ],
+              "time_s": 4.0999999999997705,
+              "min_clearance_mm": 14.838273048400879,
+              "final_rmse_deg": 0.021771118841290453,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 4.0999999999997705,
+              "min_clearance_mm": 14.838277816772461,
+              "final_rmse_deg": 0.021771118841290453,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          },
+          "gesture_03_call": {
+            "original": {
+              "measured_deg": [
+                40,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                61,
+                66,
+                2,
+                0,
+                2,
+                67
+              ],
+              "time_s": 4.049999999999776,
+              "min_clearance_mm": 14.838279724121094,
+              "final_rmse_deg": 0.021304316602244952,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 4.049999999999776,
+              "min_clearance_mm": 14.838277816772461,
+              "final_rmse_deg": 0.021304316602244952,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          },
+          "gesture_04_fist": {
+            "original": {
+              "measured_deg": [
+                46,
+                0,
+                0,
+                2,
+                0,
+                0
+              ],
+              "command_deg": [
+                59,
+                61,
+                2,
+                2,
+                3,
+                2
+              ],
+              "time_s": 4.0999999999997705,
+              "min_clearance_mm": 14.141000747680664,
+              "final_rmse_deg": 0.021334309182926045,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 4.0999999999997705,
+              "min_clearance_mm": 14.141026496887207,
+              "final_rmse_deg": 0.021334309182926045,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          },
+          "gesture_05_point": {
+            "original": {
+              "measured_deg": [
+                36,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                57,
+                6,
+                68,
+                0,
+                2,
+                2
+              ],
+              "time_s": 4.049999999999776,
+              "min_clearance_mm": 13.950469017028809,
+              "final_rmse_deg": 0.010639777446729544,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 4.049999999999776,
+              "min_clearance_mm": 14.38840389251709,
+              "final_rmse_deg": 0.010639777446729544,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          },
+          "gesture_06_victory": {
+            "original": {
+              "measured_deg": [
+                40,
+                0,
+                0,
+                66,
+                0,
+                0
+              ],
+              "command_deg": [
+                49,
+                7,
+                69,
+                69,
+                3,
+                2
+              ],
+              "time_s": 4.0999999999997705,
+              "min_clearance_mm": 13.811592102050781,
+              "final_rmse_deg": 0.008899031169404492,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 4.049999999999776,
+              "min_clearance_mm": 14.211625099182129,
+              "final_rmse_deg": 0.008899031169404492,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          },
+          "gesture_07_rock": {
+            "original": {
+              "measured_deg": [
+                34,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                51,
+                8,
+                67,
+                0,
+                2,
+                67
+              ],
+              "time_s": 3.999999999999781,
+              "min_clearance_mm": 14.818424224853516,
+              "final_rmse_deg": 0.009907912704357404,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 3.999999999999781,
+              "min_clearance_mm": 14.818424224853516,
+              "final_rmse_deg": 0.009907912704357404,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          },
+          "gesture_08_three": {
+            "original": {
+              "measured_deg": [
+                38,
+                0,
+                0,
+                60,
+                4,
+                0
+              ],
+              "command_deg": [
+                49,
+                9,
+                65,
+                65,
+                66,
+                2
+              ],
+              "time_s": 3.999999999999781,
+              "min_clearance_mm": 15.26205062866211,
+              "final_rmse_deg": 0.00666428868251896,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 3.999999999999781,
+              "min_clearance_mm": 15.25010871887207,
+              "final_rmse_deg": 0.00666428868251896,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          },
+          "gesture_09_four": {
+            "original": {
+              "measured_deg": [
+                5,
+                0,
+                0,
+                52,
+                0,
+                0
+              ],
+              "command_deg": [
+                12,
+                2,
+                55,
+                53,
+                55,
+                54
+              ],
+              "time_s": 3.499999999999836,
+              "min_clearance_mm": 14.674100875854492,
+              "final_rmse_deg": 0.0033986005138571572,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 3.499999999999836,
+              "min_clearance_mm": 14.674100875854492,
+              "final_rmse_deg": 0.0033986005138571572,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          },
+          "gesture_10_pinch_index": {
+            "original": {
+              "measured_deg": [
+                4,
+                0,
+                0,
+                29,
+                1,
+                0
+              ],
+              "command_deg": [
+                6,
+                11,
+                2,
+                34,
+                33,
+                34
+              ],
+              "time_s": 2.349999999999963,
+              "min_clearance_mm": 14.364727973937988,
+              "final_rmse_deg": 0.016321581651823503,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 2.349999999999963,
+              "min_clearance_mm": 14.364727973937988,
+              "final_rmse_deg": 0.016321581651823503,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          },
+          "gesture_11_cylinder": {
+            "original": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                6,
+                1,
+                1
+              ],
+              "command_deg": [
+                2,
+                32,
+                13,
+                13,
+                11,
+                12
+              ],
+              "time_s": 2.899999999999902,
+              "min_clearance_mm": 27.263648986816406,
+              "final_rmse_deg": 0.021131050656613637,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 2.899999999999902,
+              "min_clearance_mm": 27.452789306640625,
+              "final_rmse_deg": 0.021131050656613637,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          },
+          "gesture_12_tripod": {
+            "original": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              "command_deg": [
+                7,
+                17,
+                2,
+                0,
+                36,
+                33
+              ],
+              "time_s": 2.4499999999999518,
+              "min_clearance_mm": 15.08397102355957,
+              "final_rmse_deg": 0.018144267596943722,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 2.4499999999999518,
+              "min_clearance_mm": 15.083972930908203,
+              "final_rmse_deg": 0.018144267596943722,
+              "status": "complete",
+              "mujoco_contact_substeps": 0,
+              "peak_force_g": null
+            }
+          }
+        }
+      }
+    },
+    "physical": {
+      "cem_mpc": {
+        "summary": {
+          "original": {
+            "trials": 12,
+            "completed": 12,
+            "measured_reversals": 53,
+            "command_reversals": 142,
+            "measured_reversals_per_joint": {
+              "Thumb rotation": 19,
+              "Thumb bend": 8,
+              "Index": 12,
+              "Middle": 4,
+              "Ring": 2,
+              "Little": 8
+            },
+            "command_reversals_per_joint": {
+              "Thumb rotation": 24,
+              "Thumb bend": 20,
+              "Index": 29,
+              "Middle": 15,
+              "Ring": 22,
+              "Little": 32
+            },
+            "mean_time_s": 3.813206760416506,
+            "min_clearance_mm": 13.76506519317627,
+            "max_final_rmse_deg": 0.5646719318010881,
+            "max_force_g": 158.9,
+            "contact_substeps": 0
+          },
+          "bounded": {
+            "trials": 12,
+            "completed": 12,
+            "measured_reversals": 1,
+            "command_reversals": 0,
+            "measured_reversals_per_joint": {
+              "Thumb rotation": 1,
+              "Thumb bend": 0,
+              "Index": 0,
+              "Middle": 0,
+              "Ring": 0,
+              "Little": 0
+            },
+            "command_reversals_per_joint": {
+              "Thumb rotation": 0,
+              "Thumb bend": 0,
+              "Index": 0,
+              "Middle": 0,
+              "Ring": 0,
+              "Little": 0
+            },
+            "mean_time_s": 3.78915502774665,
+            "min_clearance_mm": 13.781340599060059,
+            "max_final_rmse_deg": 0.5304362755725321,
+            "max_force_g": 156.3,
+            "contact_substeps": 0
+          }
+        },
+        "matched_gestures": {
+          "gesture_01_open": {
+            "original": {
+              "measured_deg": [
+                2,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                2,
+                0,
+                0,
+                0,
+                2,
+                2
+              ],
+              "time_s": 2.6832308329758234,
+              "min_clearance_mm": 40.90380859375,
+              "final_rmse_deg": 0.5646719318010881,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 60.900000000000006
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 2.652675374993123,
+              "min_clearance_mm": 41.46640396118164,
+              "final_rmse_deg": 0.5051746839698323,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 64.30000000000001
+            }
+          },
+          "gesture_02_thumbs_up": {
+            "original": {
+              "measured_deg": [
+                4,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                4,
+                2,
+                4,
+                2,
+                2,
+                5
+              ],
+              "time_s": 4.4148615829763,
+              "min_clearance_mm": 14.456043243408203,
+              "final_rmse_deg": 0.5016518245407708,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 147.9
+            },
+            "bounded": {
+              "measured_deg": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 4.3669621250010096,
+              "min_clearance_mm": 14.430876731872559,
+              "final_rmse_deg": 0.522576810787094,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 148.3
+            }
+          },
+          "gesture_03_call": {
+            "original": {
+              "measured_deg": [
+                1,
+                3,
+                0,
+                0,
+                0,
+                1
+              ],
+              "command_deg": [
+                1,
+                3,
+                2,
+                2,
+                3,
+                1
+              ],
+              "time_s": 4.4137154999771155,
+              "min_clearance_mm": 14.456043243408203,
+              "final_rmse_deg": 0.4969158299482627,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 158.9
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 4.366854915977456,
+              "min_clearance_mm": 14.430876731872559,
+              "final_rmse_deg": 0.5304362755725321,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 149.3
+            }
+          },
+          "gesture_04_fist": {
+            "original": {
+              "measured_deg": [
+                5,
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                5,
+                4,
+                6,
+                2,
+                4,
+                5
+              ],
+              "time_s": 4.462740207964089,
+              "min_clearance_mm": 13.76506519317627,
+              "final_rmse_deg": 0.4614985541592676,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 156.2
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 4.302976917009801,
+              "min_clearance_mm": 13.781340599060059,
+              "final_rmse_deg": 0.4655371007198934,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 152.3
+            }
+          },
+          "gesture_05_point": {
+            "original": {
+              "measured_deg": [
+                5,
+                0,
+                5,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                5,
+                3,
+                5,
+                3,
+                2,
+                5
+              ],
+              "time_s": 4.366858625027817,
+              "min_clearance_mm": 13.893121719360352,
+              "final_rmse_deg": 0.49987985356782016,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 151.2
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 4.366866208030842,
+              "min_clearance_mm": 13.894991874694824,
+              "final_rmse_deg": 0.4661702613751138,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 145.3
+            }
+          },
+          "gesture_06_victory": {
+            "original": {
+              "measured_deg": [
+                2,
+                0,
+                2,
+                3,
+                0,
+                0
+              ],
+              "command_deg": [
+                2,
+                1,
+                4,
+                3,
+                2,
+                2
+              ],
+              "time_s": 4.35085354198236,
+              "min_clearance_mm": 14.136433601379395,
+              "final_rmse_deg": 0.4684899594152454,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 146.2
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 4.334777083015069,
+              "min_clearance_mm": 14.128286361694336,
+              "final_rmse_deg": 0.4674376964790351,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 148.3
+            }
+          },
+          "gesture_07_rock": {
+            "original": {
+              "measured_deg": [
+                0,
+                0,
+                2,
+                0,
+                0,
+                3
+              ],
+              "command_deg": [
+                1,
+                0,
+                2,
+                2,
+                2,
+                3
+              ],
+              "time_s": 4.222979167010635,
+              "min_clearance_mm": 14.292829513549805,
+              "final_rmse_deg": 0.5090597352012936,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 154.2
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 4.414916624955367,
+              "min_clearance_mm": 14.361391067504883,
+              "final_rmse_deg": 0.47971196237920094,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 156.3
+            }
+          },
+          "gesture_08_three": {
+            "original": {
+              "measured_deg": [
+                0,
+                0,
+                1,
+                1,
+                1,
+                0
+              ],
+              "command_deg": [
+                2,
+                3,
+                3,
+                1,
+                1,
+                3
+              ],
+              "time_s": 4.302848834020551,
+              "min_clearance_mm": 15.052248001098633,
+              "final_rmse_deg": 0.4699591693429107,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 134.3
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 4.222683584026527,
+              "min_clearance_mm": 15.039520263671875,
+              "final_rmse_deg": 0.4467964105031587,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 128.0
+            }
+          },
+          "gesture_09_four": {
+            "original": {
+              "measured_deg": [
+                0,
+                0,
+                2,
+                0,
+                1,
+                2
+              ],
+              "command_deg": [
+                2,
+                2,
+                2,
+                0,
+                1,
+                3
+              ],
+              "time_s": 3.8869220000342466,
+              "min_clearance_mm": 14.551453590393066,
+              "final_rmse_deg": 0.23109159922397457,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 48.5
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 3.838679999986198,
+              "min_clearance_mm": 14.559290885925293,
+              "final_rmse_deg": 0.21519644679692898,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 44.2
+            }
+          },
+          "gesture_10_pinch_index": {
+            "original": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "command_deg": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "time_s": 2.7031951670069247,
+              "min_clearance_mm": 14.312164306640625,
+              "final_rmse_deg": 0.47558723087411875,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 66.9
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 2.699764916964341,
+              "min_clearance_mm": 14.312164306640625,
+              "final_rmse_deg": 0.468069864072279,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 61.9
+            }
+          },
+          "gesture_11_cylinder": {
+            "original": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                1,
+                1,
+                0,
+                2,
+                1
+              ],
+              "time_s": 3.1511071660206653,
+              "min_clearance_mm": 27.526691436767578,
+              "final_rmse_deg": 0.18570536660053513,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 71.19999999999999
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 3.151215083023999,
+              "min_clearance_mm": 27.661558151245117,
+              "final_rmse_deg": 0.19196637385280765,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 66.30000000000001
+            }
+          },
+          "gesture_12_tripod": {
+            "original": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                1
+              ],
+              "time_s": 2.7991685000015423,
+              "min_clearance_mm": 15.021133422851562,
+              "final_rmse_deg": 0.5004720275021427,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 65.9
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 2.751487499976065,
+              "min_clearance_mm": 14.905488967895508,
+              "final_rmse_deg": 0.4992894426674042,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 61.9
+            }
+          }
+        }
+      },
+      "full": {
+        "summary": {
+          "original": {
+            "trials": 12,
+            "completed": 12,
+            "measured_reversals": 268,
+            "command_reversals": 475,
+            "measured_reversals_per_joint": {
+              "Thumb rotation": 88,
+              "Thumb bend": 30,
+              "Index": 57,
+              "Middle": 32,
+              "Ring": 31,
+              "Little": 30
+            },
+            "command_reversals_per_joint": {
+              "Thumb rotation": 109,
+              "Thumb bend": 76,
+              "Index": 95,
+              "Middle": 43,
+              "Ring": 87,
+              "Little": 65
+            },
+            "mean_time_s": 4.2274392221637145,
+            "min_clearance_mm": 11.659571647644043,
+            "max_final_rmse_deg": 0.5259595340245723,
+            "max_force_g": 164.9,
+            "contact_substeps": 0
+          },
+          "bounded": {
+            "trials": 12,
+            "completed": 12,
+            "measured_reversals": 0,
+            "command_reversals": 0,
+            "measured_reversals_per_joint": {
+              "Thumb rotation": 0,
+              "Thumb bend": 0,
+              "Index": 0,
+              "Middle": 0,
+              "Ring": 0,
+              "Little": 0
+            },
+            "command_reversals_per_joint": {
+              "Thumb rotation": 0,
+              "Thumb bend": 0,
+              "Index": 0,
+              "Middle": 0,
+              "Ring": 0,
+              "Little": 0
+            },
+            "mean_time_s": 4.15497073608276,
+            "min_clearance_mm": 13.716203689575195,
+            "max_final_rmse_deg": 0.538180974871937,
+            "max_force_g": 153.3,
+            "contact_substeps": 0
+          }
+        },
+        "matched_gestures": {
+          "gesture_01_open": {
+            "original": {
+              "measured_deg": [
+                5,
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                9,
+                4,
+                6,
+                0,
+                5,
+                5
+              ],
+              "time_s": 3.055217291985173,
+              "min_clearance_mm": 40.882938385009766,
+              "final_rmse_deg": 0.5016518245407711,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 62.900000000000006
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 3.007274584029801,
+              "min_clearance_mm": 41.588470458984375,
+              "final_rmse_deg": 0.538180974871937,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 62.30000000000001
+            }
+          },
+          "gesture_02_thumbs_up": {
+            "original": {
+              "measured_deg": [
+                12,
+                5,
+                0,
+                0,
+                1,
+                0
+              ],
+              "command_deg": [
+                13,
+                9,
+                5,
+                2,
+                5,
+                4
+              ],
+              "time_s": 5.118774999980815,
+              "min_clearance_mm": 13.806290626525879,
+              "final_rmse_deg": 0.5259595340245723,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 160.9
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 5.086786291038152,
+              "min_clearance_mm": 14.48119068145752,
+              "final_rmse_deg": 0.46042977872284785,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 147.3
+            }
+          },
+          "gesture_03_call": {
+            "original": {
+              "measured_deg": [
+                13,
+                9,
+                1,
+                1,
+                1,
+                7
+              ],
+              "command_deg": [
+                13,
+                9,
+                5,
+                1,
+                9,
+                7
+              ],
+              "time_s": 4.97483799996553,
+              "min_clearance_mm": 13.424867630004883,
+              "final_rmse_deg": 0.44080369892134036,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 163.9
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 4.798648833995685,
+              "min_clearance_mm": 14.430876731872559,
+              "final_rmse_deg": 0.5259595340245724,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 143.3
+            }
+          },
+          "gesture_04_fist": {
+            "original": {
+              "measured_deg": [
+                12,
+                8,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                13,
+                14,
+                7,
+                0,
+                8,
+                6
+              ],
+              "time_s": 5.086670416989364,
+              "min_clearance_mm": 13.665033340454102,
+              "final_rmse_deg": 0.4324547560938719,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 164.9
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 5.05481520795729,
+              "min_clearance_mm": 13.716203689575195,
+              "final_rmse_deg": 0.5223883179931916,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 145.3
+            }
+          },
+          "gesture_05_point": {
+            "original": {
+              "measured_deg": [
+                11,
+                0,
+                13,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                12,
+                9,
+                13,
+                2,
+                6,
+                6
+              ],
+              "time_s": 4.948453916993458,
+              "min_clearance_mm": 12.653812408447266,
+              "final_rmse_deg": 0.43608326087420585,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 148.2
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 4.798787000006996,
+              "min_clearance_mm": 13.926526069641113,
+              "final_rmse_deg": 0.4762070291526253,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 147.3
+            }
+          },
+          "gesture_06_victory": {
+            "original": {
+              "measured_deg": [
+                11,
+                0,
+                12,
+                10,
+                0,
+                0
+              ],
+              "command_deg": [
+                13,
+                4,
+                14,
+                11,
+                8,
+                2
+              ],
+              "time_s": 4.734861416975036,
+              "min_clearance_mm": 14.144569396972656,
+              "final_rmse_deg": 0.49492846045410427,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 138.2
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 4.718880124972202,
+              "min_clearance_mm": 14.136433601379395,
+              "final_rmse_deg": 0.4684899594152454,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 143.3
+            }
+          },
+          "gesture_07_rock": {
+            "original": {
+              "measured_deg": [
+                10,
+                0,
+                12,
+                0,
+                0,
+                11
+              ],
+              "command_deg": [
+                10,
+                8,
+                13,
+                0,
+                6,
+                12
+              ],
+              "time_s": 4.622834416979458,
+              "min_clearance_mm": 13.732828140258789,
+              "final_rmse_deg": 0.48176006314678566,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 147.2
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 4.6068971249624155,
+              "min_clearance_mm": 14.384197235107422,
+              "final_rmse_deg": 0.5090597352012932,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 153.3
+            }
+          },
+          "gesture_08_three": {
+            "original": {
+              "measured_deg": [
+                10,
+                1,
+                9,
+                8,
+                8,
+                0
+              ],
+              "command_deg": [
+                13,
+                4,
+                11,
+                11,
+                9,
+                6
+              ],
+              "time_s": 4.734746208006982,
+              "min_clearance_mm": 11.659571647644043,
+              "final_rmse_deg": 0.5045880290047505,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 129.3
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 4.59086858300725,
+              "min_clearance_mm": 15.039520263671875,
+              "final_rmse_deg": 0.5127233155277301,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 127.0
+            }
+          },
+          "gesture_09_four": {
+            "original": {
+              "measured_deg": [
+                2,
+                0,
+                10,
+                6,
+                8,
+                6
+              ],
+              "command_deg": [
+                5,
+                2,
+                10,
+                7,
+                13,
+                7
+              ],
+              "time_s": 4.030999290989712,
+              "min_clearance_mm": 14.559290885925293,
+              "final_rmse_deg": 0.21519644679692898,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 49.5
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 3.9830404999665916,
+              "min_clearance_mm": 14.5436372756958,
+              "final_rmse_deg": 0.23615235069304505,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 46.2
+            }
+          },
+          "gesture_10_pinch_index": {
+            "original": {
+              "measured_deg": [
+                2,
+                0,
+                0,
+                6,
+                5,
+                3
+              ],
+              "command_deg": [
+                4,
+                3,
+                4,
+                6,
+                7,
+                4
+              ],
+              "time_s": 2.9112858330481686,
+              "min_clearance_mm": 14.081696510314941,
+              "final_rmse_deg": 0.5016518245407704,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 68.9
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 2.7992727080127224,
+              "min_clearance_mm": 14.093562126159668,
+              "final_rmse_deg": 0.468069864072279,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 61.9
+            }
+          },
+          "gesture_11_cylinder": {
+            "original": {
+              "measured_deg": [
+                0,
+                4,
+                0,
+                1,
+                2,
+                0
+              ],
+              "command_deg": [
+                2,
+                7,
+                4,
+                3,
+                4,
+                3
+              ],
+              "time_s": 3.423283916024957,
+              "min_clearance_mm": 24.44277572631836,
+              "final_rmse_deg": 0.2279825302821816,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 71.19999999999999
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 3.3911593329976313,
+              "min_clearance_mm": 28.335575103759766,
+              "final_rmse_deg": 0.18886181704414878,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 68.30000000000001
+            }
+          },
+          "gesture_12_tripod": {
+            "original": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                6,
+                3
+              ],
+              "command_deg": [
+                2,
+                3,
+                3,
+                0,
+                7,
+                3
+              ],
+              "time_s": 3.087304958025925,
+              "min_clearance_mm": 13.909852981567383,
+              "final_rmse_deg": 0.4957247616371324,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 70.9
+            },
+            "bounded": {
+              "measured_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "command_deg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "time_s": 3.0232185420463793,
+              "min_clearance_mm": 14.790166854858398,
+              "final_rmse_deg": 0.5004720275021427,
+              "status": "complete",
+              "mujoco_contact_substeps": null,
+              "peak_force_g": 61.9
+            }
+          }
+        }
+      }
+    }
+  }
+}

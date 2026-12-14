@@ -1,0 +1,47 @@
+{
+  "status": "complete",
+  "controller": "cem_mpc",
+  "trial": 1,
+  "mode": "mujoco",
+  "transitions": [
+    {
+      "name": "Index Pinch",
+      "start_index": 0,
+      "goal_deg": [
+        50.511499637160725,
+        12.616531150116613,
+        45.56561546020074,
+        2.7794183182747214,
+        2.7794183182747214,
+        2.863643115798198
+      ],
+      "status": "complete",
+      "hold_start_index": 36,
+      "end_index": 48,
+      "final_rmse_deg": 0.016321581651823503,
+      "elapsed_s": 2.349999999999963,
+      "time_to_2_s": 1.8000000000000014,
+      "min_clearance_mm": 14.364727973937988,
+      "min_hold_clearance_mm": 14.364727973937988
+    }
+  ],
+  "events": [],
+  "mujoco_contact_substeps": 0,
+  "global_replans": 0,
+  "fallback_holds": 0,
+  "adjusted_commands": 0,
+  "time_s": 2.349999999999963,
+  "final_rmse_deg": 0.016321581651823503,
+  "min_clearance_mm": 14.364727973937988,
+  "min_hold_clearance_mm": 14.364727973937988,
+  "peak_force_g": null,
+  "median_sample_interval_s": 0.050000000000000044,
+  "measured_start_deg": [
+    8.693373824793241,
+    1.1688339485121657,
+    2.610968723227769,
+    2.7794183182747214,
+    2.7794183182747214,
+    2.863643115798198
+  ]
+}

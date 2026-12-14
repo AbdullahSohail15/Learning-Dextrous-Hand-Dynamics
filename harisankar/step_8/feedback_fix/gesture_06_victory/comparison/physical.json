@@ -1,0 +1,153 @@
+{
+  "number": 6,
+  "name": "victory",
+  "label": "Victory",
+  "start_raw": [
+    966,
+    967,
+    967,
+    969,
+    966,
+    884
+  ],
+  "target_raw": [
+    50,
+    50,
+    967,
+    969,
+    105,
+    495
+  ],
+  "start_deg": [
+    8.693373824793241,
+    1.1688339485121657,
+    2.610968723227769,
+    2.7794183182747214,
+    2.7794183182747214,
+    2.863643115798198
+  ],
+  "target_deg": [
+    37.84615328897058,
+    30.767834821129068,
+    2.610968723227769,
+    2.7794183182747214,
+    80.0135576473026,
+    80.0135576473026
+  ],
+  "target_thumb_clearance_mm": 14.193743467330933,
+  "order": [
+    "full",
+    "cem_mpc"
+  ],
+  "controllers": {
+    "full": {
+      "status": "complete",
+      "controller": "full",
+      "trial": 1,
+      "mode": "physical",
+      "transitions": [
+        {
+          "name": "Victory",
+          "start_index": 0,
+          "goal_deg": [
+            37.84615328897058,
+            30.767834821129068,
+            2.610968723227769,
+            2.7794183182747214,
+            80.0135576473026,
+            80.0135576473026
+          ],
+          "status": "complete",
+          "hold_start_index": 37,
+          "end_index": 45,
+          "final_rmse_deg": 0.4684899594152454,
+          "elapsed_s": 4.718880124972202,
+          "time_to_2_s": 4.158984542009421,
+          "min_clearance_mm": 14.136433601379395,
+          "min_hold_clearance_mm": 14.136433601379395
+        }
+      ],
+      "events": [
+        {
+          "kind": "rrt",
+          "reason": "initial",
+          "tick": 0,
+          "solved": true,
+          "straight": true,
+          "planning_s": 0.03776073455810547,
+          "transition": 0
+        }
+      ],
+      "mujoco_contact_substeps": null,
+      "global_replans": 0,
+      "fallback_holds": 0,
+      "adjusted_commands": 0,
+      "time_s": 4.718880124972202,
+      "final_rmse_deg": 0.4684899594152454,
+      "min_clearance_mm": 14.136433601379395,
+      "min_hold_clearance_mm": 14.136433601379395,
+      "peak_force_g": 143.3,
+      "median_sample_interval_s": 0.09599522952339612,
+      "measured_start_deg": [
+        9.89245986959231,
+        1.1344564794382785,
+        2.6951935207512454,
+        2.9478679133216747,
+        2.863643115798198,
+        3.116317508368627
+      ],
+      "post_hold_clearance_mm": 14.083664864301682,
+      "post_hold_rmse_deg": 0.9577563619288086
+    },
+    "cem_mpc": {
+      "status": "complete",
+      "controller": "cem_mpc",
+      "trial": 1,
+      "mode": "physical",
+      "transitions": [
+        {
+          "name": "Victory",
+          "start_index": 0,
+          "goal_deg": [
+            37.84615328897058,
+            30.767834821129068,
+            2.610968723227769,
+            2.7794183182747214,
+            80.0135576473026,
+            80.0135576473026
+          ],
+          "status": "complete",
+          "hold_start_index": 34,
+          "end_index": 42,
+          "final_rmse_deg": 0.4674376964790351,
+          "elapsed_s": 4.334777083015069,
+          "time_to_2_s": 3.7748590410337783,
+          "min_clearance_mm": 14.128286361694336,
+          "min_hold_clearance_mm": 14.128286361694336
+        }
+      ],
+      "events": [],
+      "mujoco_contact_substeps": null,
+      "global_replans": 0,
+      "fallback_holds": 0,
+      "adjusted_commands": 0,
+      "time_s": 4.334777083015069,
+      "final_rmse_deg": 0.4674376964790351,
+      "min_clearance_mm": 14.128286361694336,
+      "min_hold_clearance_mm": 14.128286361694336,
+      "peak_force_g": 148.3,
+      "median_sample_interval_s": 0.11194220796460286,
+      "measured_start_deg": [
+        9.89245986959231,
+        1.2032114175860529,
+        2.6951935207512454,
+        2.9478679133216747,
+        2.9478679133216747,
+        3.0320927108451508
+      ],
+      "post_hold_clearance_mm": 14.074333012104034,
+      "post_hold_rmse_deg": 0.9608375318335558
+    }
+  },
+  "max_start_difference_deg": 0.08422479752347689
+}
