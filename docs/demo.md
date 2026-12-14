@@ -104,6 +104,9 @@ everything). Click a gesture: CEM-MPC planning with the learned model and CEM-MP
 on the simulated hand (the learned model), from the open hand; result cards, servo angles, error over time, per-servo error and a run
 table. The second tab compares the predictions against the real hand's held-out data (badge: OK / a bit off / WRONG) and shows a step
 response. Example: "wrong everything" gives 7.75° against 0.69° and misses the fist (3.7° vs 0.5°).
+With `./run_guis.sh model --real` the gesture clicks can also run on the REAL hand ("run on: REAL hand", after ARM): your model,
+then (optionally) the learned model, each from the open hand, 8 s max, with the gesture GUI's safety layer (thumb-margin guard on
+every command, force abort, STOP/Esc). The gesture GUI is closed first because one program at a time owns the serial port.
 "Use this model in the gesture GUI" sends the tweak to the real-hand gesture GUI (controller "CEM-MPC · Model Lab model").
 Code: `INSPIRE/scripts/demo/model_lab_gui.py`.
 

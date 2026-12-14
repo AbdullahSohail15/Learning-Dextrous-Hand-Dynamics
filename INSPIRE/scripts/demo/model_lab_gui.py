@@ -6,10 +6,14 @@ Three live views of the consequence:
   1. prediction vs reality — the real hand's held-out program (never used for fitting): measured angles, the learned model's open-loop
      prediction and the tweaked model's, plus the held-out 0.6 s window error of each (the metric used throughout the project);
   2. step response — one servo commanded from 0 to 60 deg: learned vs tweaked (rise time, overshoot, final value);
-  3. consequence for control — CEM-MPC plans a gesture with the tweaked model while the 'hand' is the learned model (simulation only,
-     the real hand never moves): RMSE to the goal over time for the learned-model planner and the tweaked-model planner.
+  3. gesture response — click a gesture: CEM-MPC planning with the learned model and with your model, on the simulated hand
+     (side by side, live) or, with --real, on the REAL hand (your model, then optionally the learned model, each from the open hand).
 
-Usage (VM): python INSPIRE/scripts/demo/model_lab_gui.py   (or ./run_guis.sh model on the Mac)
+Real hand (--real): starts DISARMED; ARM, then click a gesture. STOP (or Esc) halts and holds. The same safety layer as the gesture GUI:
+every command of your model is thumb-margin guarded (stacks.LabCEM), a tared force above --abort-g retreats, 8 s per run.
+Close the gesture GUI first (one program at a time owns the serial port).
+
+Usage (VM): python INSPIRE/scripts/demo/model_lab_gui.py [--real]   (or ./run_guis.sh model [--real] on the Mac)
 """
 import argparse, math, sys, threading, time, tkinter as tk
 from pathlib import Path
@@ -30,6 +34,9 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
 ap = argparse.ArgumentParser(); ap.add_argument("--run", default=str(ROOT / "artifacts/exp05/r1_explore/20261128_155252"))
 ap.add_argument("--no-gui-test", action="store_true", help="test: compute everything once and exit")
+ap.add_argument("--real", action="store_true", help="link the gesture clicks to the REAL hand (serial bridge)")
+ap.add_argument("--hw-sim", action="store_true", help="test the real-hand path with the simulated hand object")
+ap.add_argument("--port", default="/dev/ttyUSB0"); ap.add_argument("--sigma", type=int, default=300); ap.add_argument("--abort-g", type=float, default=350.0)
 args = ap.parse_args(); torch.set_num_threads(4)
 run = Path(args.run)
 SERV = ["thumb yaw", "thumb pitch", "index", "middle", "ring", "little"]
@@ -149,9 +156,22 @@ def card(parent, title=None):
 hdr = ctk.CTkFrame(root, fg_color=BG); hdr.pack(fill="x", padx=18, pady=(14, 6))
 tt = ctk.CTkFrame(hdr, fg_color="transparent"); tt.pack(side="left")
 ctk.CTkLabel(tt, text="Model Lab", font=F(24, "bold"), text_color=INK).pack(anchor="w")
-ctk.CTkLabel(tt, text=f"Tweak the learned Inspire servo model and see how wrong it becomes  ·  learned on run {run.name}  ·  simulation only, the hand does not move",
+ctk.CTkLabel(tt, text=f"Tweak the learned Inspire servo model and see how wrong it becomes  ·  learned on run {run.name}  ·  " +
+             ("gesture clicks can run on the REAL hand" if (args.real or args.hw_sim) else "simulated hand only, the real hand does not move"),
              font=F(13), text_color=MUTED).pack(anchor="w")
 badge = ctk.CTkLabel(hdr, text="", font=F(15, "bold"), text_color="white", fg_color=GOOD, corner_radius=12, height=40, width=330); badge.pack(side="right")
+HW = args.real or args.hw_sim
+if HW:
+    hwb = ctk.CTkFrame(hdr, fg_color="transparent"); hwb.pack(side="right", padx=16)
+    ctk.CTkButton(hwb, text="DISARM", width=96, height=40, corner_radius=12, font=F(14, "bold"), fg_color="#334155", hover_color="#475569",
+                  command=lambda: hw_jobs.put("disarm")).pack(side="right", padx=4)
+    ctk.CTkButton(hwb, text="STOP", width=96, height=40, corner_radius=12, font=F(14, "bold"), fg_color="#ea580c", hover_color="#c2410c",
+                  command=lambda: hw_stop()).pack(side="right", padx=4)
+    ctk.CTkButton(hwb, text="ARM", width=96, height=40, corner_radius=12, font=F(14, "bold"), fg_color="#16a34a", hover_color="#15803d",
+                  command=lambda: hw_jobs.put("arm")).pack(side="right", padx=4)
+    hw_status = ctk.CTkLabel(hwb, text="REAL HAND · DISARMED", font=F(13, "bold"), text_color="white", fg_color="#b91c1c", corner_radius=10, height=40, width=380)
+    hw_status.pack(side="right", padx=10)
+    root.bind("<Escape>", lambda e: hw_stop())
 
 body = ctk.CTkFrame(root, fg_color=BG); body.pack(fill="both", expand=True, padx=18, pady=(0, 14))
 left = ctk.CTkFrame(body, fg_color=BG, width=430); left.pack(side="left", fill="y", padx=(0, 14))
@@ -225,6 +245,13 @@ def _thumb(g, size):
 
 thumb_s = {g: _thumb(g, 52) for g in G.names}; thumb_l = {g: _thumb(g, 120) for g in G.names}
 cc = card(left, "Gestures: click to test your model"); cc.pack(fill="x", pady=(12, 0))
+on_var = tk.StringVar(value="Simulated hand"); cmp_var = tk.BooleanVar(value=True)
+if HW:
+    ro = ctk.CTkFrame(cc, fg_color="transparent"); ro.pack(fill="x", padx=12, pady=(0, 6))
+    ctk.CTkLabel(ro, text="run on", font=F(12, "bold"), text_color=MUTED).pack(side="left", padx=(2, 8))
+    ctk.CTkSegmentedButton(ro, values=["Simulated hand", "REAL hand"], variable=on_var, font=F(12, "bold"), selected_color="#b91c1c",
+                           selected_hover_color="#991b1b").pack(side="left")
+    ctk.CTkCheckBox(ro, text="+ learned model", variable=cmp_var, font=F(11), checkbox_width=20, checkbox_height=20).pack(side="left", padx=10)
 gg = ctk.CTkFrame(cc, fg_color="transparent"); gg.pack(fill="x", padx=10)
 gbtn = {}
 for i, g in enumerate([g for g in G.names if g != "open"]):
@@ -319,7 +346,7 @@ top_ = ctk.CTkFrame(T_G, fg_color="transparent"); top_.pack(fill="x", padx=6, pa
 tgt_img = ctk.CTkLabel(top_, text="", image=thumb_l["fist"], width=130); tgt_img.pack(side="left")
 tcol = ctk.CTkFrame(top_, fg_color="transparent"); tcol.pack(side="left", padx=10)
 tgt_name = ctk.CTkLabel(tcol, text="click a gesture on the left", font=F(22, "bold"), text_color=INK, anchor="w"); tgt_name.pack(anchor="w")
-tgt_sub = ctk.CTkLabel(tcol, text="", font=F(12), text_color=MUTED, anchor="w", justify="left"); tgt_sub.pack(anchor="w")
+tgt_sub = ctk.CTkLabel(tcol, text="", font=F(12), text_color=MUTED, anchor="w", justify="left", wraplength=480); tgt_sub.pack(anchor="w")
 chips = {}
 for key, col, ttl in (("yours", TWK, "YOUR MODEL"), ("learned", LRN, "LEARNED MODEL")):
     f_ = ctk.CTkFrame(top_, fg_color=CARD2, corner_radius=14, border_width=2, border_color=col); f_.pack(side="right", padx=6)
@@ -338,44 +365,51 @@ COLS_ = [("gesture", 110), ("your model", 330), ("yours: result", 120), ("yours 
 tree = ttk.Treeview(T_G, columns=[c for c, _ in COLS_], show="headings", height=5, style="L.Treeview")
 for c, w in COLS_: tree.heading(c, text=c); tree.column(c, width=int(w * UI), anchor="center")
 tree.tag_configure("ok", foreground=GOOD); tree.tag_configure("bad", foreground=BAD); tree.pack(fill="x", padx=8, pady=(0, 8))
-LIVE = dict(run=False, data=[], goal=None, done=False)
+LIVE = dict(run=False, tr={}, goal=None, goal_deg=None, done=False, res={}, where="sim", stage="")
 
 
 def t2(ts, r):
-    i = np.where(r < 2.0)[0]; return ts[i[0]] if len(i) else float("nan")
+    i = np.where(np.asarray(r) < 2.0)[0]; return ts[i[0]] if len(i) else float("nan")
 
 
 def draw_live():
-    D = list(LIVE["data"]); g = LIVE["goal"]
+    tr = {k: list(v) for k, v in LIVE["tr"].items()}; goal = LIVE["goal_deg"]; real = LIVE["where"] == "real"
     for ax in (gax_l, gax_y, gax_r, gax_b): ax.cla(); ax.grid(True)
-    gax_l.set_title("Planner with the LEARNED model: hand (solid), target (dashed)"); gax_y.set_title("Planner with YOUR model: hand (solid), target (dashed)")
-    gax_r.set_title("Error to the gesture"); gax_r.set_xlabel("time (s)"); gax_r.set_ylabel("RMSE (°)"); gax_r.axhline(2, color="#475569", ls=":", lw=1)
+    hand = "REAL hand" if real else "simulated hand"
+    gax_l.set_title(f"LEARNED model · {hand}"); gax_y.set_title(f"YOUR model · {hand}")
+    for ax in (gax_l, gax_y): ax.text(1.0, 1.02, "solid: measured  ·  dashed: command", transform=ax.transAxes, ha="right", fontsize=8.5, color=MUTED)
+    gax_r.set_title("Error to the gesture"); gax_r.set_xlabel("time since start of run (s)"); gax_r.set_ylabel("RMSE (°)"); gax_r.axhline(2, color="#475569", ls=":", lw=1)
     gax_b.set_title("Error per servo now (°)")
-    for ax in (gax_l, gax_y): ax.set_xlim(0, 5); ax.set_ylim(-5, 95); ax.set_ylabel("angle (°)")
-    gax_r.set_xlim(0, 5)
-    if not D: canvas_msg(); gcanvas.draw_idle(); return
-    ts = np.array([d["t"] for d in D]); goal = G.goal[g] / D2R
+    tmax = 8 if real else 5
+    for ax in (gax_l, gax_y): ax.set_xlim(0, tmax); ax.set_ylim(-5, 95); ax.set_ylabel("angle (°)")
+    gax_r.set_xlim(0, tmax)
+    if goal is None: canvas_msg(); gcanvas.draw_idle(); return
+    res = {}
     for ax, key in ((gax_l, "learned"), (gax_y, "yours")):
-        P = np.array([d[key][0] for d in D]); U = np.array([d[key][1] for d in D])
+        if not tr.get(key):
+            ax.text(0.5, 0.5, "not run" if real and key == "learned" and not LIVE.get("cmp", True) else "waiting …", transform=ax.transAxes, ha="center", color=MUTED); continue
+        ts = np.array([d[0] for d in tr[key]]); P = np.array([d[1] for d in tr[key]]); U = np.array([d[2] for d in tr[key]])
         for j in range(6):
             ax.plot(ts, P[:, j], color=SCOL[j], lw=2, label=SERV[j]); ax.plot(ts, U[:, j], color=SCOL[j], lw=1, ls="--", alpha=0.7)
-            ax.plot([5], [goal[j]], marker="<", color=SCOL[j], ms=7)
-    gax_l.legend(fontsize=8, ncol=3, loc="upper right")
-    res = {}
+            ax.plot([tmax], [goal[j]], marker="<", color=SCOL[j], ms=7)
+        r = np.sqrt(((P - goal) ** 2).mean(1)); res[key] = (ts, r, P[-1])
+    if tr.get("learned"): gax_l.legend(fontsize=8, ncol=3, loc="upper right")
     for key, col, lab in (("learned", LRN, "learned model"), ("yours", TWK, "your model")):
-        P = np.array([d[key][0] for d in D]); r = np.sqrt(((P - goal) ** 2).mean(1)); res[key] = (r, P[-1])
-        gax_r.plot(ts, r, color=col, lw=2.4, ls="-" if key == "learned" else "--", label=f"{lab}: {r[-1]:.2f}°")
-    gax_r.legend(fontsize=9, loc="upper right")
-    x_ = np.arange(6); e_l = np.abs(res["learned"][1] - goal); e_y = np.abs(res["yours"][1] - goal)
-    gax_b.bar(x_ - 0.2, e_l, 0.38, color=LRN, label="learned model"); gax_b.bar(x_ + 0.2, e_y, 0.38, color=TWK, label="your model")
-    gax_b.set_xticks(x_); gax_b.set_xticklabels(SERV, fontsize=9); gax_b.axhline(2, color="#475569", ls=":", lw=1); gax_b.legend(fontsize=9)
+        if key in res: gax_r.plot(res[key][0], res[key][1], color=col, lw=2.4, ls="-" if key == "learned" else "--", label=f"{lab}: {res[key][1][-1]:.2f}°")
+    if res: gax_r.legend(fontsize=9, loc="upper right")
+    x_ = np.arange(6)
+    for key, col, dx in (("learned", LRN, -0.2), ("yours", TWK, 0.2)):
+        if key in res: gax_b.bar(x_ + dx, np.abs(res[key][2] - goal), 0.38, color=col, label="learned model" if key == "learned" else "your model")
+    gax_b.set_xticks(x_); gax_b.set_xticklabels(SERV, fontsize=9); gax_b.axhline(2, color="#475569", ls=":", lw=1)
+    if res: gax_b.legend(fontsize=9)
     for key in ("learned", "yours"):
-        r = res[key][0]; ok = r[-1] < 2.0; f_, v_, d_ = chips[key]
-        if LIVE["done"]:
-            v_.configure(text=("✔ reached" if ok else "✘ missed"), text_color=GOOD if ok else BAD)
-            d_.configure(text=f"final {r[-1]:.2f}°  ·  2° at {t2(ts, r):.2f} s" if ok else f"final {r[-1]:.2f}° (needs < 2°)")
+        f_, v_, d_ = chips[key]; fin = LIVE["res"].get(key)
+        if fin:
+            ok = fin["ok"]; v_.configure(text=fin["label"], text_color=GOOD if ok else BAD); d_.configure(text=fin["detail"])
+        elif key in res:
+            v_.configure(text=f"{res[key][1][-1]:.1f}°", text_color=INK); d_.configure(text=f"t = {res[key][0][-1]:.2f} s  ·  running …")
         else:
-            v_.configure(text=f"{r[-1]:.1f}°", text_color=INK); d_.configure(text=f"t = {ts[-1]:.2f} s  ·  running …")
+            v_.configure(text="—", text_color=INK); d_.configure(text="")
     gcanvas.draw_idle()
 
 
@@ -384,45 +418,138 @@ def canvas_msg():
 
 
 def tick_live():
+    if LIVE["stage"]: cl_lbl.configure(text=LIVE["stage"], text_color=MUTED); LIVE["stage"] = ""
     if LIVE["run"] or LIVE["done"]: draw_live()
     if LIVE["done"]:
         LIVE["done"] = False; finish_run()
+    if HW: hw_tick()
     root.after(100, tick_live)
+
+
+def result_of(final, t2s, extra=""):
+    ok = final < 2.0 and not extra
+    return dict(ok=ok, final=final, t2=t2s, label=("✔ reached" if ok else ("✘ " + extra if extra else "✘ missed")),
+                detail=(f"final {final:.2f}°  ·  2° at {t2s:.2f} s" if ok else f"final {final:.2f}° (needs < 2°)"))
 
 
 def start_gesture(g):
     if LIVE["run"]: return
+    real = HW and on_var.get() == "REAL hand"
+    if real and not HWS["armed"]: cl_lbl.configure(text="REAL hand: press ARM first", text_color=BAD); return
     tabs.set("Gesture response"); snap = {k: (dict(v) if isinstance(v, dict) else v) for k, v in S.items()}
-    LIVE.update(run=True, data=[], goal=g, snap=snap, done=False)
+    goal_deg = (G_h.goal[g] if real else G.goal[g]) / D2R
+    LIVE.update(run=True, tr={"learned": [], "yours": []}, goal=g, goal_deg=goal_deg, snap=snap, done=False, res={}, where="real" if real else "sim",
+                cmp=bool(cmp_var.get()) or not real)
     for k_, b_ in gbtn.items(): b_.configure(border_color=TWK if k_ == g else CARD2)
-    tgt_img.configure(image=thumb_l[g]); tgt_name.configure(text=g.replace("_", " "))
-    tgt_sub.configure(text=f"your model: {mt.describe(snap, DL0.item() * 1000)}\nboth planners: CEM-MPC, 5 s from the open hand, on the simulated hand")
-    cl_lbl.configure(text=f"running {g} …", text_color=MUTED)
+    tgt_img.configure(image=thumb_l[g]); tgt_name.configure(text=g.replace("_", " ") + ("   · REAL HAND" if real else ""))
+    tgt_sub.configure(text=f"your model: {mt.describe(snap, DL0.item() * 1000)}\n" +
+                      ("REAL hand: your model, then the learned model, each from the open hand · 8 s max · thumb guard · force abort"
+                       if real else "both planners: CEM-MPC, 5 s from the open hand, on the simulated hand (side by side)"))
+    if real:
+        th, dl = tweaked(snap); mt.save(snap, held_out_error(th, dl)); hw_jobs.put(("goto", g, LIVE["cmp"])); return
+    cl_lbl.configure(text=f"running {g} on the simulated hand …", text_color=MUTED)
 
     def work():
         th, dl = tweaked(snap); t0 = time.time()
-        for k, d in enumerate(live_pair(th, dl, g)):
-            LIVE["data"].append(d); time.sleep(max(0.0, t0 + d["t"] - time.time()))   # play at real speed
+        for d in live_pair(th, dl, g):
+            for key in ("learned", "yours"): LIVE["tr"][key].append((d["t"], d[key][0], d[key][1]))
+            time.sleep(max(0.0, t0 + d["t"] - time.time()))   # play at real speed
+        for key in ("learned", "yours"):
+            P = np.array([x[1] for x in LIVE["tr"][key]]); ts = np.array([x[0] for x in LIVE["tr"][key]]); r = np.sqrt(((P - goal_deg) ** 2).mean(1))
+            LIVE["res"][key] = result_of(r[-1], t2(ts, r))
         LIVE["run"] = False; LIVE["done"] = True
     threading.Thread(target=work, daemon=True).start()
 
 
 def nz(v):
-    return "—" if not np.isfinite(v) else f"{v:.2f}"
+    return "—" if v is None or not np.isfinite(v) else f"{v:.2f}"
 
 
 def finish_run():
-    D = LIVE["data"]; g = LIVE["goal"]; goal = G.goal[g] / D2R; ts = np.array([d["t"] for d in D]); out = {}
-    for key in ("learned", "yours"):
-        P = np.array([d[key][0] for d in D]); r = np.sqrt(((P - goal) ** 2).mean(1)); out[key] = (r[-1], t2(ts, r))
-    ok = out["yours"][0] < 2.0
-    tree.insert("", 0, values=(g.replace("_", " "), mt.describe(LIVE["snap"], DL0.item() * 1000), "✔ reached" if ok else "✘ missed",
-                               f"{out['yours'][0]:.2f}", nz(out['yours'][1]), f"{out['learned'][0]:.2f}", nz(out['learned'][1])), tags=("ok" if ok else "bad",))
-    CL.update(learned=(ts, np.sqrt(((np.array([d["learned"][0] for d in D]) - goal) ** 2).mean(1)), None),
-              tweaked=(ts, np.sqrt(((np.array([d["yours"][0] for d in D]) - goal) ** 2).mean(1)), None), goal=g)
-    cl_lbl.configure(text=f"{g}: your model {'✔ reaches it' if ok else '✘ misses it'} ({out['yours'][0]:.2f}° vs {out['learned'][0]:.2f}° learned)",
-                     text_color=GOOD if ok else BAD)
-    draw_cl(); canvas.draw_idle()
+    g = LIVE["goal"]; R = LIVE["res"]; y = R.get("yours"); l = R.get("learned")
+    if y is None: cl_lbl.configure(text=f"{g}: stopped", text_color=WARN); return
+    tree.insert("", 0, values=(("REAL · " if LIVE["where"] == "real" else "sim · ") + g.replace("_", " "), mt.describe(LIVE["snap"], DL0.item() * 1000),
+                               y["label"], f"{y['final']:.2f}", nz(y["t2"]), f"{l['final']:.2f}" if l else "—", nz(l["t2"]) if l else "—"),
+                tags=("ok" if y["ok"] else "bad",))
+    for key, nm in (("learned", "learned"), ("yours", "tweaked")):
+        if R.get(key) and LIVE["tr"].get(key):
+            ts = np.array([x[0] for x in LIVE["tr"][key]]); P = np.array([x[1] for x in LIVE["tr"][key]])
+            CL[nm] = (ts, np.sqrt(((P - LIVE["goal_deg"]) ** 2).mean(1)), None)
+    CL["goal"] = g
+    cl_lbl.configure(text=f"{g} ({'REAL hand' if LIVE['where'] == 'real' else 'sim'}): your model {'✔ reaches it' if y['ok'] else '✘ misses it'} "
+                          f"({y['final']:.2f}°" + (f" vs {l['final']:.2f}° learned)" if l else ")"), text_color=GOOD if y["ok"] else BAD)
+    if CL.get("learned") is not None and CL.get("tweaked") is not None: draw_cl(); canvas.draw_idle()
+
+
+# ------------------------------------------------------------------------------------------------ real hand link
+HWS = dict(armed=False, status="REAL HAND · DISARMED", busy=False)
+if HW:
+    import queue
+    from inspire_dynamics.real_hand import RealHand, HandFaultError, ServoMap, DEFAULT_MAP
+    from inspire_dynamics.sim_hand import SimHand
+    from inspire_dynamics.stacks import make_controllers
+    from inspire_dynamics.gesture_runner import run_to
+    smap = ServoMap(kin.hi.numpy(), DEFAULT_MAP); plo, phi = smap.p_limits()      # the gesture GUI's limits and controllers, exactly
+    lo_h = torch.maximum(kin.lo, torch.tensor(plo, dtype=torch.float32)); hi_h = torch.minimum(kin.hi, torch.tensor(phi, dtype=torch.float32))
+    G_h = RealGestures(kin, lo_h.numpy(), hi_h.numpy(), 0.008)
+    CTL_h = make_controllers(G_h, CX.ModelStepExt(FX["theta"], FX["delay"], lo_h, hi_h, FX["switches"]), lo_h, hi_h, kin)
+    hw_jobs = queue.Queue(); hw_stop_flag = threading.Event()
+
+    def hw_say(m):
+        HWS["status"] = m
+
+    def hw_stop():
+        hw_stop_flag.set(); LIVE["stage"] = "STOP — the hand holds its pose"
+
+    def hw_tick():
+        st = HWS["status"]; col = "#16a34a" if HWS["armed"] else "#b91c1c"
+        hw_status.configure(text=st[:44], fg_color=col)
+
+    def hw_worker():
+        try:
+            H = SimHand(FX, kin, lo_h, hi_h, log=hw_say) if args.hw_sim else RealHand(args.port, sigma=args.sigma, force_set=500, servo_map=str(DEFAULT_MAP),
+                                                                                      hi=kin.hi.numpy(), log=hw_say)
+        except Exception as e:
+            hw_say(f"no hand: {e}"); LIVE["stage"] = f"cannot open {args.port}: is the serial bridge running and the gesture GUI closed?"; return
+        hold = None; hw_say("REAL HAND · DISARMED")
+        try:
+            while True:
+                try: job = hw_jobs.get(timeout=0.0 if H.armed else 0.1)
+                except queue.Empty: job = None
+                if job == "arm" and not H.armed:
+                    try: hold = H.arm(); H.p = hold; HWS["armed"] = True; hw_say("REAL HAND · ARMED")
+                    except Exception as e: hw_say(f"arm failed: {e}")
+                    continue
+                if job == "disarm" and H.armed:
+                    try: H.hold()
+                    except Exception: pass
+                    H.armed = False; HWS["armed"] = False; hw_say("REAL HAND · DISARMED"); continue
+                if isinstance(job, tuple) and job[0] == "goto":
+                    _, g, cmp_ = job; goal = G_h.goal[g]; start = G_h.goal["open"].copy(); hw_stop_flag.clear(); HWS["busy"] = True
+                    for key, c in [("yours", "lab")] + ([("learned", "cem")] if cmp_ else []):
+                        if hw_stop_flag.is_set() or not H.armed: break
+                        LIVE["stage"] = f"{g}: returning to the open hand for the {'learned' if key == 'learned' else 'your'} model …"
+                        _, hold = run_to(H, CTL_h["direct"], G_h, start, abort_g=args.abort_g, should_stop=hw_stop_flag.is_set)
+                        for _ in range(6): H.advance(start)
+                        if hw_stop_flag.is_set(): break
+                        LIVE["stage"] = f"{g}: REAL hand, {'learned' if key == 'learned' else 'your'} model running …"; t0 = time.monotonic()
+
+                        def on_step(d, key=key, t0=t0):
+                            LIVE["tr"][key].append((time.monotonic() - t0, np.degrees(d["p"]), np.degrees(d["cmd"])))
+                        try:
+                            r, hold = run_to(H, CTL_h[c], G_h, goal, max_s=8.0, abort_g=args.abort_g, on_step=on_step, should_stop=hw_stop_flag.is_set, name=g)
+                        except HandFaultError as e:
+                            hw_say(f"FAULT: {e}"); H.armed = False; HWS["armed"] = False; break
+                        extra = "contact: retreated" if r.get("contact") else ("stopped" if r.get("stopped") else "")
+                        LIVE["res"][key] = result_of(float(r.get("final_rmse_deg", np.nan)), r.get("time_to_2deg_s") or float("nan"), extra)
+                        if key == "yours" and r.get("guard_holds"): LIVE["res"][key]["detail"] += f"  ·  guard held {r['guard_holds']}x"
+                    HWS["busy"] = False; LIVE["run"] = False; LIVE["done"] = True; hold = H.p.copy(); continue
+                if H.armed:
+                    try: H.advance(hold if hold is not None else H.p)
+                    except HandFaultError as e: hw_say(f"FAULT: {e}"); H.armed = False; HWS["armed"] = False
+        finally:
+            H.close()
+    threading.Thread(target=hw_worker, daemon=True).start()
 
 
 draw_live(); root.after(100, tick_live)
