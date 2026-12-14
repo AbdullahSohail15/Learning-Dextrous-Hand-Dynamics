@@ -123,7 +123,8 @@ $m_i=[C^{\mathsf T}M_{\mathrm{links}}(q)\,C]_{ii}+I_{\mathrm{rotor},i}$ and $\ta
 the fixed URDF frame rotation times a rotation about the joint axis $\hat a_j$ ($\pm\hat z$). In closed form:""")
     L.append("\\begin{align*}")
     for i, nm in enumerate(act):
-        j = J[nm]; L.append(f"R_{{\\mathrm{{{SERV[i].replace(' ', '\\ ')}}}}}(p_{i+1}) &= {bmat(rot_rows(j['R'], j['axis'], f'p_{i+1}'))}" + (" \\\\" if i < 5 else ""))
+        j = J[nm]; sname = SERV[i].replace(" ", "\\ "); M_ = bmat(rot_rows(j["R"], j["axis"], "p_%d" % (i + 1))); end = " \\\\" if i < 5 else ""
+        L.append("R_{\\mathrm{%s}}(p_%d) &= %s%s" % (sname, i + 1, M_, end))
     L.append("\\end{align*}")
     a, b = J["index_proximal_joint"], J["index_intermediate_joint"]; t = J["index_tip_joint"]["xyz"]; k = meta["coupling"]["index_intermediate_joint"]["multiplier"]
     Cc = np.diag([1, 1, 0.0]); Cs = np.array([[0, -1, 0], [1, 0, 0], [0, 0, 0.0]]); C0 = np.diag([0, 0, 1.0]); R1 = a["R"]
@@ -205,7 +206,7 @@ The Shadow Hand uses five distinct axes; their rotation matrices in closed form 
     for i, ax in enumerate(items):
         key = tuple(int(v) if abs(v - round(v)) < 1e-9 else v for v in ax)
         nm = names.get(key, "R_{\\mathrm{mc}}")
-        L.append(f"{nm}(\\theta) &= {bmat(rot_rows(np.eye(3), ax, '\\theta'))}" + (" \\\\" if i < len(items) - 1 else ""))
+        L.append("%s(\\theta) &= %s%s" % (nm, bmat(rot_rows(np.eye(3), ax, "\\theta")), " \\\\" if i < len(items) - 1 else ""))
     L.append("\\end{align*}")
     L.append(r"""where $R_{\mathrm{mc}}$ is the little-finger metacarpal axis $\hat a=(0.574,\,0,\,0.819)$. Table~\ref{tab:shadow_kin}
 lists every joint's axis and the offset of its body from the parent body (m), from the public Shadow Hand model (MuJoCo
