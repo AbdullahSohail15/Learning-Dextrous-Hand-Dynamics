@@ -245,13 +245,13 @@ def _thumb(g, size):
 
 thumb_s = {g: _thumb(g, 52) for g in G.names}; thumb_l = {g: _thumb(g, 120) for g in G.names}
 cc = card(left, "Gestures: click to test your model"); cc.pack(fill="x", pady=(12, 0))
-on_var = tk.StringVar(value="Simulated hand"); cmp_var = tk.BooleanVar(value=True)
+on_var = tk.StringVar(value="Simulated hand"); cmp_var = tk.BooleanVar(value=False)
 if HW:
     ro = ctk.CTkFrame(cc, fg_color="transparent"); ro.pack(fill="x", padx=12, pady=(0, 6))
     ctk.CTkLabel(ro, text="run on", font=F(12, "bold"), text_color=MUTED).pack(side="left", padx=(2, 8))
     ctk.CTkSegmentedButton(ro, values=["Simulated hand", "REAL hand"], variable=on_var, font=F(12, "bold"), selected_color="#b91c1c",
                            selected_hover_color="#991b1b").pack(side="left")
-    ctk.CTkCheckBox(ro, text="+ learned model", variable=cmp_var, font=F(11), checkbox_width=20, checkbox_height=20).pack(side="left", padx=10)
+    ctk.CTkCheckBox(ro, text="+ learned model (2 runs)", variable=cmp_var, font=F(11), checkbox_width=20, checkbox_height=20).pack(side="left", padx=10)
 gg = ctk.CTkFrame(cc, fg_color="transparent"); gg.pack(fill="x", padx=10)
 gbtn = {}
 for i, g in enumerate([g for g in G.names if g != "open"]):
@@ -443,7 +443,8 @@ def start_gesture(g):
     for k_, b_ in gbtn.items(): b_.configure(border_color=TWK if k_ == g else CARD2)
     tgt_img.configure(image=thumb_l[g]); tgt_name.configure(text=g.replace("_", " ") + ("   · REAL HAND" if real else ""))
     tgt_sub.configure(text=f"your model: {mt.describe(snap, DL0.item() * 1000)}\n" +
-                      ("REAL hand: your model, then the learned model, each from the open hand · 8 s max · thumb guard · force abort"
+                      (("REAL hand: your model, then the learned model, each from the open hand" if LIVE["cmp"] else
+                        "REAL hand: one run with your model, from the current pose") + " · 8 s max · thumb guard · force abort"
                        if real else "both planners: CEM-MPC, 5 s from the open hand, on the simulated hand (side by side)"))
     if real:
         th, dl = tweaked(snap); mt.save(snap, held_out_error(th, dl)); hw_jobs.put(("goto", g, LIVE["cmp"])); return
@@ -528,9 +529,10 @@ if HW:
                     _, g, cmp_ = job; goal = G_h.goal[g]; start = G_h.goal["open"].copy(); hw_stop_flag.clear(); HWS["busy"] = True
                     for key, c in [("yours", "lab")] + ([("learned", "cem")] if cmp_ else []):
                         if hw_stop_flag.is_set() or not H.armed: break
-                        LIVE["stage"] = f"{g}: returning to the open hand for the {'learned' if key == 'learned' else 'your'} model …"
-                        _, hold = run_to(H, CTL_h["direct"], G_h, start, abort_g=args.abort_g, should_stop=hw_stop_flag.is_set)
-                        for _ in range(6): H.advance(start)
+                        if cmp_:                                  # paired comparison only: both runs start from the open hand
+                            LIVE["stage"] = f"{g}: returning to the open hand for the {'learned' if key == 'learned' else 'your'} model …"
+                            _, hold = run_to(H, CTL_h["direct"], G_h, start, abort_g=args.abort_g, should_stop=hw_stop_flag.is_set)
+                            for _ in range(6): H.advance(start)
                         if hw_stop_flag.is_set(): break
                         LIVE["stage"] = f"{g}: REAL hand, {'learned' if key == 'learned' else 'your'} model running …"; t0 = time.monotonic()
 
