@@ -31,7 +31,7 @@ import customtkinter as ctk
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--ip", default="10.127.125.253", help="phone IP (asMagic: Stream > Send settings > IP address)")
-ap.add_argument("--port", type=int, default=8101); ap.add_argument("--hand", default="right", choices=["right", "left", "any"])
+ap.add_argument("--port", type=int, default=8101); ap.add_argument("--hand", default="any", choices=["right", "left", "any"], help="any: whichever hand is visible (the tracker swaps left/right labels)")
 ap.add_argument("--sim", action="store_true", help="simulated hand (learned model) instead of the real one")
 ap.add_argument("--fake-stream", action="store_true", help="test without the phone: a synthetic hand opens and closes")
 ap.add_argument("--run", default=str(ROOT / "artifacts/exp05/r1_explore/20261128_155252"))
@@ -129,10 +129,10 @@ if not args.no_ros:
         import rclpy
         from sensor_msgs.msg import JointState
         rclpy.init(); node = rclpy.create_node("rh56e2_teleop")
-        pa = node.create_publisher(JointState, "/joint_states", 10); pt = node.create_publisher(JointState, "/target/joint_states", 10)
+        _pub_act = node.create_publisher(JointState, "/joint_states", 10); _pub_tgt = node.create_publisher(JointState, "/target/joint_states", 10)
 
         def pub(p, tgt):
-            for P_, q in ((pa, p), (pt, tgt)):
+            for P_, q in ((_pub_act, p), (_pub_tgt, tgt)):
                 m = JointState(); m.header.stamp = node.get_clock().now().to_msg(); m.name = list(G.order); m.position = [float(x) for x in q]; P_.publish(m)
     except Exception as e:
         print("ROS publishing off:", e)
@@ -144,6 +144,15 @@ def say(m):
 
 
 def controller():
+    while not stop_flag.is_set():
+        try:
+            _controller()
+            return
+        except Exception as e:                                         # never leave the GUI without a control thread
+            say(f"control error: {e} — restarting (hand DISARMED)"); time.sleep(1.0)
+
+
+def _controller():
     try:
         if args.sim:
             FX = torch.load(Path(args.run) / "ext_fit/fits_ext.pt", weights_only=False)["+delay"]
