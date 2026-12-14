@@ -1,164 +1,169 @@
 # Inspire RH56E2 demo runbook
 
-Everything runs from one script on the Mac, in this folder:
+Every demo starts from the Mac terminal in the repository root. The GUIs open on the **Ubuntu VM screen** (the Lima window `ros2`);
+the MuJoCo cube opens on the Mac. One-time setup of the Mac and the VM: [real_world.md §1](real_world.md#1-set-up-the-mac-and-the-ubuntu-vm-once).
 
 ```bash
-cd Learning-Dextrous-Hand-Dynamics      # repository root, mounted in the VM at the same path (real_world.md §1)
-./demo.sh setup-mac                     # once: Mac Python (.venv_mac) for MuJoCo and the report
-./demo.sh help
+cd Learning-Dextrous-Hand-Dynamics
+./demo.sh setup-mac        # once: Mac Python (.venv_mac) for MuJoCo, the report and the demo video
+./run_guis.sh              # prints the GUI commands below
 ```
 
-Real-hand GUIs and RViz open on the **Ubuntu VM screen** (the Lima window `ros2`). The MuJoCo cube simulation opens **on the Mac**.
-
-## 0. Before the demo (2 min)
-
-| step | command | expect |
+| command | what opens | hardware |
 |---|---|---|
-| hand powered (24 V), USB-RS485 adapter plugged **directly** into the Mac | `ls /dev/cu.usbserial-*` | `/dev/cu.usbserial-BG0328ER` |
-| start the VM | `./demo.sh vm` | `ros2  Running` |
-| start the serial bridge | `./demo.sh bridge` | `Bridging /dev/cu.usbserial-… <-> tcp://127.0.0.1:5555` |
-| check the hand | `./demo.sh status` | six rows of angle / force / temperature, `faults: none` |
-| open the hand | `./demo.sh open` | hand opens |
+| `./run_guis.sh gesture` | gesture benchmark GUI + RViz, two controller stacks, self-exploration window | real hand |
+| `./run_guis.sh gesture --sim` | the same on the simulated hand (learned model) | none |
+| `./run_guis.sh model` | Model Lab: tweak the learned model, click a gesture, see the response | none |
+| `./run_guis.sh model --real` | Model Lab with the gesture clicks linked to the real hand | real hand |
+| `./run_guis.sh teleop [--ip <phone IP>]` | live teleoperation from the asMagic iPhone app + RViz | real hand + phone |
+| `./run_guis.sh teleop --sim` | teleoperation on the simulated hand | phone |
+| `./run_guis.sh stop` | closes every GUI and RViz in the VM; the hand holds its pose | — |
+| `./run_guis.sh record start NAME` / `record stop` | screen-records the VM screen to `.video_tmp/raw/NAME.mp4` | — |
 
-If `status` hangs or shows no adapter, re-plug the adapter and run `pkill -f mac_serial_bridge; ./demo.sh bridge`.
-`./demo.sh stop` closes every GUI/RViz in the VM (the hand holds its pose). The E-stop / power switch is the backstop.
+Only one program at a time can own the hand's serial port: `run_guis.sh` closes the other GUI when you switch.
 
-## 1. Self-exploration and fitting the model (real hand)
+## Safety rules (real hand)
 
-```bash
-./demo.sh explore --quick     # ~4 min: 60 s of exploration, 30 s held-out test, delay-model fit, report
-./demo.sh explore             # full R1 (~10 min): 180 s of exploration, 60 s held-out test, all model variants
-./demo.sh report              # JPEGs for the latest run (no hand needed)
-./demo.sh report INSPIRE/artifacts/exp05/r1_explore/20261128_155252     # the run all results use
-```
+- An operator stands at the E-stop / power switch whenever the real hand is armed. Nothing in or near the hand.
+- Every GUI starts **DISARMED**. Nothing moves until you press **ARM**. **STOP** (or Esc) halts and holds; **DISARM** releases.
+- Every command is filtered: collision-checked paths with an 8 mm thumb-finger margin, and a tared servo force above 350 g makes the
+  hand retreat (the motion stops).
 
-What happens, step by step (each is its own script, so you can show any of them):
+## 0. Before a real-hand demo (2 min)
 
-1. `INSPIRE/scripts/real/r02_explore_real.py` — closed-loop self-exploration: rounds of 3 s chunks; each round is designed with the model fitted
-   so far (D-optimal over 48 candidate programs per chunk), screened for self-collision (2 mm, thumb 8 mm), run at 20 Hz, then both fits refresh.
-2. `INSPIRE/scripts/real/r02b_test_real.py` — a held-out random program, never used for fitting, scores N0 (spec) and the fits.
-3. `INSPIRE/scripts/real/r02c_fit_ext.py` — refits with a lumped command delay (PACE, Bjelonic et al., IJRR, arXiv 2509.06342).
-4. `INSPIRE/scripts/demo/make_model_report.py` — writes `<run>/report/`:
-   - `model_curves.jpg` — held-out trace per servo: command, measured, N0, learned, learned + delay; error vs exploration time; per-servo error
-   - `model_parameters.jpg` — every learned parameter per servo (K, D, inertia, torque cap, gravity, speed limit, delay) for three models
-   - `model_report.jpg` — both in one image
+| step | command / action | expect |
+|---|---|---|
+| 1 | power the hand (24 V); plug the USB-RS485 adapter **directly** into the Mac (not a hub) | `ls /dev/cu.usbserial-*` shows `/dev/cu.usbserial-…` |
+| 2 | start the VM (also done by `run_guis.sh`) | `./demo.sh vm` → `ros2 Running` |
+| 3 | start the serial bridge (also done by `run_guis.sh`) | `./demo.sh bridge` → `Bridging /dev/cu.usbserial-… <-> tcp://127.0.0.1:5555` |
+| 4 | check the hand | `./demo.sh status` → six rows of angle / force / temperature, `faults: none` |
 
-Results of the run in use (`20261128_155252`): held-out 0.6 s error — N0 2.06°, learned 1.29°, learned + 87 ms delay **0.69°**.
+If `status` hangs or shows no adapter: re-plug the adapter, then `pkill -f mac_serial_bridge; ./demo.sh bridge`.
 
-To make the GUIs use a new run: `RUN=<run dir> ./demo.sh gestures`.
-
-## 2. Gesture benchmark GUI — two controller stacks
+## 1. Gesture benchmark GUI (real hand)
 
 ```bash
-./demo.sh gestures            # REAL hand + RViz
-./demo.sh gestures-sim        # same GUI, simulated hand (learned model) + RViz — no hardware
-./demo.sh bench --sim         # headless: all 11 gestures x 2 stacks, comparison table
-./demo.sh bench --real        # same on the real hand (~4 min)
+./run_guis.sh gesture            # real hand;  --sim for the simulated hand
 ```
 
-In the GUI: **ARM** → pick a controller → click a gesture. **STOP** (or Esc) halts and holds; **DISARM** releases.
+1. Wait for the window **Inspire RH56E2 — gesture benchmark [REAL HAND]** and RViz (measured hand left, green target ghost right).
+2. Press **ARM**.
+3. Pick a controller:
 
-| choice | what runs |
-|---|---|
-| Compare both stacks | each stack starts from the open hand and goes to the gesture: Stack 1, then Stack 2 |
-| Stack 1 | staged collision-checked waypoints + **CEM-MPC** on the learned + delay model (64 candidates x 3 iterations, 0.6 s horizon, re-solved every 0.15 s) |
-| Stack 2 | **RRT-Connect** in servo space (8 mm thumb margin) + **iLQR-MPC** with TVLQR feedback + **CBF** self-collision filter, all on the learned + delay model |
+   | choice | what runs |
+   |---|---|
+   | Compare both stacks | Stack 1, then Stack 2, each from the open hand (2 runs per click) |
+   | Stack 1 · CEM-MPC | staged collision-checked waypoints + CEM-MPC on the learned + delay model (64 candidates x 3 iterations, 0.6 s horizon, re-solved every 0.15 s) |
+   | Stack 2 · RRT + iLQR + CBF | RRT-Connect in servo space (8 mm thumb margin) + iLQR-MPC with TVLQR feedback + CBF self-collision filter |
+   | CEM-MPC · Model Lab model | Stack 1's planner on the model saved in the Model Lab (§3), with a thumb-margin guard on every command |
 
-**SELF-EXPLORATION button** (purple, in the header). It opens a second window that runs a whole session on the hand the GUI is
-connected to (the GUI hands the serial port over and takes it back, DISARMED, at the end): optional R0 calibration (range, speed, loop
-timing; saved in the session folder, the shared servo map is not changed) → R1 closed-loop exploration → held-out test → delay-model
-fit → report JPEGs. `demo` (default) ≈ 15 s: one 12 s burst of exploration, no new fit, then the **stored** learned model (the one the
-controllers use) is shown. `quick` ≈ 6 min and `full` ≈ 12 min fit a new model. Calibration ≈ 3 min more. The **Learned model** tab
-shows the model equations, the full parameter table and the held-out curves, and says where they are stored:
-`INSPIRE/artifacts/exp05/r1_explore/<run>/report/model_{equations,parameters,curves,report}.jpg` (equations = the learned model in closed form: M, D, K matrices, exact 20 Hz state-space update, saturations, linkage matrix C, joint rotation matrices, fingertip position; `INSPIRE/scripts/demo/model_equations.py`), the parameters in `<run>/ext_fit/fits_ext.pt`
-(+delay) and `<run>/fits.pt`, the equations in `INSPIRE/inspire_dynamics/servo_model.py` / `servo_model_ext.py` (report Sec. IV-C). Live: commands vs measured angles, largest servo force
-against the abort level, speed limits learned per round, held-out error (spec / learned / learned + delay), a log, and the stage list.
-On the real hand it first asks for confirmation that an operator is at the E-stop. The stats are saved in
-`INSPIRE/artifacts/demo/self_explore/<time>/summary.json` and `summary.txt` (calibration, rounds, contacts, held-out errors, delay,
-speed limits, output paths). Same thing without the GUI: `python INSPIRE/scripts/demo/self_explore_session.py --at-bench [--calibrate]`.
+4. Click a gesture. It runs **once**; the next click runs the next gesture.
+5. Watch: live servo angles (solid measured, dashed target), error-to-goal curve per run, planning time per solve, a summary card per
+   controller and a table of every run (success, final RMSE, time to 2°, path, minimum thumb clearance, planning ms, force, RRT, CBF).
+6. **DISARM** when done. Every run is appended to `INSPIRE/artifacts/demo/gesture_bench/gui_<time>_{real|sim}.csv`.
 
-Panels: live servo angles (measured vs target), RMSE-to-goal curve per run (colour = controller), planning time per solve, and a table of
-every run (success, final RMSE, time to 2°, path length, minimum thumb clearance, planning ms, force, RRT time / waypoints, CBF corrections) with a
-per-controller summary. Every run is appended to `INSPIRE/artifacts/demo/gesture_bench/gui_<time>_{real|sim}.csv`.
-RViz shows the measured hand (left) and the target gesture as a ghost (right).
+Headless version (all gestures x both stacks, comparison table): `./demo.sh bench --sim` or `./demo.sh bench --real`.
 
-Simulated benchmark (11 gestures from the open hand, `artifacts/demo/gesture_bench/20261213_185047_sim.json`):
+## 2. Self-exploration, calibration and the learned model (button in the gesture GUI)
 
-| controller | success | final RMSE | time to 2° | planning per solve |
-|---|---|---|---|---|
-| Stack 1 CEM-MPC | 11/11 | 0.42° | 1.97 s | 22 ms |
-| Stack 2 RRT + iLQR + CBF | 11/11 | 0.33° | 2.06 s | 47 ms |
+Press **SELF-EXPLORATION** (purple, gesture GUI header). The window has four **independent** buttons:
 
-Real hand (exp 05 R2, 11 tasks): CEM on the delay model 11/11, 0.52°, plan 31 ms; at the speed setting σ = 300 the motion is speed-limited, so
-the stacks differ in accuracy, path and safety margin rather than speed.
+| button | duration | what it does |
+|---|---|---|
+| **Demo motion (8 s)** | 8 s, starts at once | the gesture GUI moves the hand with exploration-like random moves (safe targets, collision-checked paths, force abort). No fitting. Press **ARM** in the gesture GUI first. |
+| **Self-explore** | ≈ 2.5 min | closed-loop self-exploration (R1): three rounds (15, 15, 30 s) of 3 s chunks, each round designed with the model fitted so far (D-optimal over 48 candidates per chunk), then both fits refresh. Live: commands vs measured angles, servo force vs the abort level, speed limits learned per round. |
+| **Calibrate** | ≈ 3 min | R0: loop timing, range and speed of every servo. Saved in the session folder; the shared servo map is not changed. |
+| **View model (JPEG)** | instant, no hand | the stored learned model the controllers use: parameter table, closed-form equations, curves. |
 
-## Model Lab: tweak the learned model and watch it go wrong
+Self-explore and Calibrate ask you to confirm that an operator is at the E-stop, take the serial port from the gesture GUI and give it
+back **DISARMED** when they finish. **STOP** halts any of them. Sessions are saved in `INSPIRE/artifacts/demo/self_explore/<time>/`
+(`summary.json`, `summary.txt`, `live.jsonl`).
+
+The stored model (run `20261128_155252`): held-out 0.6 s prediction error on the real hand, spec model 2.06°, learned 1.29°, learned +
+87 ms command delay **0.69°**. Its JPEGs: `INSPIRE/artifacts/exp05/r1_explore/20261128_155252/report/model_{parameters,equations,curves,report}.jpg`;
+parameters `…/ext_fit/fits_ext.pt`; equations `INSPIRE/inspire_dynamics/servo_model(_ext).py`.
+
+Full offline pipeline (exploration → held-out test → delay-model fit → report), without the GUI:
 
 ```bash
-./run_guis.sh model               # or: REAL_WORLD/host_setup/start_model_lab.sh in the VM
+./demo.sh explore --quick     # ~4 min: 60 s exploration, 30 s held-out test, delay-model fit, report JPEGs
+./demo.sh explore             # full R1 (~10 min)
+./demo.sh report [<run dir>]  # report JPEGs only (no hand)
+RUN=<run dir> ./run_guis.sh gesture     # make the controllers use another run
 ```
 
-Sliders scale the learned servo model of one servo or all six (stiffness, damping, inertia, speed limit, torque cap) and set the
-command delay and a position offset; presets (learned, no delay, too fast/slow, too soft, heavy, offset +10°, weak torque, wrong
-everything). Click a gesture: CEM-MPC planning with the learned model and CEM-MPC planning with your model run side by side, live,
-on the simulated hand (the learned model), from the open hand; result cards, servo angles, error over time, per-servo error and a run
-table. The second tab compares the predictions against the real hand's held-out data (badge: OK / a bit off / WRONG) and shows a step
-response. Example: "wrong everything" gives 7.75° against 0.69° and misses the fist (3.7° vs 0.5°).
-With `./run_guis.sh model --real` the gesture clicks can also run on the REAL hand ("run on: REAL hand", after ARM): your model,
-then (optionally) the learned model, each from the open hand, 8 s max, with the gesture GUI's safety layer (thumb-margin guard on
-every command, force abort, STOP/Esc). The gesture GUI is closed first because one program at a time owns the serial port.
-"Use this model in the gesture GUI" sends the tweak to the real-hand gesture GUI (controller "CEM-MPC · Model Lab model").
-Code: `INSPIRE/scripts/demo/model_lab_gui.py`.
-
-## Teleoperation from the asMagic iPhone app
+## 3. Model Lab (simulated hand, or linked to the real hand)
 
 ```bash
-./demo.sh teleop                  # your hand drives the REAL hand (VM window + RViz); default phone IP 10.127.125.253
-./demo.sh teleop --ip <phone IP>  # another phone / network
-./demo.sh teleop-sim              # same on the learned-model hand;  ./demo.sh teleop-sim --fake-stream  without the phone
+./run_guis.sh model           # simulated hand only
+./run_guis.sh model --real    # gesture clicks can also run on the real hand
 ```
 
-The phone does the hand tracking (asMagic app); the VM only needs the Python SDK (`asmagic`, installed by the launcher). On the phone:
-asMagic → **Stream** → Send settings → enable **hand tracking** (rear camera; point it at your hand), or **Face and Hand Tracking** →
-Face and hands → **Network broadcast** (front camera). Phone and Mac on the same Wi-Fi; allow asMagic local-network access in iOS
-Settings. The stream is TCP 8101 on the phone.
+1. Choose **which servo** (all six or one) and move the sliders (× the learned value): stiffness, damping, inertia, speed limit, torque
+   cap; command delay (ms); position offset (°). Or press a preset: Learned (reset), Wrong everything, No delay, Too fast ×2,
+   Too slow ×0.5, Too soft, Heavy, Offset +10°, Weak torque.
+2. The badge (top right) shows how wrong the model is: held-out prediction error on the real hand's data, yours vs the learned 0.69°.
+3. Click a gesture:
+   - **Simulated hand**: CEM-MPC with the learned model and CEM-MPC with your model run side by side for 5 s from the open hand.
+   - **REAL hand** (`--real`, after **ARM**, "run on: REAL hand"): one run with your model from the current pose (8 s max, thumb guard,
+     force abort). Tick **+ learned model (2 runs)** to also run the learned model, each from the open hand.
+4. Read the result cards (reached / missed), the servo angles, error over time, per-servo error and the run table.
+5. Tab **Prediction vs real data**: per-servo prediction against the real held-out recording, and a step response.
+6. **Use this model in the gesture GUI** saves the tweak for the gesture GUI's controller "CEM-MPC · Model Lab model".
 
-In the window: show your open hand → **CALIBRATE OPEN HAND**, make a fist → **CALIBRATE FIST**, check the grey target bars follow your
-fingers, then **ARM**. STOP (or Esc) holds the hand; a stale stream (> 0.5 s) also holds it. Mapping: finger curl = fingertip-to-wrist
-distance / palm length, thumb bend = thumb tip to index base, thumb yaw = thumb tip to little-finger base, each normalised between the
-two calibrations; the target then goes through the 8 mm thumb-margin projection and the collision-checked staged path; force abort as
-in the gesture GUI. Code: `INSPIRE/scripts/demo/teleop_asmagic.py`, launcher `REAL_WORLD/host_setup/start_teleop.sh`.
+Example: "Wrong everything" (stiffness ×0.25, speed ×2, no delay, +10° offset) gives 7.75° held-out error and misses the fist
+(3.7° vs 0.5° with the learned model).
 
-## 3. Cube rotation in MuJoCo (Mac)
+## 4. Teleoperation from the asMagic iPhone app (real hand)
 
 ```bash
-./demo.sh cube                    # viewer window: goals +20, -20, +30, -30 deg (one episode each)
-./demo.sh cube --loop             # keep going until the window is closed
-./demo.sh cube --goals 10,-10     # other goals
-./demo.sh cube-bench 24           # headless success rate (24 episodes, +-10/20/30 deg)
-./demo.sh cube-video              # MP4 backup: INSPIRE/artifacts/exp06_mujoco_cube/cube_rotation.mp4
+./run_guis.sh teleop                     # default phone IP 10.127.125.253
+./run_guis.sh teleop --ip <phone IP>     # asMagic: Stream > Send settings > IP address
 ```
 
-- Scene (`INSPIRE/sim_mujoco/inspire_mjcf.py`): our URDF converted to MuJoCo, palm up, linkages coupled as in the URDF, 4 cm / 30 g cube on the palm
-  between the middle and ring fingers (same mount as experiment 04).
-- Hand model ("our best model"): the learned real-hand servo model with the 87 ms delay predicts every 20 Hz where each servo goes; that is the target
-  of a stiff, torque-capped MuJoCo actuator, so the simulated hand moves like the real one and pushes the cube with a bounded force.
-- Planner (`INSPIRE/sim_mujoco/inspire_cube.py`): CEM-MPC, 32 candidates x 3 iterations over a 2 s horizon, each candidate rolled out in MuJoCo
-  (multi-threaded) with the learned servo model in the loop; re-solved every 0.15 s (~130 ms per solve, near real time).
-- Result: **21/24 episodes (87.5%)**, 0 drops, median 2.35 s to the goal (`artifacts/exp06_mujoco_cube/benchmark_24.json`); all ±10° and ±20° goals
-  reached, ±30° 2 of 4 within 10 s. Experiment 04 (Isaac, spec-speed hand): 81–88%.
-- Window: drag to rotate, scroll to zoom; the green ghost is the goal orientation; the overlay shows goal, cube yaw, error, solve time.
+1. Phone and Mac on the same Wi-Fi; allow asMagic local-network access in iOS Settings.
+2. On the phone: asMagic → **Stream** → Send settings → enable **hand tracking** (rear camera, point it at your hand), or **Face and Hand
+   Tracking** → Face and hands → **Network broadcast** (front camera). The stream is TCP 8101 on the phone.
+3. In the window, show your open hand → **CALIBRATE OPEN HAND**; make a fist → **CALIBRATE FIST**.
+4. Check that the grey target bars follow your fingers, then press **ARM**. Your hand now drives the robot.
+5. **STOP** / Esc holds the hand. A stale stream (> 0.5 s) also holds it. Every target goes through the 8 mm thumb-margin projection,
+   the collision-checked path and the force abort.
+
+## 5. Cube rotation in MuJoCo (Mac, simulation)
+
+```bash
+./demo.sh cube                    # viewer: goals +20, -20, +30, -30 deg;  --loop to repeat;  --goals 10,-10 for others
+./demo.sh cube-bench 24           # headless success rate
+```
+
+The learned real-hand servo model (87 ms delay) drives a MuJoCo version of our URDF; CEM-MPC (32 candidates x 3 iterations, 2 s horizon,
+MuJoCo rollouts) turns a 4 cm cube on the palm. Result: 21/24 episodes reached, 0 drops, median 2.35 s.
+
+## 6. Recording the demonstration video
+
+Each clip is labelled SIMULATION (blue) or HARDWARE (red) with the human intervention stated.
+
+1. Simulation clips: recorded from the GUIs in `--sim` mode / the MuJoCo cube (`./demo.sh cube-video`).
+2. Hardware clips: film the hand with a phone and record the VM screen at the same time:
+   ```bash
+   ./run_guis.sh record start screen_gestures     # then run the demo in the GUI (press ARM on camera: sync mark)
+   ./run_guis.sh record stop
+   ```
+   Copy the phone video to `.video_tmp/raw/phone_gestures.mov` (likewise `phone_explore`, `phone_teleop` with `screen_explore`, `screen_teleop`).
+3. Build the video (segments and labels in `docs/demo_video_segments.json`; missing clips are skipped):
+   ```bash
+   .venv_mac/bin/python INSPIRE/scripts/demo/make_demo_video.py --out ~/Downloads/Inspire_demo_video.mp4
+   ```
 
 ## Where things are
 
 ```
-demo.sh                                   one entry point (this page)
-.venv_mac/                                Mac Python (MuJoCo, torch, matplotlib), made by ./demo.sh setup-mac, not in git
-REAL_WORLD/host_setup/                    start_gesture_bench.sh, gesture_bench.rviz, vm_stop_all.sh, mac_serial_bridge.py, ...
-INSPIRE/inspire_dynamics/                 stacks.py (Stack 1 / Stack 2 + RRT-Connect), sim_hand.py, gesture_runner.py
-INSPIRE/scripts/demo/                     make_model_report.py, gesture_bench_gui.py, gesture_bench_headless.py, make_rviz_urdf.py
-INSPIRE/sim_mujoco/                       inspire_mjcf.py (MuJoCo scene from the URDF), inspire_cube.py (cube CEM-MPC)
-INSPIRE/artifacts/exp05/r1_explore/20261128_155252/report/   model JPEGs
-INSPIRE/artifacts/exp06_mujoco_cube/      cube benchmark (videos are regenerated with ./demo.sh cube-video, not in git)
-INSPIRE/artifacts/demo/gesture_bench/     gesture benchmark runs (headless JSON, GUI CSV)
+run_guis.sh, demo.sh                      entry points (this page)
+REAL_WORLD/host_setup/                    start_gesture_bench.sh, start_model_lab.sh, start_teleop.sh, vm_stop_all.sh, mac_serial_bridge.py
+INSPIRE/scripts/demo/                     gesture_bench_gui.py, model_lab_gui.py, teleop_asmagic.py, self_explore_session.py,
+                                          make_model_report.py, model_equations.py, gesture_bench_headless.py, make_demo_video.py
+INSPIRE/inspire_dynamics/                 stacks.py (Stack 1 / Stack 2 / Model Lab controller), model_tweak.py, sim_hand.py, gesture_runner.py
+INSPIRE/sim_mujoco/                       inspire_mjcf.py, inspire_cube.py
+INSPIRE/artifacts/exp05/r1_explore/20261128_155252/   the learned model in use (+ report JPEGs)
+INSPIRE/artifacts/demo/                   gesture_bench/ (run logs), self_explore/ (sessions), model_lab/ (saved tweak)
 ```

@@ -1,0 +1,4 @@
+Self-exploration session  2026-12-14 13:16:01 -> 2026-12-14 13:19:37
+hand: real RH56E2   mode: quick   sigma: 300
+
+OUTPUTS

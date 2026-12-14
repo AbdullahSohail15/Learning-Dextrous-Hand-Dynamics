@@ -190,6 +190,26 @@ Demo (one script for every step: exploration + report, two-stack gesture GUI, Mu
 ./demo.sh cube              # MuJoCo cube rotation on the Mac (CEM-MPC + learned servo model)
 ```
 
+## Real-world demos (Inspire RH56E2)
+
+Step-by-step runbook: [docs/demo.md](docs/demo.md). From the Mac terminal in the repository root:
+
+1. Power the hand (24 V), plug the USB-RS485 adapter directly into the Mac, check with `./demo.sh status` (six rows, `faults: none`).
+2. Start a GUI; it opens on the Ubuntu VM screen, starts the VM and the serial bridge if needed, and starts **DISARMED**:
+
+   | command | demo |
+   |---|---|
+   | `./run_guis.sh gesture` | click a gesture, the real hand reaches it with Stack 1 (CEM-MPC) or Stack 2 (RRT + iLQR + CBF); live plots and a run table |
+   | SELF-EXPLORATION button (in the gesture GUI) | independent buttons: Demo motion (8 s), Self-explore (≈ 2.5 min), Calibrate (≈ 3 min), View model (parameter table, equations, curves) |
+   | `./run_guis.sh model [--real]` | Model Lab: tweak the learned model with sliders, click a gesture, compare with the learned model (simulated or real hand) |
+   | `./run_guis.sh teleop` | live teleoperation from the asMagic iPhone app (calibrate open hand and fist, then ARM) |
+   | `./run_guis.sh stop` | close everything; the hand holds its pose |
+
+3. Press **ARM** to move; **STOP** / Esc halts and holds. An operator stays at the E-stop; paths keep an 8 mm thumb-finger margin and
+   a servo force above 350 g makes the hand retreat.
+
+Without hardware: add `--sim` (`./run_guis.sh gesture --sim`, `./run_guis.sh teleop --sim`); `./demo.sh cube` runs the MuJoCo cube on the Mac.
+
 ## Documentation
 
 | Page | Contents |
@@ -198,7 +218,7 @@ Demo (one script for every step: exploration + report, two-stack gesture GUI, Mu
 | [docs/shadow.md](docs/shadow.md) | Shadow Hand commands: self-exploration → fit → gesture and cube benchmarks → analysis → videos → demo |
 | [docs/inspire.md](docs/inspire.md) | Inspire RH56 commands: setup → self-exploration → gestures → cube → analysis → videos → demo |
 | [docs/real_world.md](docs/real_world.md) | Real Inspire RH56E2: Mac/VM setup, RS485 driver, R0 range → R1 self-exploration + learned model → R2 gestures → gesture GUI → R3 adaptive grasp, results, troubleshooting |
-| [docs/demo.md](docs/demo.md) | Demo runbook: `./demo.sh` commands, two-stack gesture GUI (real hand or learned-model simulation), MuJoCo cube, model report JPEGs |
+| [docs/demo.md](docs/demo.md) | Demo runbook, step by step: gesture GUI (two stacks), self-exploration / calibration / model view buttons, Model Lab, asMagic teleoperation, MuJoCo cube, recording the demo video |
 | [docs/method.md](docs/method.md) | The model, D-optimal exploration, CEM, RRT, iLQR/TVLQR, CBF, terminal state and fallback (with equations) |
 | [SHADOW/README.md](SHADOW/README.md), [INSPIRE/README.md](INSPIRE/README.md) | Code layout: what every module and script does |
 | `*/experiments/`, `*/result_summaries/` | Plan and full results of every experiment above |

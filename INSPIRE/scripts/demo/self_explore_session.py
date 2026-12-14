@@ -23,6 +23,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 REAL = ROOT / "scripts/real"
 MODES = {"demo": dict(rounds="3", r1_test=1, test=0, variants="", no_fit=True),            # one 12 s burst of exploration, stored model shown
+         "explore": dict(rounds="5,5,10", r1_test=1, explore_only=True),                     # GUI 'Self-explore': 60 s + per-round fits, no test/fit
+         "calibrate": dict(calibrate_only=True),                                            # GUI 'Calibrate': R0 only
          "quick": dict(rounds="5,5,10", r1_test=4, test=10, variants="+delay"),
          "full": dict(rounds="5,5,10,20,20", r1_test=20, test=20, variants="base,+delay,all")}
 SERVOS = ["thumb yaw", "thumb pitch", "index", "middle", "ring", "little"]
@@ -66,11 +68,12 @@ summary = dict(session=str(ses), mode=args.mode, hand="simulated RS485 hand (--f
                started=time.strftime("%Y-%m-%d %H:%M:%S"), stages={})
 smap = None
 try:
-    if args.calibrate:
+    if args.calibrate or M.get("calibrate_only"):
         ok, r0 = run("calibration", [REAL / "r00_range_timing.py", *hw, "--sigma", args.sigma, "--output", ses / "r00",
                                      "--write-map", ses / "servo_map.json", "--live-log", live], ["R00_COMPLETE"])
         summary["stages"]["calibration"] = r0 if ok else "failed"
         if not ok: raise SystemExit(1)
+        if M.get("calibrate_only"): raise SystemExit(0)
         smap = ses / ("r00/servo_map_fake.json" if args.fake else "servo_map.json")
         if args.fake:                                             # r00 --fake writes its map next to its run folder
             cands = sorted((ses / "r00").glob("**/servo_map_fake.json")) + sorted((ses / "r00").glob("servo_map_fake.json"))
@@ -81,6 +84,7 @@ try:
                                  *(["--no-fit"] if M.get("no_fit") else [])], ["R1_COMPLETE", "R1_STOPPED"])
     summary["stages"]["exploration"] = r1 if ok else "failed"
     if not ok: raise SystemExit(1)
+    if M.get("explore_only"): raise SystemExit(0)
     if M.get("no_fit"):                                       # demo: show the stored learned model instead of fitting a new one
         print("@@STAGE model start", flush=True); model_run = args.model_run
         print(f"@@STAGE model done {model_run}", flush=True); summary["stages"]["model"] = model_run
