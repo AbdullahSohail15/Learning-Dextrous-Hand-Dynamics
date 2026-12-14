@@ -5,6 +5,8 @@ Outputs (in <run>/report/ by default):
                         time, per-servo held-out error
   model_parameters.jpg  every learned parameter per servo (+delay fit used by the controllers, no-delay fit, N0 prior)
   model_report.jpg      both stacked (one file to show)
+  model_equations.jpg   the learned model as closed-form equations with its numbers (model_equations.py): M, D, K matrices, exact
+                        20 Hz state-space update, saturations, linkage matrix, joint rotation matrices, fingertip position
 
 Usage: python INSPIRE/scripts/demo/make_model_report.py [--run INSPIRE/artifacts/exp05/r1_explore/<run>] [--out DIR]
 """
@@ -141,6 +143,9 @@ def main():
     W = max(a.width, b.width); comb = Image.new("RGB", (W, a.height + b.height), "white"); comb.paste(a, (0, 0)); comb.paste(b, (0, a.height))
     comb.save(out / "model_report.jpg", quality=92)
     for f in ("model_curves.jpg", "model_parameters.jpg", "model_report.jpg"): print("saved", out / f)
+    import importlib.util                                           # closed-form equations page (model_equations.jpg)
+    spec = importlib.util.spec_from_file_location("model_equations", Path(__file__).with_name("model_equations.py"))
+    me = importlib.util.module_from_spec(spec); spec.loader.exec_module(me); me.figure(run, out)
 
 
 if __name__ == "__main__":

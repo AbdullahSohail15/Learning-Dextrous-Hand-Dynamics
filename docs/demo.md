@@ -71,7 +71,7 @@ timing; saved in the session folder, the shared servo map is not changed) → R1
 fit → report JPEGs. `demo` (default) ≈ 40 s: 30 s of exploration, no new fit, then the **stored** learned model (the one the
 controllers use) is shown. `quick` ≈ 6 min and `full` ≈ 12 min fit a new model. Calibration ≈ 3 min more. The **Learned model** tab
 shows the model equations, the full parameter table and the held-out curves, and says where they are stored:
-`INSPIRE/artifacts/exp05/r1_explore/<run>/report/model_{parameters,curves,report}.jpg`, the parameters in `<run>/ext_fit/fits_ext.pt`
+`INSPIRE/artifacts/exp05/r1_explore/<run>/report/model_{equations,parameters,curves,report}.jpg` (equations = the learned model in closed form: M, D, K matrices, exact 20 Hz state-space update, saturations, linkage matrix C, joint rotation matrices, fingertip position; `INSPIRE/scripts/demo/model_equations.py`), the parameters in `<run>/ext_fit/fits_ext.pt`
 (+delay) and `<run>/fits.pt`, the equations in `INSPIRE/inspire_dynamics/servo_model.py` / `servo_model_ext.py` (report Sec. IV-C). Live: commands vs measured angles, largest servo force
 against the abort level, speed limits learned per round, held-out error (spec / learned / learned + delay), a log, and the stage list.
 On the real hand it first asks for confirmation that an operator is at the E-stop. The stats are saved in

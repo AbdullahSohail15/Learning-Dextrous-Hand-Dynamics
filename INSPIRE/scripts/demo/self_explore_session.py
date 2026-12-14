@@ -126,7 +126,7 @@ finally:
             summary["learned_model"] = dict(delay_ms=v["delay_ms"], speed_limit_deg_s=dict(zip(SERVOS, v["vclose_deg_s"])),
                                             per_servo_error_deg=dict(zip(SERVOS, v["per_servo_final_deg"])))
         summary["outputs"] = dict(run=r1, report_jpg=str(Path(r1) / "report/model_report.jpg"), curves_jpg=str(Path(r1) / "report/model_curves.jpg"),
-                                  parameters_jpg=str(Path(r1) / "report/model_parameters.jpg"))
+                                  parameters_jpg=str(Path(r1) / "report/model_parameters.jpg"), equations_jpg=str(Path(r1) / "report/model_equations.jpg"))
     mr = st.get("model")
     if isinstance(mr, str) and (Path(mr) / "ext_fit/fits_ext.pt").exists():
         try:
@@ -142,7 +142,7 @@ finally:
                                                         for i, n in enumerate(SERVOS)})
             summary.setdefault("outputs", {}).update(model_run=mr, model_report_jpg=str(Path(mr) / "report/model_report.jpg"),
                                                       model_curves_jpg=str(Path(mr) / "report/model_curves.jpg"),
-                                                      model_parameters_jpg=str(Path(mr) / "report/model_parameters.jpg"))
+                                                      model_parameters_jpg=str(Path(mr) / "report/model_parameters.jpg"), model_equations_jpg=str(Path(mr) / "report/model_equations.jpg"))
         except Exception as e:
             summary["learned_model_error"] = str(e)
     summary["finished"] = time.strftime("%Y-%m-%d %H:%M:%S")

@@ -512,6 +512,7 @@ class SelfExploreWindow:
                r"$\mathbf{Fit:}\ \min_\theta\ \sum_{\mathrm{windows}}\sum_{t=1}^{12}\rho_{0.5^\circ}\!\left(\hat q_t(\theta)-q_t\right)+\lambda\,\Vert\theta-\theta_{\mathrm{spec}}\Vert^2_{\Sigma}$   (0.6 s open-loop windows, Huber loss)"]
         for i, e in enumerate(eqs): ax.text(0.01, 0.95 - i * 0.185, e, fontsize=12 if i else 13, color=INK, va="top")
         cv = FigureCanvasTkAgg(ef, master=self.mscroll); cv.get_tk_widget().configure(bg=CARD, highlightthickness=0); cv.get_tk_widget().pack(fill="x", pady=(0, 6)); cv.draw()
+        self.img_eq = ctk.CTkLabel(self.mscroll, text=""); self.img_eq.pack(pady=4)
         self.img_par = ctk.CTkLabel(self.mscroll, text=""); self.img_par.pack(pady=4)
         self.img_cur = ctk.CTkLabel(self.mscroll, text=""); self.img_cur.pack(pady=4)
 
@@ -520,10 +521,11 @@ class SelfExploreWindow:
         if not (rep_d / "model_parameters.jpg").exists():
             self.model_title.configure(text=f"no report for {run.name} yet"); return
         self.model_title.configure(text=("Stored learned model (used by the controllers)" if stored else "Model learned in this session") + f" — run {run.name}")
-        self.model_where.configure(text=f"stored in  {rep_d}/model_parameters.jpg · model_curves.jpg · model_report.jpg\n"
+        self.model_where.configure(text=f"stored in  {rep_d}/model_equations.jpg · model_parameters.jpg · model_curves.jpg · model_report.jpg\n"
                                         f"parameters {run}/ext_fit/fits_ext.pt (+delay) and fits.pt · equations: INSPIRE/inspire_dynamics/servo_model(_ext).py, report Sec. IV-C")
         W = 1000
-        for lbl, f in ((self.img_par, "model_parameters.jpg"), (self.img_cur, "model_curves.jpg")):
+        for lbl, f in ((self.img_eq, "model_equations.jpg"), (self.img_par, "model_parameters.jpg"), (self.img_cur, "model_curves.jpg")):
+            if not (rep_d / f).exists(): lbl.configure(image=None, text=f"({f} not generated for this run)"); continue
             im = Image.open(rep_d / f); im = im.resize((W, int(im.height * W / im.width)))
             lbl.configure(image=ctk.CTkImage(light_image=im, dark_image=im, size=im.size))
 
