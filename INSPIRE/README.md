@@ -38,6 +38,7 @@ inspire_dynamics/
                             delay model, direct baseline, local RRT-Connect in servo space
   sim_hand.py               exp 06: simulated hand with the RealHand interface, stepped by the learned +delay model
   gesture_runner.py         exp 06: run one gesture with one controller and measure it (GUI + headless bench)
+  live_log.py               exp 06: optional per-step JSON log (--live-log) of r00 / r02 / r02b for the GUI's live curves
 sim_mujoco/
   inspire_mjcf.py           exp 06: MuJoCo scene from the URDF (palm up, linkage equalities, 4 cm cube)
   inspire_cube.py           exp 06: cube rotation, CEM-MPC with MuJoCo rollouts + the learned servo model in the loop (Mac)
@@ -50,7 +51,9 @@ scripts/
   real/                     exp 05 on the real hand: r00_range_timing, r02_explore_real (+ r02b test, r02c delay ablation),
                             r03_gestures_real, gesture_gui, r04_grasp_gui, test_grasp_model_fake, render_gesture_thumbs, exports
   demo/                     exp 06: make_model_report (JPEG curves + parameter table), gesture_bench_gui (two stacks, live plots,
-                            comparison table; --sim), gesture_bench_headless, make_rviz_urdf (coloured RViz hands)
+                            comparison table, SELF-EXPLORATION window; --sim), gesture_bench_headless, make_rviz_urdf (coloured RViz
+                            hands), self_explore_session (R0 calibration -> R1 exploration -> held-out test -> delay fit -> report
+                            -> summary.json/txt; the GUI window runs it with live curves)
 artifacts/
   exp01/self_collision_pairs.json
   exp02/explore/            fits.pt (identified models, used by everything downstream), explore.npz, report.json; gate/gate.json

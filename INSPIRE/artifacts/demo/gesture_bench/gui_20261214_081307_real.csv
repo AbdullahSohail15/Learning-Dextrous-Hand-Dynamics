@@ -1,0 +1,2 @@
+time,gesture,controller,success,final_rmse_deg,time_to_2deg_s,path_deg,min_thumb_clear_mm,peak_force_g,plan_ms_median,plan_ms_max,rrt_ms,rrt_wps,cbf_ms_median,cbf_modified,cbf_fallback,waypoints,contact
+08:18:03,thumbs_up,cem,True,0.5265210558340547,2.0954089299998486,130.6885201238872,5.93219418078661,124.8,25.0944750000599,42.132989000037924,,,,,,1,False

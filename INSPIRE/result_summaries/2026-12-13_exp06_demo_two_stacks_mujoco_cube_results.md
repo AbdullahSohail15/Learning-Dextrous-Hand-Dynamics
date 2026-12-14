@@ -26,6 +26,18 @@ past fully open), paths up to 2.5× longer (`20261213_195305_sim.json`). Real ha
 `victory` 13.0°, with paths of 330–800° and a minimum thumb clearance of 4.2 mm on `point` (other controllers ≥ 7.5 mm). It was removed
 from the GUI at the user's request.
 
+**Self-exploration from the GUI on the real left hand, 14 Dec** (`artifacts/demo/self_explore/20261214_081834/summary.txt`; quick mode
+with R0 calibration, 8.7 min end to end):
+
+| Model | Held-out 0.6 s error |
+|---|---|
+| N0 (spec speeds) | 1.77° |
+| learned (MAP fit, 60 s of exploration) | 1.10° |
+| learned + delay (84 ms) | **0.57°** |
+
+0 contacts in 60 s of exploration; loop period 50 ms; learned speed limits 39–48°/s (fingers, thumb yaw) and 17°/s (thumb pitch). The
+delay (84 ms) and the errors agree with the R1 run of 28 Nov (87 ms, 1.29° → 0.69°) with half the exploration data.
+
 **Cube rotation in MuJoCo, 24 episodes** (`exp06_mujoco_cube/benchmark_24.json`):
 
 | Goal | Reached |

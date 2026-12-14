@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from inspire_dynamics.torch_kin import InspireKin
 from inspire_dynamics import servo_model as sm, explore as ex
+from inspire_dynamics.live_log import LiveLog
 from inspire_dynamics.real_hand import RealHand, HandFaultError, spec_params, ServoMap, DEFAULT_MAP, CONTROL_DT
 
 ap = argparse.ArgumentParser()
@@ -39,6 +40,7 @@ ap.add_argument("--max-contacts", type=int, default=3); ap.add_argument("--margi
 ap.add_argument("--margin-mm", type=float, default=2.0, help="all link pairs (exp 02)")
 ap.add_argument("--thumb-margin-mm", type=float, default=8.0, help="thumb-finger pairs (real thumb reached 4.2 mm past the hull model, 28 Nov)"); ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--output", default=str(ROOT / "artifacts/exp05/r1_explore"))
+ap.add_argument("--live-log", default=None, help="append one JSON line per step here (demo GUI live curves)")
 args = ap.parse_args()
 if not args.at_bench:
     sys.exit("refusing to move the hand without --at-bench (operator at the E-stop)")
@@ -69,6 +71,7 @@ T_total = NCH * ex.CHUNK + args.test_chunks * ex.CHUNK
 P = np.zeros((T_total + 1, 6), np.float32); A = np.zeros((T_total, 6), np.float32); Fz = np.zeros((T_total + 1, 6), np.float32)
 pause = np.zeros(T_total + 1, bool)              # True at the first step after a pause (design / fit): no window may span it
 rng = np.random.default_rng(args.seed)
+live = LiveLog(args.live_log, "exploration")
 fits = dict(CL=[], REG=[]); th = dict(CL=th_N0.clone(), REG=th_N0.clone()); design_stats = []; log_rounds = []
 
 
@@ -100,6 +103,7 @@ def run_program(H, prog, t0):
         t = t0 + k
         p, f = H.advance(a)
         P[t], A[t], Fz[t] = p, a, f
+        live(p, a, f)
         if not H.last_step_ok:
             pause[t] = True; pause[t + 1] = True          # no fit window may use a step whose reading was missed
         if np.abs(f).max() > args.abort_g:
@@ -199,7 +203,7 @@ try:
                 b = int(ok.float().argmax()); chunks.append(c[b].numpy()); start = c[b, -1].numpy()
                 Pp, _ = sm.rollout(th["REG"], p_c[None, None], torch.zeros(1, 1, 6), c[b][None, None], lo, hi); p_c = Pp[0, 0, -1]
         pause[t0] = True
-        print(f"test program: {args.test_chunks * 3} s", flush=True)
+        print(f"test program: {args.test_chunks * 3} s", flush=True); live.phase = "test (R1)"
         try:
             t_end = run_program(H, np.concatenate(chunks), t0)
         except ContactAbort as c:

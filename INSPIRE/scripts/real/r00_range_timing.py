@@ -17,12 +17,14 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from inspire_dynamics.torch_kin import InspireKin
 from inspire_dynamics.real_hand import RealHand, HW_OF_SERVO, ACTUATED, DEFAULT_MAP
+from inspire_dynamics.live_log import LiveLog
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--at-bench", action="store_true", help="required: an operator is at the E-stop")
 ap.add_argument("--port", default="/dev/ttyUSB0"); ap.add_argument("--fake", action="store_true")
 ap.add_argument("--sigma", type=int, default=300); ap.add_argument("--force-set", type=int, default=300)
 ap.add_argument("--output", default=str(ROOT / "artifacts/exp05/r00")); ap.add_argument("--write-map", default=str(DEFAULT_MAP))
+ap.add_argument("--live-log", default=None, help="append one JSON line per step here (demo GUI live curves)")
 args = ap.parse_args()
 if not args.at_bench:
     sys.exit("refusing to move the hand without --at-bench (operator at the E-stop)")
@@ -35,7 +37,7 @@ if args.fake:
     args.write_map = str(Path(args.output) / "servo_map_fake.json")
 out = Path(args.output) / time.strftime("%Y%m%d_%H%M%S"); out.mkdir(parents=True, exist_ok=False)
 trace = dict(t=[], p=[], a=[], f=[])
-rep = dict(args=vars(args), servos={})
+rep = dict(args=vars(args), servos={}); live = LiveLog(args.live_log, "calibration (R0)")
 
 with RealHand(args.port, sigma=args.sigma, force_set=args.force_set, servo_map="/nonexistent", hi=hi, log=print) as H:
     p = H.arm()
@@ -43,7 +45,7 @@ with RealHand(args.port, sigma=args.sigma, force_set=args.force_set, servo_map="
 
     def step(a):
         pm, f = H.advance(a)
-        trace["t"].append(time.monotonic()); trace["p"].append(pm); trace["a"].append(np.asarray(a, float)); trace["f"].append(f)
+        trace["t"].append(time.monotonic()); trace["p"].append(pm); trace["a"].append(np.asarray(a, float)); trace["f"].append(f); live(pm, a, f)
         return pm, f
 
     # --- timing: hold still for 10 s

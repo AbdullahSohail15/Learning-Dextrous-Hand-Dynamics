@@ -1,0 +1,116 @@
+{
+ "args": {
+  "at_bench": true,
+  "port": "/dev/ttyUSB0",
+  "fake": false,
+  "run": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927",
+  "chunks": 10,
+  "seed": 1,
+  "thumb_margin_mm": 8.0,
+  "abort_g": 350.0,
+  "contact_g": 200.0,
+  "force_set": 500,
+  "servo_map": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/servo_map.json",
+  "live_log": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/live.jsonl"
+ },
+ "status": "complete",
+ "contact": null,
+ "timing": {
+  "steps": 600,
+  "period_ms_median": 49.9941090001812,
+  "period_ms_p95": 61.8214801997965,
+  "period_ms_max": 85.05172400009542,
+  "io_ms_median": 39.11332250004307,
+  "io_ms_p95": 59.39508900000868
+ },
+ "sigma": 300,
+ "test_steps": 600,
+ "test_windows": 587,
+ "N0": {
+  "err_deg": 1.7663421630859375,
+  "per_servo_final_deg": [
+   1.53657066822052,
+   0.0,
+   2.123396396636963,
+   2.1953697204589844,
+   2.7665271759033203,
+   2.3584063053131104
+  ]
+ },
+ "CL": [
+  {
+   "seconds": 15.0,
+   "err_deg": 1.0431753396987915,
+   "per_servo_final_deg": [
+    0.8978214859962463,
+    0.0,
+    1.0227422714233398,
+    0.8837513327598572,
+    1.1612892150878906,
+    1.173907995223999
+   ]
+  },
+  {
+   "seconds": 30.0,
+   "err_deg": 1.0319321155548096,
+   "per_servo_final_deg": [
+    0.9642587304115295,
+    0.0,
+    0.8280306458473206,
+    0.8322926759719849,
+    1.248360514640808,
+    1.0398449897766113
+   ]
+  },
+  {
+   "seconds": 60.0,
+   "err_deg": 1.0066272020339966,
+   "per_servo_final_deg": [
+    1.0195423364639282,
+    0.0,
+    0.9054166674613953,
+    0.8586025834083557,
+    1.096248745918274,
+    1.0371026992797852
+   ]
+  }
+ ],
+ "REG": [
+  {
+   "seconds": 15.0,
+   "err_deg": 1.1467876434326172,
+   "per_servo_final_deg": [
+    0.8749062418937683,
+    0.0,
+    1.8649420738220215,
+    0.8928081393241882,
+    1.1658142805099487,
+    1.196799397468567
+   ]
+  },
+  {
+   "seconds": 30.0,
+   "err_deg": 1.1066162586212158,
+   "per_servo_final_deg": [
+    0.9518380761146545,
+    0.0,
+    1.2854928970336914,
+    0.842684805393219,
+    1.2615017890930176,
+    1.0591710805892944
+   ]
+  },
+  {
+   "seconds": 60.0,
+   "err_deg": 1.0962135791778564,
+   "per_servo_final_deg": [
+    1.0261846780776978,
+    0.0,
+    1.332037091255188,
+    0.8547742366790771,
+    1.1116405725479126,
+    1.0852760076522827
+   ]
+  }
+ ]
+}

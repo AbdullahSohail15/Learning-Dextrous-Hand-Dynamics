@@ -1,0 +1,32 @@
+{
+ "run": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927",
+ "test": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_081834/r1/20261214_081927/test_20261214_082434/test.npz",
+ "train_windows": 1383,
+ "test_windows": 586,
+ "servo_model_REG_err_deg": 1.0962135791778564,
+ "variants": {
+  "+delay": {
+   "err_deg": 0.5690266489982605,
+   "per_servo_final_deg": [
+    0.285,
+    0.0,
+    0.445,
+    0.437,
+    0.691,
+    0.503
+   ],
+   "train_loss": 0.2792071998119354,
+   "delay_ms": 84.00995284318924,
+   "bias_deg": null,
+   "vclose_deg_s": [
+    48.29999923706055,
+    17.200000762939453,
+    41.20000076293945,
+    43.20000076293945,
+    39.29999923706055,
+    41.599998474121094
+   ],
+   "vopen_deg_s": null
+  }
+ }
+}

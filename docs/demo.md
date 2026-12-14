@@ -65,6 +65,15 @@ In the GUI: **ARM** → pick a controller → click a gesture. **STOP** (or Esc)
 | Stack 2 | **RRT-Connect** in servo space (8 mm thumb margin) + **iLQR-MPC** with TVLQR feedback + **CBF** self-collision filter, all on the learned + delay model |
 | Direct | baseline, no model and no optimisation: the same collision-checked waypoints as Stack 1 are written straight to the servos as targets; the hand's own internal position loop moves there at the speed setting (σ 300) |
 
+**SELF-EXPLORATION button** (purple, in the header). It opens a second window that runs a whole session on the hand the GUI is
+connected to (the GUI hands the serial port over and takes it back, DISARMED, at the end): optional R0 calibration (range, speed, loop
+timing; saved in the session folder, the shared servo map is not changed) → R1 closed-loop exploration → held-out test → delay-model
+fit → report JPEGs. `quick` ≈ 6 min, `full` ≈ 12 min, calibration ≈ 3 min more. Live: commands vs measured angles, largest servo force
+against the abort level, speed limits learned per round, held-out error (spec / learned / learned + delay), a log, and the stage list.
+On the real hand it first asks for confirmation that an operator is at the E-stop. The stats are saved in
+`INSPIRE/artifacts/demo/self_explore/<time>/summary.json` and `summary.txt` (calibration, rounds, contacts, held-out errors, delay,
+speed limits, output paths). Same thing without the GUI: `python INSPIRE/scripts/demo/self_explore_session.py --at-bench [--calibrate]`.
+
 Panels: live servo angles (measured vs target), RMSE-to-goal curve per run (colour = controller), planning time per solve, and a table of
 every run (success, final RMSE, time to 2°, path length, minimum thumb clearance, planning ms, force, RRT time / waypoints, CBF corrections) with a
 per-controller summary. Every run is appended to `INSPIRE/artifacts/demo/gesture_bench/gui_<time>_{real|sim}.csv`.

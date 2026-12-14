@@ -18,12 +18,15 @@ sys.path.insert(0, str(ROOT))
 from inspire_dynamics.torch_kin import InspireKin
 from inspire_dynamics import servo_model as sm, explore as ex
 from inspire_dynamics.real_hand import RealHand, HandFaultError, DEFAULT_MAP
+from inspire_dynamics.live_log import LiveLog
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--at-bench", action="store_true"); ap.add_argument("--port", default="/dev/ttyUSB0"); ap.add_argument("--fake", action="store_true")
 ap.add_argument("--run", required=True); ap.add_argument("--chunks", type=int, default=20); ap.add_argument("--seed", type=int, default=1)
 ap.add_argument("--thumb-margin-mm", type=float, default=8.0); ap.add_argument("--abort-g", type=float, default=350.0)
 ap.add_argument("--contact-g", type=float, default=200.0); ap.add_argument("--force-set", type=int, default=500)
+ap.add_argument("--servo-map", default=None, help="servo map (default: the shared assets/inspire_hand/servo_map_real.json)")
+ap.add_argument("--live-log", default=None, help="append one JSON line per step here (demo GUI live curves)")
 args = ap.parse_args()
 if not args.at_bench:
     sys.exit("refusing to move the hand without --at-bench (operator at the E-stop)")
@@ -49,9 +52,10 @@ class MarginKin:
 th_reg = F["fits"]["REG"][-1]["theta"]; rng = np.random.default_rng(args.seed)
 T = args.chunks * ex.CHUNK
 P = np.zeros((T + 1, 6), np.float32); A = np.zeros((T, 6), np.float32); Fz = np.zeros((T + 1, 6), np.float32); bad = np.zeros(T + 1, bool)
+live = LiveLog(args.live_log, "held-out test")
 status = "complete"; t_end = T; contact = None
 try:
-    with RealHand(args.port, sigma=sigma, force_set=args.force_set, servo_map=str(DEFAULT_MAP), hi=kin.hi.numpy(), log=print) as H:
+    with RealHand(args.port, sigma=sigma, force_set=args.force_set, servo_map=args.servo_map or str(DEFAULT_MAP), hi=kin.hi.numpy(), log=print) as H:
         P[0] = H.arm(); p_c = torch.tensor(P[0]); start = P[0]; prog = []
         for _ in range(args.chunks):
             c = torch.tensor(ex.gen_chunks(rng, lo.numpy(), hi.numpy(), 32, start), dtype=torch.float32)
@@ -63,7 +67,7 @@ try:
                 prog.append(np.repeat(p_c.numpy()[None], ex.CHUNK, 0))
         prog = np.concatenate(prog); print(f"held-out program: {len(prog) * 0.05:.0f} s", flush=True)
         for t, a in enumerate(prog):
-            p, f = H.advance(a); P[t], A[t], Fz[t] = p, a, f
+            p, f = H.advance(a); P[t], A[t], Fz[t] = p, a, f; live(p, a, f)
             if not H.last_step_ok: bad[t] = bad[t + 1] = True
             if np.abs(f).max() > args.abort_g:
                 contact = dict(step=t, force_g=f.round(1).tolist(), pose_deg=np.degrees(p).round(2).tolist())

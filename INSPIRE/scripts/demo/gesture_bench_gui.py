@@ -5,7 +5,7 @@ The measured hand and the target are published to RViz (/joint_states, /target/j
 Safety (real hand): starts DISARMED; STOP (or Esc) halts and holds; a tared force above --abort-g retreats; paths keep 8 mm thumb margin.
 Run through REAL_WORLD/host_setup/start_gesture_bench.sh [--sim] (starts RViz and the state publishers too).
 """
-import argparse, csv, json, queue, sys, threading, time, tkinter as tk
+import argparse, csv, json, os, queue, sys, threading, time, tkinter as tk
 from tkinter import ttk
 from pathlib import Path
 
@@ -34,6 +34,7 @@ ap.add_argument("--run", default=str(ROOT / "artifacts/exp05/r1_explore/20261128
 ap.add_argument("--port", default="/dev/ttyUSB0"); ap.add_argument("--sigma", type=int, default=300)
 ap.add_argument("--abort-g", type=float, default=350.0); ap.add_argument("--no-ros", action="store_true")
 ap.add_argument("--demo", default="", help="test: arm, then run these gestures with all stacks")
+ap.add_argument("--auto-explore", action="store_true", help="test (with --sim): open the self-exploration window and start a quick session")
 args = ap.parse_args()
 torch.set_num_threads(4)
 
@@ -68,7 +69,7 @@ if not args.no_ros:
 
 # ------------------------------------------------------------------------------------------------ shared state
 lock = threading.Lock(); jobs = queue.Queue(); stop_flag = threading.Event()
-S = dict(status="DISARMED — press ARM", armed=False, busy=False, p=np.zeros(6), target=None, target_name=None, running=None,
+S = dict(status="DISARMED — press ARM", armed=False, busy=False, released=False, p=np.zeros(6), target=None, target_name=None, running=None,
          log=[], results=[], new_results=0)
 BUF = dict(t=[], p=[], tgt=[], rmse=[], plan=[])                 # live plot buffers (last 12 s)
 RUNS = []                                                        # rmse curves of completed runs (controller, t, rmse)
@@ -91,9 +92,13 @@ def record(p, tgt, rmse=None, plan=None):
         S["p"] = p
 
 
+def open_hand():
+    return SimHand(FX, kin, lo, hi, log=say) if args.sim else RealHand(args.port, sigma=args.sigma, force_set=500, servo_map=str(DEFAULT_MAP), hi=kin.hi.numpy(), log=say)
+
+
 def worker():
     try:
-        H = SimHand(FX, kin, lo, hi, log=say) if args.sim else RealHand(args.port, sigma=args.sigma, force_set=500, servo_map=str(DEFAULT_MAP), hi=kin.hi.numpy(), log=say)
+        H = open_hand()
     except Exception as e:
         say(f"cannot open {args.port}: {e} — is the serial bridge running? (./demo.sh bridge)"); return
     hold = None
@@ -103,6 +108,22 @@ def worker():
             try: job = jobs.get(timeout=0.0 if H.armed else 0.1)
             except queue.Empty: job = None
             if job == "quit": break
+            if job == "release":                               # self-exploration takes the serial port
+                try:
+                    if H.armed: H.hold()
+                except Exception: pass
+                H.close(); H.armed = False
+                with lock: S.update(armed=False, released=True)
+                say("hand handed over to SELF-EXPLORATION (gesture controls paused)")
+                while True:                                    # wait for the session to give it back
+                    j = jobs.get()
+                    if j in ("reacquire", "quit"): break
+                if j == "quit": return
+                for _ in range(10):
+                    try: H = open_hand(); break
+                    except Exception as e: say(f"re-opening the hand: {e}"); time.sleep(1.0)
+                with lock: S["released"] = False
+                hold = None; say("hand back — DISARMED, press ARM"); continue
             if job == "arm" and not H.armed:
                 try:
                     hold = H.arm(); H.p = hold
@@ -228,7 +249,8 @@ def stop_all():
 
 def click_gesture(g):
     """One click = one run. Clicks while the hand is moving are ignored (they used to queue up and replay)."""
-    with lock: busy = S["busy"]
+    with lock: busy = S["busy"]; rel = S["released"]
+    if rel: say("self-exploration is using the hand — wait for it to finish"); return
     if busy or any(isinstance(j, tuple) for j in list(jobs.queue)):
         say("busy — wait for the current gesture to finish, or press STOP"); return
     jobs.put(("goto", g, ctl_var.get()))
@@ -242,6 +264,8 @@ ctk.CTkLabel(ttl, text="Gesture benchmark  ·  learned servo model (87 ms delay)
 ctk.CTkLabel(hdr, text=f"  ●  {MODE}  ", font=F(12, "bold"), text_color="white", fg_color="#15803d" if args.sim else "#b91c1c",
              corner_radius=12, height=30).pack(side="left", padx=20)
 btns = ctk.CTkFrame(hdr, fg_color="transparent"); btns.pack(side="right")
+ctk.CTkButton(btns, text="SELF-EXPLORATION", width=170, height=42, corner_radius=12, font=F(14, "bold"), fg_color="#7c3aed",
+              hover_color="#6d28d9", command=lambda: open_self_explore()).pack(side="left", padx=(5, 18))
 for txt, col, hov, j in (("ARM", "#16a34a", "#15803d", "arm"), ("STOP", "#ea580c", "#c2410c", "stop"), ("DISARM", "#334155", "#1e293b", "disarm")):
     ctk.CTkButton(btns, text=txt, width=92, height=42, corner_radius=12, font=F(15, "bold"), fg_color=col, hover_color=hov,
                   command=stop_all if j == "stop" else (lambda j=j: jobs.put(j))).pack(side="left", padx=5)
@@ -405,6 +429,208 @@ def refresh():
     root.after(150, refresh)
 
 
+# ------------------------------------------------------------------------------------------------ self-exploration window
+import json as _json, re as _re, subprocess as _sp, signal as _signal
+from tkinter import messagebox
+
+SE_STAGES = [("calibration", "Calibration (R0)", "loop timing, range and speed per servo"),
+             ("exploration", "Self-exploration (R1)", "closed-loop D-optimal rounds + fits"),
+             ("test", "Held-out test", "new program, never used for fitting"),
+             ("fit", "Delay-model fit", "servo model + command delay"),
+             ("report", "Report", "curves + parameter table (JPEG)")]
+
+
+class SelfExploreWindow:
+    def __init__(self):
+        self.proc = None; self.lines = queue.Queue(); self.session = None; self.live_pos = 0
+        self.buf = dict(t=[], p=[], a=[], f=[]); self.vmax = []; self.err = {}; self.stage_state = {}; self.t_off = 0.0
+        w = self.w = ctk.CTkToplevel(root, fg_color=BG); w.title("Inspire RH56E2 — self-exploration and calibration"); w.geometry("1500x1100+120+80")
+        top = ctk.CTkFrame(w, fg_color=BG); top.pack(fill="x", padx=18, pady=(14, 6))
+        ctk.CTkLabel(top, text="Self-exploration", font=F(22, "bold"), text_color=INK).pack(side="left")
+        ctk.CTkLabel(top, text="   the hand learns its own servo model from motions it chooses", font=F(13), text_color=MUTED).pack(side="left")
+        self.stop_b = ctk.CTkButton(top, text="STOP", width=100, height=40, corner_radius=12, font=F(14, "bold"), fg_color="#ea580c",
+                                    hover_color="#c2410c", command=self.stop, state="disabled"); self.stop_b.pack(side="right", padx=4)
+        self.start_b = ctk.CTkButton(top, text="START", width=120, height=40, corner_radius=12, font=F(14, "bold"), fg_color="#16a34a",
+                                     hover_color="#15803d", command=self.start); self.start_b.pack(side="right", padx=4)
+        opts = ctk.CTkFrame(top, fg_color="transparent"); opts.pack(side="right", padx=14)
+        self.mode = tk.StringVar(value="quick")
+        ctk.CTkSegmentedButton(opts, values=["quick", "full"], variable=self.mode, font=F(12)).pack(side="left", padx=6)
+        self.cal = tk.BooleanVar(value=True)
+        ctk.CTkCheckBox(opts, text="calibrate first (R0)", variable=self.cal, font=F(12), text_color=INK).pack(side="left", padx=6)
+        ctk.CTkLabel(w, text="quick ≈ 6 min (60 s exploration, 30 s test, delay fit) · full ≈ 12 min (180 s, 60 s, all model variants) · "
+                     "calibration adds ≈ 3 min and is saved in the session folder (the shared servo map is not changed)",
+                     font=F(11), text_color=MUTED).pack(anchor="w", padx=20)
+        body = ctk.CTkFrame(w, fg_color=BG); body.pack(fill="both", expand=True, padx=18, pady=10)
+        left = ctk.CTkFrame(body, fg_color=BG, width=380); left.pack(side="left", fill="y", padx=(0, 12))
+        sc = card(left, "Stages"); sc.pack(fill="x")
+        self.stage_w = {}
+        for k, t1, t2 in SE_STAGES:
+            r = ctk.CTkFrame(sc, fg_color="transparent"); r.pack(fill="x", padx=12, pady=3)
+            d = ctk.CTkLabel(r, text="○", font=F(18), text_color=MUTED, width=24); d.pack(side="left")
+            box = ctk.CTkFrame(r, fg_color="transparent"); box.pack(side="left", fill="x")
+            ctk.CTkLabel(box, text=t1, font=F(13, "bold"), text_color=INK, anchor="w").pack(anchor="w")
+            sub = ctk.CTkLabel(box, text=t2, font=F(11), text_color=MUTED, anchor="w"); sub.pack(anchor="w")
+            self.stage_w[k] = (d, sub, t2)
+        ctk.CTkFrame(sc, height=8, fg_color="transparent").pack()
+        kc = card(left, "Live statistics"); kc.pack(fill="x", pady=(12, 0))
+        self.kpi = ctk.CTkLabel(kc, text="—", font=ctk.CTkFont(family="Ubuntu Mono", size=12), text_color=INK, justify="left", anchor="w")
+        self.kpi.pack(fill="x", padx=14, pady=(0, 12))
+        lc = card(left, "Log"); lc.pack(fill="both", expand=True, pady=(12, 0))
+        self.log = ctk.CTkTextbox(lc, font=ctk.CTkFont(family="Ubuntu Mono", size=10), fg_color=CARD2, text_color=INK, wrap="none")
+        self.log.pack(fill="both", expand=True, padx=10, pady=(0, 10))
+        right = ctk.CTkFrame(body, fg_color=BG); right.pack(side="left", fill="both", expand=True)
+        pc = card(right); pc.pack(fill="both", expand=True)
+        self.fig = Figure(figsize=(10.4, 8.6), dpi=100); self.fig.subplots_adjust(left=0.07, right=0.985, top=0.95, bottom=0.06, hspace=0.55, wspace=0.22)
+        gs = self.fig.add_gridspec(3, 2, height_ratios=[1.3, 0.8, 1.0])
+        self.ax_p = self.fig.add_subplot(gs[0, :]); self.ax_f = self.fig.add_subplot(gs[1, :]); self.ax_v = self.fig.add_subplot(gs[2, 0]); self.ax_e = self.fig.add_subplot(gs[2, 1])
+        self.cv = FigureCanvasTkAgg(self.fig, master=pc); self.cv.get_tk_widget().configure(bg=CARD, highlightthickness=0); self.cv.get_tk_widget().pack(fill="both", expand=True, padx=10, pady=10)
+        self.lp = [self.ax_p.plot([], [], color=c, lw=2.2, label=n)[0] for c, n in zip(SERVO_COL, SERVOS)]
+        self.la = [self.ax_p.plot([], [], color=c, lw=1.1, ls=(0, (4, 3)), alpha=0.7)[0] for c in SERVO_COL]
+        self.ax_p.set_title("Commands (dashed) and measured servo angles (solid)"); self.ax_p.set_ylabel("angle (°)"); self.ax_p.grid(True)
+        self.ax_p.legend(ncol=6, fontsize=9, loc="upper left"); self.ax_p.set_ylim(-5, 100)
+        self.lf = self.ax_f.plot([], [], color="#f87171", lw=1.6)[0]; self.ax_f.axhline(args.abort_g, color="#ef4444", ls=":", lw=1)
+        self.ax_f.set_title("Largest tared servo force (contact check; dotted = abort)"); self.ax_f.set_ylabel("g"); self.ax_f.grid(True)
+        self.ax_v.set_title("Speed limits learned per round"); self.ax_v.set_xlabel("exploration data (s)"); self.ax_v.set_ylabel("°/s"); self.ax_v.grid(True)
+        self.ax_e.set_title("Held-out 0.6 s prediction error"); self.ax_e.set_ylabel("°"); self.ax_e.grid(True, axis="y")
+        w.protocol("WM_DELETE_WINDOW", self.close); self.tick()
+
+    # ---------------------------------------------------------------- control
+    def start(self):
+        if self.proc is not None: return
+        hand = "the SIMULATED RS485 hand" if args.sim else "the REAL hand"
+        if not args.sim and not messagebox.askyesno("Self-exploration", "The real hand will move on its own for several minutes.\n\n"
+                                                    "Is an operator at the E-stop, with nothing in or near the hand?", parent=self.w):
+            return
+        with lock: busy = S["busy"]
+        if busy: self.say("the gesture GUI is moving the hand — press STOP there first"); return
+        self.reset_plots(); jobs.put("release")
+        for _ in range(50):
+            with lock:
+                if S.get("released"): break
+            time.sleep(0.1)
+        cmd = [sys.executable, "-W", "ignore", "-u", str(ROOT / "scripts/demo/self_explore_session.py"), "--mode", self.mode.get()]
+        cmd += ["--fake", "--at-bench"] if args.sim else ["--at-bench", "--port", args.port]
+        if self.cal.get(): cmd.append("--calibrate")
+        self.proc = _sp.Popen(cmd, stdout=_sp.PIPE, stderr=_sp.STDOUT, text=True, bufsize=1, cwd=ROOT.parent, start_new_session=True)
+        threading.Thread(target=self._reader, daemon=True).start()
+        self.start_b.configure(state="disabled"); self.stop_b.configure(state="normal")
+        for k in self.stage_w: self.set_stage(k, "skip" if (k == "calibration" and not self.cal.get()) else "wait")
+        self.say(f"started on {hand} ({self.mode.get()} mode)")
+
+    def stop(self):
+        if self.proc and self.proc.poll() is None:
+            self.say("stopping — the hand holds, then the session writes what it has")
+            try: os.killpg(self.proc.pid, _signal.SIGINT)
+            except Exception: self.proc.send_signal(_signal.SIGINT)
+
+    def close(self):
+        if self.proc and self.proc.poll() is None:
+            if not messagebox.askyesno("Self-exploration", "A session is running. Stop it and close?", parent=self.w): return
+            self.stop()
+        self.w.destroy()
+
+    def _reader(self):
+        for line in self.proc.stdout: self.lines.put(line.rstrip())
+        self.proc.wait(); self.lines.put("@@EXIT")
+
+    # ---------------------------------------------------------------- display
+    def say(self, m):
+        self.log.insert("end", m + "\n"); self.log.see("end")
+
+    def set_stage(self, k, state, detail=None):
+        d, sub, t2 = self.stage_w[k]; self.stage_state[k] = state
+        sym, col = dict(wait=("○", MUTED), run=("●", WARN), done=("✔", GOOD), fail=("✘", BAD), skip=("–", MUTED))[state]
+        d.configure(text=sym, text_color=col); sub.configure(text=detail or t2)
+
+    def reset_plots(self):
+        self.buf = dict(t=[], p=[], a=[], f=[]); self.vmax = []; self.err = {}; self.live_pos = 0; self.t_off = 0.0; self.last_phase = None
+        self.log.delete("1.0", "end")
+
+    def tick(self):
+        if not self.w.winfo_exists(): return
+        n = 0
+        while not self.lines.empty() and n < 400:
+            n += 1; ln = self.lines.get()
+            if ln.startswith("@@SESSION"): self.session = Path(ln.split(None, 1)[1]); self.say(f"session folder: {self.session}"); continue
+            if ln.startswith("@@STAGE"):
+                parts = ln.split(None, 3); k, st = parts[1], parts[2]
+                self.set_stage(k, {"start": "run", "done": "done", "fail": "fail"}[st], "running…" if st == "start" else (parts[3] if len(parts) > 3 and st == "fail" else None))
+                continue
+            if ln.startswith("@@SUMMARY"): self.finish(Path(ln.split(None, 1)[1])); continue
+            if ln == "@@EXIT": self.done(); continue
+            m = _re.match(r"round (\d+): (\d+) s explored, contact ([\d.]+)%, (\d+) windows.*v_max REG \[([^\]]+)\]", ln)
+            if m: self.vmax.append((float(m.group(2)), [float(x) for x in m.group(5).replace(",", " ").split()]))
+            m = _re.match(r"held-out 0.6 s window error: N0 ([\d.]+) deg \| CL .* \| REG (.*)", ln)
+            if m: self.err["N0 (spec)"] = float(m.group(1)); self.err["learned"] = float(m.group(2).split()[-1].split(":")[-1])
+            m = _re.match(r"\+delay\s+held-out ([\d.]+) deg\s+delay ([\d.]+) ms", ln)
+            if m: self.err[f"learned + delay ({float(m.group(2)):.0f} ms)"] = float(m.group(1))
+            if not ln.startswith("  designed") or n % 5 == 0: self.say(ln)
+        self.read_live(); self.draw()
+        self.w.after(400, self.tick)
+
+    def read_live(self):
+        if not self.session or not (self.session / "live.jsonl").exists(): return
+        with open(self.session / "live.jsonl") as fh:
+            fh.seek(self.live_pos); chunk = fh.read(); self.live_pos = fh.tell()
+        for row in chunk.splitlines():
+            try: d = _json.loads(row)
+            except Exception: continue
+            if d["phase"] != getattr(self, "last_phase", None):
+                self.t_off = (self.buf["t"][-1] + 0.05) if self.buf["t"] else 0.0; self.last_phase = d["phase"]; self.t_base = d["t"]
+            self.buf["t"].append(self.t_off + d["t"] - self.t_base); self.buf["p"].append(d["p"]); self.buf["a"].append(d["a"]); self.buf["f"].append(max(abs(x) for x in d["f"]))
+        for k in self.buf:
+            if len(self.buf[k]) > 6000: self.buf[k] = self.buf[k][-4000:]
+
+    def draw(self):
+        b = self.buf
+        if len(b["t"]) > 1:
+            t = np.array(b["t"]); P = np.array(b["p"]); A = np.array(b["a"]); sel = t > t[-1] - 15
+            for i in range(6): self.lp[i].set_data(t[sel], P[sel, i]); self.la[i].set_data(t[sel], A[sel, i])
+            self.ax_p.set_xlim(t[-1] - 15, t[-1] + 0.2)
+            self.lf.set_data(t[sel], np.array(b["f"])[sel]); self.ax_f.set_xlim(t[-1] - 15, t[-1] + 0.2)
+            self.ax_f.set_ylim(0, max(args.abort_g * 1.15, float(np.max(np.array(b["f"])[sel])) * 1.1))
+            steps = len(t); fmax = float(np.max(b["f"]))
+            st = [f"phase      {self.last_phase}", f"steps      {steps}  ({steps * 0.05:.0f} s of motion)", f"max force  {fmax:.0f} g"]
+            if self.vmax: st.append(f"rounds     {len(self.vmax)} done, {self.vmax[-1][0]:.0f} s explored")
+            for k, v in self.err.items(): st.append(f"{k[:18]:18s} {v:.2f}°")
+            self.kpi.configure(text="\n".join(st))
+        if self.vmax:
+            self.ax_v.cla(); self.ax_v.set_title("Speed limits learned per round"); self.ax_v.set_xlabel("exploration data (s)"); self.ax_v.set_ylabel("°/s"); self.ax_v.grid(True)
+            xs = [x for x, _ in self.vmax]; V = np.array([v for _, v in self.vmax])
+            for i in range(6): self.ax_v.plot(xs, V[:, i], "o-", color=SERVO_COL[i], lw=2, ms=5)
+        if self.err:
+            self.ax_e.cla(); self.ax_e.set_title("Held-out 0.6 s prediction error"); self.ax_e.set_ylabel("°"); self.ax_e.grid(True, axis="y")
+            ks = list(self.err); vs = [self.err[k] for k in ks]; cols = ["#a78bfa", COLOR["full"], COLOR["cem"]][:len(ks)]
+            bars = self.ax_e.bar(range(len(ks)), vs, color=cols, width=0.6); self.ax_e.set_xticks(range(len(ks)), ks, fontsize=9)
+            self.ax_e.bar_label(bars, fmt="%.2f°", fontsize=9, color=INK)
+        self.cv.draw_idle()
+
+    def finish(self, path):
+        self.say(""); self.say(f"SUMMARY saved: {path}")
+        txt = path.with_suffix(".txt")
+        if txt.exists(): self.say(txt.read_text())
+        try:
+            s = _json.load(open(path)); rep = s.get("outputs", {}).get("report_jpg")
+            if rep and Path(rep).exists():
+                ctk.CTkButton(self.w, text="Open model report (JPEG)", font=F(13, "bold"), height=36, corner_radius=12,
+                              command=lambda: _sp.Popen(["xdg-open", rep])).pack(pady=(0, 10))
+        except Exception: pass
+
+    def done(self):
+        self.proc = None; self.start_b.configure(state="normal"); self.stop_b.configure(state="disabled")
+        jobs.put("reacquire"); self.say("session finished — hand given back to the gesture GUI (DISARMED)")
+
+
+_se = [None]
+
+
+def open_self_explore():
+    with lock: busy = S["busy"]
+    if busy: say("busy — wait for the gesture to finish or press STOP, then open self-exploration"); return
+    if _se[0] is not None and _se[0].w.winfo_exists(): _se[0].w.lift(); return
+    _se[0] = SelfExploreWindow()
+
+
 def on_close():
     stop_flag.set(); jobs.put("quit"); root.after(900, root.destroy)
 
@@ -413,4 +639,6 @@ root.protocol("WM_DELETE_WINDOW", on_close); root.bind("<Escape>", lambda e: sto
 if args.demo:
     root.after(1500, lambda: jobs.put("arm"))
     for g in args.demo.split(","): root.after(3000, lambda g=g: jobs.put(("goto", g, "all")))
+if args.auto_explore and args.sim:
+    root.after(2500, open_self_explore); root.after(4500, lambda: _se[0] and (_se[0].cal.set(False), _se[0].start()))
 refresh(); root.mainloop()
