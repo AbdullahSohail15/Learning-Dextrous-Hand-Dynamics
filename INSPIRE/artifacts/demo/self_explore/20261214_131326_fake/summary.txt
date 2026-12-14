@@ -1,0 +1,29 @@
+Self-exploration session  2026-12-14 13:13:26 -> 2026-12-14 13:13:50
+hand: simulated RS485 hand (--fake)   mode: demo   sigma: 300
+
+SELF-EXPLORATION (R1)
+  status complete, 9 s explored, 0 contacts, thumb margin 8.0 mm
+  round 0: 9 s, 168 windows, contact 0.0%, v_max [37.5, 17.2, 42.1, 42.1, 42.1, 42.1] deg/s
+
+LEARNED MODEL (stored, /Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/exp05/r1_explore/20261128_155252)   command delay 87.4 ms   held-out error 0.69 deg
+  servo         K N.m/rad  D N.m.s/rad   m kg.m2  v_max deg/s  u_max N.m  g1 mN.m  g2 mN.m
+  thumb yaw         0.628       0.0255   0.00021         47.5      0.900   -10.50    -8.79
+  thumb pitch       4.788       0.1337   0.00037         15.6      0.900     0.47    -1.78
+  index             4.164       0.1798   0.00192         40.9      0.105    -0.34    -8.31
+  middle            4.478       0.1584   0.00155         42.1      0.106    -2.69   -10.06
+  ring              2.495       0.1293   0.00182         42.1      0.116     7.70    -8.69
+  little            4.003       0.1628   0.00190         41.2      0.101     2.90    -7.96
+
+OUTPUTS
+  run: /Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_131326_fake/r1/20261214_131326
+  report_jpg: /Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_131326_fake/r1/20261214_131326/report/model_report.jpg
+  curves_jpg: /Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_131326_fake/r1/20261214_131326/report/model_curves.jpg
+  parameters_jpg: /Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_131326_fake/r1/20261214_131326/report/model_parameters.jpg
+  equations_jpg: /Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_131326_fake/r1/20261214_131326/report/model_equations.jpg
+  model_run: /Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/exp05/r1_explore/20261128_155252
+  model_report_jpg: /Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/exp05/r1_explore/20261128_155252/report/model_report.jpg
+  model_curves_jpg: /Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/exp05/r1_explore/20261128_155252/report/model_curves.jpg
+  model_parameters_jpg: /Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/exp05/r1_explore/20261128_155252/report/model_parameters.jpg
+  model_equations_jpg: /Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/exp05/r1_explore/20261128_155252/report/model_equations.jpg
+  stage exploration: /Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_131326_fake/r1/20261214_131326
+  stage model: /Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/exp05/r1_explore/20261128_155252

@@ -468,7 +468,7 @@ class SelfExploreWindow:
         ctk.CTkSegmentedButton(opts, values=["demo", "quick", "full"], variable=self.mode, font=F(12)).pack(side="left", padx=6)
         self.cal = tk.BooleanVar(value=False)
         ctk.CTkCheckBox(opts, text="calibrate first (R0)", variable=self.cal, font=F(12), text_color=INK).pack(side="left", padx=6)
-        ctk.CTkLabel(w, text="demo ≈ 40 s (30 s exploration, then the stored learned model is shown) · quick ≈ 6 min (60 s exploration, 30 s test, new delay fit) · full ≈ 12 min (180 s, 60 s, all model variants) · "
+        ctk.CTkLabel(w, text="demo ≈ 15 s (one 12 s burst of self-exploration, then the learned parameters page) · quick ≈ 6 min (60 s exploration, 30 s test, new delay fit) · full ≈ 12 min (180 s, 60 s, all model variants) · "
                      "calibration adds ≈ 3 min and is saved in the session folder (the shared servo map is not changed)",
                      font=F(11), text_color=MUTED).pack(anchor="w", padx=20)
         body = ctk.CTkFrame(w, fg_color=BG); body.pack(fill="both", expand=True, padx=18, pady=10)
@@ -514,6 +514,7 @@ class SelfExploreWindow:
         self.model_where = ctk.CTkLabel(mt, text="", font=ctk.CTkFont(family="Ubuntu Mono", size=10), text_color=MUTED, anchor="w", justify="left")
         self.model_where.pack(fill="x", padx=10)
         self.mscroll = ctk.CTkScrollableFrame(mt, fg_color=CARD); self.mscroll.pack(fill="both", expand=True, padx=4, pady=4)
+        self.img_par = ctk.CTkLabel(self.mscroll, text=""); self.img_par.pack(pady=4)
         ef = Figure(figsize=(10.2, 3.3), dpi=int(100 * UI), facecolor=CARD); ax = ef.add_axes([0, 0, 1, 1]); ax.axis("off")
         eqs = [r"$\mathbf{Servo\ model}$  (each of the 6 servos, 6 substeps of $h=8.3$ ms per 50 ms command, Eqs. of Sec. IV-C):",
                r"$\tilde v=\dfrac{m\,v+h\,[K(u_d-q)-g(q)]}{m+hD+h^2K},\quad g(q)=g_1\cos q+g_2\sin q$   (implicit spring-damper toward the command)",
@@ -523,7 +524,6 @@ class SelfExploreWindow:
         for i, e in enumerate(eqs): ax.text(0.01, 0.95 - i * 0.185, e, fontsize=12 if i else 13, color=INK, va="top")
         cv = FigureCanvasTkAgg(ef, master=self.mscroll); cv.get_tk_widget().configure(bg=CARD, highlightthickness=0); cv.get_tk_widget().pack(fill="x", pady=(0, 6)); cv.draw()
         self.img_eq = ctk.CTkLabel(self.mscroll, text=""); self.img_eq.pack(pady=4)
-        self.img_par = ctk.CTkLabel(self.mscroll, text=""); self.img_par.pack(pady=4)
         self.img_cur = ctk.CTkLabel(self.mscroll, text=""); self.img_cur.pack(pady=4)
 
     def show_model(self, run, stored):
@@ -533,7 +533,7 @@ class SelfExploreWindow:
         self.model_title.configure(text=("Stored learned model (used by the controllers)" if stored else "Model learned in this session") + f" — run {run.name}")
         self.model_where.configure(text=f"stored in  {rep_d}/model_equations.jpg · model_parameters.jpg · model_curves.jpg · model_report.jpg\n"
                                         f"parameters {run}/ext_fit/fits_ext.pt (+delay) and fits.pt · equations: INSPIRE/inspire_dynamics/servo_model(_ext).py, report Sec. IV-C")
-        W = int(1000 * UI)
+        W = 980                                                   # CTkImage sizes are scaled by the widget scaling already
         for lbl, f in ((self.img_eq, "model_equations.jpg"), (self.img_par, "model_parameters.jpg"), (self.img_cur, "model_curves.jpg")):
             if not (rep_d / f).exists(): lbl.configure(image=None, text=f"({f} not generated for this run)"); continue
             im = Image.open(rep_d / f); im = im.resize((W, int(im.height * W / im.width)))
@@ -543,7 +543,8 @@ class SelfExploreWindow:
     def start(self):
         if self.proc is not None: return
         hand = "the SIMULATED RS485 hand" if args.sim else "the REAL hand"
-        if not args.sim and not messagebox.askyesno("Self-exploration", "The real hand will move on its own for several minutes.\n\n"
+        if not args.sim and not messagebox.askyesno("Self-exploration", ("The real hand will move on its own for about 12 s." if self.mode.get() == "demo" else
+                                                    "The real hand will move on its own for several minutes.") + "\n\n"
                                                     "Is an operator at the E-stop, with nothing in or near the hand?", parent=self.w):
             return
         with lock: busy = S["busy"]

@@ -67,7 +67,7 @@ In the GUI: **ARM** → pick a controller → click a gesture. **STOP** (or Esc)
 **SELF-EXPLORATION button** (purple, in the header). It opens a second window that runs a whole session on the hand the GUI is
 connected to (the GUI hands the serial port over and takes it back, DISARMED, at the end): optional R0 calibration (range, speed, loop
 timing; saved in the session folder, the shared servo map is not changed) → R1 closed-loop exploration → held-out test → delay-model
-fit → report JPEGs. `demo` (default) ≈ 40 s: 30 s of exploration, no new fit, then the **stored** learned model (the one the
+fit → report JPEGs. `demo` (default) ≈ 15 s: one 12 s burst of exploration, no new fit, then the **stored** learned model (the one the
 controllers use) is shown. `quick` ≈ 6 min and `full` ≈ 12 min fit a new model. Calibration ≈ 3 min more. The **Learned model** tab
 shows the model equations, the full parameter table and the held-out curves, and says where they are stored:
 `INSPIRE/artifacts/exp05/r1_explore/<run>/report/model_{equations,parameters,curves,report}.jpg` (equations = the learned model in closed form: M, D, K matrices, exact 20 Hz state-space update, saturations, linkage matrix C, joint rotation matrices, fingertip position; `INSPIRE/scripts/demo/model_equations.py`), the parameters in `<run>/ext_fit/fits_ext.pt`

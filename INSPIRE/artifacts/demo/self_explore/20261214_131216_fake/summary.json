@@ -1,0 +1,9 @@
+{
+ "session": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_131216_fake",
+ "mode": "demo",
+ "hand": "simulated RS485 hand (--fake)",
+ "sigma": 300,
+ "started": "2026-12-14 13:12:16",
+ "stages": {},
+ "finished": "2026-12-14 13:12:31"
+}

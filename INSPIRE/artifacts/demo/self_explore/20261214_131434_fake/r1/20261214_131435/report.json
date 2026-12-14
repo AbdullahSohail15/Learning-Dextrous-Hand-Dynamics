@@ -1,0 +1,161 @@
+{
+ "args": {
+  "at_bench": true,
+  "port": "/dev/pts/2",
+  "fake": true,
+  "fake_contact_raw": null,
+  "servo_map": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/assets/inspire_hand/servo_map_real.json",
+  "sigma": 300,
+  "force_set": 500,
+  "rounds": "3",
+  "test_chunks": 1,
+  "iters": 400,
+  "prior_weight": 0.001,
+  "contact_g": 200.0,
+  "abort_g": 350.0,
+  "max_contacts": 3,
+  "margin_step_mm": 3.0,
+  "margin_mm": 2.0,
+  "thumb_margin_mm": 8.0,
+  "seed": 0,
+  "output": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_131434_fake/r1",
+  "live_log": "/Users/abdullah/Documents/MBZUAI/PhD/ROBOTICS/Learning-Dextrous-Hand-Dynamics/INSPIRE/artifacts/demo/self_explore/20261214_131434_fake/live.jsonl",
+  "no_fit": true
+ },
+ "status": "complete",
+ "design": [
+  {
+   "t0": 0,
+   "chunks": 3,
+   "seconds": 9.219937324523926,
+   "rejected": 95,
+   "candidates": 144,
+   "holds": 0,
+   "thumb_margin_mm": 8.0
+  }
+ ],
+ "rounds": [
+  {
+   "round": 0,
+   "explored_s": 9.0,
+   "fit_s": 0.05242347717285156,
+   "contact_frac": 0.0,
+   "windows": 168,
+   "vmax_REG_deg_s": [
+    37.5,
+    17.200000762939453,
+    42.099998474121094,
+    42.099998474121094,
+    42.099998474121094,
+    42.099998474121094
+   ]
+  }
+ ],
+ "timing": {
+  "steps": 240,
+  "period_ms_median": 49.996411999018164,
+  "period_ms_p95": 54.25856840029155,
+  "period_ms_max": 235.44230299921765,
+  "io_ms_median": 0.9746464993440895,
+  "io_ms_p95": 1.8404833503154758
+ },
+ "contacts": [],
+ "final_thumb_margin_mm": 8.0,
+ "test_windows": 47,
+ "N0_err_deg": 0.05573895201086998,
+ "CL": [
+  {
+   "seconds": 9.0,
+   "err_deg": 0.05573895201086998,
+   "per_servo_final_deg": [
+    0.03373430296778679,
+    0.014939330518245697,
+    0.03596777468919754,
+    0.022570358589291573,
+    0.024858472868800163,
+    0.0842093974351883
+   ]
+  }
+ ],
+ "REG": [
+  {
+   "seconds": 9.0,
+   "err_deg": 0.05573895201086998,
+   "per_servo_final_deg": [
+    0.03373430296778679,
+    0.014939330518245697,
+    0.03596777468919754,
+    0.022570358589291573,
+    0.024858472868800163,
+    0.0842093974351883
+   ]
+  }
+ ],
+ "REG_final_params": {
+  "K": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "D": [
+   0.07000000029802322,
+   0.07000000029802322,
+   0.07000000029802322,
+   0.07000000029802322,
+   0.07000000029802322,
+   0.07000000029802322
+  ],
+  "m": [
+   0.00014000000373926014,
+   0.0002899999963119626,
+   0.00016999999934341758,
+   0.00016999999934341758,
+   0.00016999999934341758,
+   0.00015999999595806003
+  ],
+  "vmax": [
+   0.6539999842643738,
+   0.30000001192092896,
+   0.7350000143051147,
+   0.7350000143051147,
+   0.7350000143051147,
+   0.7350000143051147
+  ],
+  "umax": [
+   0.8999999761581421,
+   0.8999999761581421,
+   0.699999988079071,
+   0.699999988079071,
+   0.699999988079071,
+   0.699999988079071
+  ],
+  "g1": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "g2": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "REG_final_vmax_deg_s": [
+  37.470001220703125,
+  17.190000534057617,
+  42.11000061035156,
+  42.11000061035156,
+  42.11000061035156,
+  42.11000061035156
+ ],
+ "contact_frac_total": 0.0
+}

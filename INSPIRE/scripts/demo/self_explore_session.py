@@ -22,7 +22,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 REAL = ROOT / "scripts/real"
-MODES = {"demo": dict(rounds="5,5", r1_test=1, test=0, variants="", no_fit=True),         # 30 s of exploration, stored model shown
+MODES = {"demo": dict(rounds="3", r1_test=1, test=0, variants="", no_fit=True),            # one 12 s burst of exploration, stored model shown
          "quick": dict(rounds="5,5,10", r1_test=4, test=10, variants="+delay"),
          "full": dict(rounds="5,5,10,20,20", r1_test=20, test=20, variants="base,+delay,all")}
 SERVOS = ["thumb yaw", "thumb pitch", "index", "middle", "ring", "little"]

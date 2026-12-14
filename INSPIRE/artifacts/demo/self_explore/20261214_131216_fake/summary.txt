@@ -1,0 +1,4 @@
+Self-exploration session  2026-12-14 13:12:16 -> 2026-12-14 13:12:31
+hand: simulated RS485 hand (--fake)   mode: demo   sigma: 300
+
+OUTPUTS
