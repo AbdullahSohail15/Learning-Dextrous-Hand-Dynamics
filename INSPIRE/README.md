@@ -34,6 +34,13 @@ inspire_dynamics/
   control_ext.py            exp 05: CEM-MPC on the delay model
   gestures_real.py          exp 05: real-hand gesture set (8 mm thumb margin) + collision-checked staged paths
   grasp_model.py            exp 05: adaptive grasp (probe → wrap / power / tripod / pinch), model + force + tactile stops
+  stacks.py                 exp 06: Stack 1 (staged waypoints + CEM-MPC) and Stack 2 (RRT-Connect + iLQR-MPC/TVLQR + CBF) on the
+                            delay model, direct baseline, local RRT-Connect in servo space
+  sim_hand.py               exp 06: simulated hand with the RealHand interface, stepped by the learned +delay model
+  gesture_runner.py         exp 06: run one gesture with one controller and measure it (GUI + headless bench)
+sim_mujoco/
+  inspire_mjcf.py           exp 06: MuJoCo scene from the URDF (palm up, linkage equalities, 4 cm cube)
+  inspire_cube.py           exp 06: cube rotation, CEM-MPC with MuJoCo rollouts + the learned servo model in the loop (Mac)
 scripts/
   setup/                    prepare_inspire_urdf, self_collision_pairs, gate0_smoke, demo_gesture_sequence
   identify/                 gate02, exp02_explore (self-exploration + fits), fit_regularised (exp 04b)
@@ -42,13 +49,16 @@ scripts/
   render/                   render_traces (replay to MP4/GIF), exp03_clips, exp04_clips, render_gesture_gallery
   real/                     exp 05 on the real hand: r00_range_timing, r02_explore_real (+ r02b test, r02c delay ablation),
                             r03_gestures_real, gesture_gui, r04_grasp_gui, test_grasp_model_fake, render_gesture_thumbs, exports
+  demo/                     exp 06: make_model_report (JPEG curves + parameter table), gesture_bench_gui (two stacks, live plots,
+                            comparison table; --sim), gesture_bench_headless, make_rviz_urdf (coloured RViz hands)
 artifacts/
   exp01/self_collision_pairs.json
   exp02/explore/            fits.pt (identified models, used by everything downstream), explore.npz, report.json; gate/gate.json
   exp03/{bench,crossing}/results.json, exp04/cube_main/results.json, exp04b/{fit,cube_reg}/
   exp0*/clips/*.npz         short joint traces for rendering without Isaac
   exp05/                    real hand: r00/ range + timing, r1_explore/ (data, fits.pt, held-out test, ext_fit/ with the delay model),
-                            r2_gestures/, r3_grasp/ (grasp logs), model_params_full.json
+                            r2_gestures/, r3_grasp/ (grasp logs), model_params_full.json; r1_explore/<run>/report/ = model JPEGs
+  exp06_mujoco_cube/        MuJoCo cube benchmark;  demo/gesture_bench/  two-stack gesture runs (headless JSON, GUI CSV)
 experiments/, result_summaries/   plan and results of every experiment
 ```
 

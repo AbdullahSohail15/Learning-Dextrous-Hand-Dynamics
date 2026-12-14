@@ -1,0 +1,152 @@
+{
+ "args": {
+  "sim": true,
+  "at_bench": false,
+  "port": "/dev/ttyUSB0",
+  "run": "INSPIRE/artifacts/exp05/r1_explore/20261128_155252",
+  "gestures": "fist,call,pinch_index,thumbs_up,four",
+  "controllers": "wrong",
+  "sigma": 300,
+  "abort_g": 350.0,
+  "output": "INSPIRE/artifacts/demo/gesture_bench"
+ },
+ "runs": [
+  {
+   "controller": "wrong",
+   "gesture": "fist",
+   "start": [
+    3.7,
+    0.4,
+    0.8,
+    0.7,
+    0.6,
+    0.9
+   ],
+   "success": false,
+   "contact": false,
+   "stopped": false,
+   "waypoints": 1,
+   "final_rmse_deg": 10.77809219147177,
+   "time_to_2deg_s": null,
+   "duration_s": 6.590808544000083,
+   "peak_force_g": 18.86137578061367,
+   "path_deg": 400.03346596718995,
+   "min_thumb_clear_mm": 14.508534222841263,
+   "plan_ms_median": 13.660816999845338,
+   "plan_ms_max": 39.76195399991411,
+   "steps": 102
+  },
+  {
+   "controller": "wrong",
+   "gesture": "call",
+   "start": [
+    3.6,
+    0.4,
+    0.8,
+    0.8,
+    0.5,
+    0.8
+   ],
+   "success": true,
+   "contact": false,
+   "stopped": false,
+   "waypoints": 1,
+   "final_rmse_deg": 0.47324922833249705,
+   "time_to_2deg_s": 2.145270535999771,
+   "duration_s": 3.601956626000174,
+   "peak_force_g": 13.291382995573592,
+   "path_deg": 143.8147768672337,
+   "min_thumb_clear_mm": 16.491010785102844,
+   "plan_ms_median": 11.604296999848884,
+   "plan_ms_max": 21.626998000101594,
+   "steps": 43
+  },
+  {
+   "controller": "wrong",
+   "gesture": "pinch_index",
+   "start": [
+    3.6,
+    0.3,
+    0.7,
+    0.8,
+    0.6,
+    1.0
+   ],
+   "success": false,
+   "contact": false,
+   "stopped": false,
+   "waypoints": 1,
+   "final_rmse_deg": 11.983746725239971,
+   "time_to_2deg_s": null,
+   "duration_s": 6.622438995999801,
+   "peak_force_g": 14.173228575428372,
+   "path_deg": 78.78923677621871,
+   "min_thumb_clear_mm": 41.22868925333023,
+   "plan_ms_median": 11.851925000200936,
+   "plan_ms_max": 20.58432300009372,
+   "steps": 102
+  },
+  {
+   "controller": "wrong",
+   "gesture": "thumbs_up",
+   "start": [
+    3.5,
+    0.4,
+    0.8,
+    0.8,
+    0.7,
+    0.8
+   ],
+   "success": true,
+   "contact": false,
+   "stopped": false,
+   "waypoints": 1,
+   "final_rmse_deg": 0.7845685727648626,
+   "time_to_2deg_s": 2.469418444999974,
+   "duration_s": 5.231749279000269,
+   "peak_force_g": 15.725171276692066,
+   "path_deg": 261.0672562367541,
+   "min_thumb_clear_mm": 17.04496704041958,
+   "plan_ms_median": 12.830167499942036,
+   "plan_ms_max": 25.243991000024835,
+   "steps": 70
+  },
+  {
+   "controller": "wrong",
+   "gesture": "four",
+   "start": [
+    3.5,
+    0.2,
+    0.8,
+    1.2,
+    0.6,
+    0.8
+   ],
+   "success": true,
+   "contact": false,
+   "stopped": false,
+   "waypoints": 1,
+   "final_rmse_deg": 0.10761002719090083,
+   "time_to_2deg_s": 2.2019152430002578,
+   "duration_s": 3.6156972280000446,
+   "peak_force_g": 16.360963146021707,
+   "path_deg": 87.74646763570168,
+   "min_thumb_clear_mm": 11.203596368432045,
+   "plan_ms_median": 11.678332999963459,
+   "plan_ms_max": 24.33276300007492,
+   "steps": 44
+  }
+ ],
+ "summary": {
+  "wrong": {
+   "n": 5,
+   "success": 0.6,
+   "rmse": 4.825453349,
+   "t2": 2.2019152430002578,
+   "path": 194.29024069661963,
+   "clear": 11.203596368432045,
+   "plan": 11.851925000200936,
+   "plan_max": 39.76195399991411
+  }
+ }
+}

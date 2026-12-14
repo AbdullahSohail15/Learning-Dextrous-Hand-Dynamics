@@ -1,0 +1,50 @@
+Panels: []
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 0.05
+      Plane Cell Count: 14
+      Color: 51; 65; 85
+      Alpha: 0.6
+      Line Style:
+        Line Width: 0.001
+        Value: Lines
+      Reference Frame: world
+      Offset: {X: 0.0, Y: 0.1, Z: -0.005}
+    - Class: rviz_default_plugins/RobotModel
+      Name: Hand (measured)
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+      Alpha: 1
+    - Class: rviz_default_plugins/RobotModel
+      Name: Target gesture
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /target/robot_description
+      TF Prefix: target
+      Alpha: 0.45
+  Global Options:
+    Fixed Frame: world
+    Background Color: 11; 17; 32
+    Frame Rate: 30
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 0.52
+      Focal Point: {X: 0.0, Y: 0.1, Z: 0.09}
+      Pitch: 0.32
+      Yaw: 0.95
+      Near Clip Distance: 0.01
+Window Geometry:
+  Displays:
+    collapsed: true
+  Hide Left Dock: true
+  Hide Right Dock: true
+  Height: 1000
+  Width: 1100
