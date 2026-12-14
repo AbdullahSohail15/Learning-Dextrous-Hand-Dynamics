@@ -212,6 +212,28 @@ def card(parent, title=None, **grid):
     return f
 
 
+def stop_all():
+    """STOP: halt the running motion AND drop every queued gesture, so one press is enough."""
+    stop_flag.set()
+    dropped = 0
+    while True:
+        try:
+            j = jobs.get_nowait()
+        except queue.Empty:
+            break
+        if isinstance(j, tuple) and j[0] == "goto": dropped += 1
+        else: jobs.put(j); break                       # keep arm/disarm/quit
+    say("STOPPED — holding here" + (f" ({dropped} queued click{'s' if dropped > 1 else ''} dropped)" if dropped else ""))
+
+
+def click_gesture(g):
+    """One click = one run. Clicks while the hand is moving are ignored (they used to queue up and replay)."""
+    with lock: busy = S["busy"]
+    if busy or any(isinstance(j, tuple) for j in list(jobs.queue)):
+        say("busy — wait for the current gesture to finish, or press STOP"); return
+    jobs.put(("goto", g, ctl_var.get()))
+
+
 # ---- header
 hdr = ctk.CTkFrame(root, fg_color=BG, corner_radius=0); hdr.pack(fill="x", padx=18, pady=(14, 6))
 ttl = ctk.CTkFrame(hdr, fg_color="transparent"); ttl.pack(side="left")
@@ -222,7 +244,7 @@ ctk.CTkLabel(hdr, text=f"  ●  {MODE}  ", font=F(12, "bold"), text_color="white
 btns = ctk.CTkFrame(hdr, fg_color="transparent"); btns.pack(side="right")
 for txt, col, hov, j in (("ARM", "#16a34a", "#15803d", "arm"), ("STOP", "#ea580c", "#c2410c", "stop"), ("DISARM", "#334155", "#1e293b", "disarm")):
     ctk.CTkButton(btns, text=txt, width=92, height=42, corner_radius=12, font=F(15, "bold"), fg_color=col, hover_color=hov,
-                  command=(lambda: stop_flag.set()) if j == "stop" else (lambda j=j: jobs.put(j))).pack(side="left", padx=5)
+                  command=stop_all if j == "stop" else (lambda j=j: jobs.put(j))).pack(side="left", padx=5)
 stat = ctk.CTkFrame(root, fg_color=CARD, corner_radius=12, border_width=1, border_color=LINE); stat.pack(fill="x", padx=18, pady=(4, 10))
 dot = ctk.CTkLabel(stat, text="●", font=F(20), text_color=MUTED); dot.pack(side="left", padx=(14, 6), pady=6)
 status = ctk.CTkLabel(stat, text="", font=F(15, "bold"), text_color=INK, anchor="w"); status.pack(side="left", fill="x", expand=True)
@@ -234,8 +256,8 @@ left = ctk.CTkFrame(body, fg_color=BG, width=470); left.grid(row=0, column=0, st
 
 # ---- controller choice
 cf = card(left, "Controller for the next click"); cf.pack(fill="x")
-ctl_var = tk.StringVar(value="all")
-OPTS = [("all", "Compare all three", "paired: each starts from the open hand", INK),
+ctl_var = tk.StringVar(value="cem")
+OPTS = [("all", "Compare all three (runs 3 times)", "Stack 1, Stack 2, direct, each from the open hand", INK),
         ("cem", "Stack 1 · CEM-MPC", "learned model + delay · sampling MPC", COLOR["cem"]),
         ("full", "Stack 2 · RRT + iLQR + CBF", "global planner · iLQR-MPC · safety filter", COLOR["full"]),
         ("direct", "Direct (baseline)", "waypoints straight to the servos, no model", COLOR["direct"])]
@@ -254,7 +276,7 @@ for v, t1, t2, c in OPTS:
                       fg_color=CARD, hover_color=CARD2, border_width=2, border_color=LINE, command=lambda v=v: pick(v))
     b.pack(fill="x", padx=12, pady=3); opt_btn[v] = b
 ctk.CTkFrame(cf, height=8, fg_color="transparent").pack()
-pick("all")
+pick("cem")
 
 # ---- gestures
 gc = card(left, "Gestures — click to run"); gc.pack(fill="x", pady=(12, 0))
@@ -263,7 +285,7 @@ buttons = {}
 for i, g in enumerate(G.names):
     b = ctk.CTkButton(gg, image=thumb_s[g], text=g.replace("_", " ") + (" *" if g in G.scaled else ""), compound="top", width=104, height=112,
                       corner_radius=14, font=F(12), text_color=INK, fg_color=CARD2, hover_color="#334155", border_width=2, border_color=CARD2,
-                      command=lambda g=g: jobs.put(("goto", g, ctl_var.get())))
+                      command=lambda g=g: click_gesture(g))
     b.grid(row=i // 4, column=i % 4, padx=4, pady=4); buttons[g] = b
 ctk.CTkLabel(gc, text="* thumb pulled back for the real hand (8 mm safety margin)", font=F(11), text_color=MUTED).pack(anchor="w", padx=16, pady=(0, 10))
 
@@ -387,7 +409,7 @@ def on_close():
     stop_flag.set(); jobs.put("quit"); root.after(900, root.destroy)
 
 
-root.protocol("WM_DELETE_WINDOW", on_close); root.bind("<Escape>", lambda e: stop_flag.set())
+root.protocol("WM_DELETE_WINDOW", on_close); root.bind("<Escape>", lambda e: stop_all())
 if args.demo:
     root.after(1500, lambda: jobs.put("arm"))
     for g in args.demo.split(","): root.after(3000, lambda g=g: jobs.put(("goto", g, "all")))
