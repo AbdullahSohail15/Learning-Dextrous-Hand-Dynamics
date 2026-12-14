@@ -6,6 +6,7 @@
 #   ./run_guis.sh teleop             live teleoperation from the asMagic iPhone app on the REAL hand + RViz
 #   ./run_guis.sh teleop --ip <IP>   phone IP if it is not 10.127.125.253 (asMagic: Stream > Send settings > IP address)
 #   ./run_guis.sh teleop --sim       teleoperation on the simulated hand
+#   ./run_guis.sh model              Model Lab: tweak the learned model with sliders and see how wrong it gets (simulation only)
 #   ./run_guis.sh stop               close every GUI and RViz in the VM (the hand holds its pose)
 #
 # The windows open on the Ubuntu VM screen (the Lima window "ros2"). Both start DISARMED: press ARM in the window.
@@ -19,12 +20,16 @@ warn() { printf '  \033[33m!\033[0m %s\n' "$*"; }
 die()  { printf '  \033[31m✘\033[0m %s\n' "$*"; exit 1; }
 
 what="${1:-}"; shift || true
-[[ "$what" =~ ^(gesture|teleop|stop)$ ]] || { sed -n '2,12p' "$0"; exit 1; }
+[[ "$what" =~ ^(gesture|teleop|model|stop)$ ]] || { sed -n '2,13p' "$0"; exit 1; }
 sim=0; for a in "$@"; do [ "$a" = "--sim" ] && sim=1; done
 
 echo "Checking the setup ..."
 limactl list ros2 2>/dev/null | grep -q Running && ok "Ubuntu VM running" || { warn "starting the Ubuntu VM (about 30 s) ..."; limactl start ros2 >/dev/null; ok "Ubuntu VM running"; }
 if [ "$what" = "stop" ]; then limactl shell ros2 -- bash "$PWD/REAL_WORLD/host_setup/vm_stop_all.sh"; exit 0; fi
+if [ "$what" = "model" ]; then
+  echo; echo "Opening the MODEL LAB on the VM screen (no hardware needed): move the sliders or press a preset; 'Run CEM-MPC' shows the effect on control."
+  exec limactl shell ros2 -- bash -lc "$PWD/REAL_WORLD/host_setup/start_model_lab.sh"
+fi
 
 if [ $sim -eq 0 ]; then
   ls /dev/cu.usbserial-* >/dev/null 2>&1 && ok "USB-RS485 adapter: $(ls /dev/cu.usbserial-* | head -1)" \

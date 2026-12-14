@@ -92,6 +92,19 @@ Simulated benchmark (11 gestures from the open hand, `artifacts/demo/gesture_ben
 Real hand (exp 05 R2, 11 tasks): CEM on the delay model 11/11, 0.52°, plan 31 ms; at the speed setting σ = 300 the motion is speed-limited, so
 the stacks differ in accuracy, path and safety margin rather than speed.
 
+## Model Lab: tweak the learned model and watch it go wrong
+
+```bash
+./run_guis.sh model               # or: REAL_WORLD/host_setup/start_model_lab.sh in the VM
+```
+
+Sliders scale the learned servo model of one servo or all six (stiffness, damping, inertia, speed limit, torque cap) and set the
+command delay and a position offset; presets (learned, no delay, too fast/slow, too soft, heavy, offset +10°, weak torque, wrong
+everything). Three views update live: the real hand's held-out program with the learned and the tweaked predictions and their
+held-out errors (badge: OK / a bit off / WRONG), the step response of a servo, and CEM-MPC on a gesture planned with the tweaked model
+while the hand is the learned model (simulation only). Example: "wrong everything" gives 7.75° against 0.69° and misses the fist
+(3.7° vs 0.5°). Code: `INSPIRE/scripts/demo/model_lab_gui.py`.
+
 ## Teleoperation from the asMagic iPhone app
 
 ```bash
