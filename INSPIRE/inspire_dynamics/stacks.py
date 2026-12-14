@@ -178,5 +178,32 @@ class FullStack(Controller):
         return uf
 
 
+class LabCEM(CEMStack):
+    """Stack 1's CEM-MPC on the model saved by the Model Lab (reloaded at every start). Because a deliberately wrong model makes the
+    planner command poses it otherwise would not, every command is guarded before it is sent: the thumb is pulled back to the 8 mm
+    thumb-finger margin (gestures_real.real_safe), and if the straight move from the measured pose would still enter the margin the hand
+    holds instead."""
+    name, label = "lab", "CEM-MPC on the Model Lab model"
+
+    def start(self, p, goal):
+        from . import model_tweak as mt
+        d = mt.load(); m = self.model
+        state = d["state"] if d else mt.default_state(float(m.delay[0]) * 1000)
+        th, dl = mt.tweak(m.th, state)
+        self.lab_model = CX.ModelStepExt(th, dl, m.lo, m.hi, mt.switches(m.sw))
+        self.ctl = CX.CEM(self.lab_model, self.lod, self.hid, seed=0); self.queue = None
+        self.extra.update(lab_model=mt.describe(state, float(m.delay[0]) * 1000), lab_saved=(d or {}).get("saved"), guard_holds=0, guard_thumb=0)
+        return self.G.path(p, goal)
+
+    def command(self, k, x, prev, ref):
+        u = super().command(k, x, prev, ref)
+        a = (u[0] * D2R).numpy().astype(float); p_now = (x[0, :6] * D2R).numpy().astype(float)
+        a_safe, sc = self.G.real_safe(a)
+        if sc is not None and sc < 1.0: self.extra["guard_thumb"] += 1
+        if self.G.line_pen(p_now, a_safe) > max(5e-4, self.G.pen(p_now) + 1e-4):
+            self.extra["guard_holds"] += 1; a_safe = p_now
+        return torch.tensor(a_safe / D2R, dtype=torch.float32)[None]
+
+
 def make_controllers(G, model, lo, hi, kin):
-    return {c.name: c(G, model, lo, hi, kin) for c in (CEMStack, FullStack, Direct)}
+    return {c.name: c(G, model, lo, hi, kin) for c in (CEMStack, FullStack, LabCEM, Direct)}

@@ -14,5 +14,5 @@ ros2 run tf2_ros static_transform_publisher --x 0 --y 0 --z 0 --frame-id world -
 ros2 run tf2_ros static_transform_publisher --x 0 --y 0.2 --z 0 --frame-id world --child-frame-id target/base >/dev/null 2>&1 &
 rviz2 -d "$HERE/gesture_bench.rviz" >/tmp/rviz_teleop.log 2>&1 &
 sleep 2
-place "asMagic teleoperation" 0 40 1500 980; place "gesture_bench.rviz" 1520 40 1100 980
+place "asMagic teleoperation" 0 40 2250 1470; place "gesture_bench.rviz" 2270 40 1500 1470
 "$PY" -W ignore "$INSPIRE/scripts/demo/teleop_asmagic.py" "$@"

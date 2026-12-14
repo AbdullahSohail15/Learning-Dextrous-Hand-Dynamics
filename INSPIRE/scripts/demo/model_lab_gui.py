@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT))
 from inspire_dynamics.torch_kin import InspireKin
 from inspire_dynamics import servo_model as sm, servo_model_ext as se, control_ext as CX, control as C
 from inspire_dynamics.gestures_real import RealGestures
+from inspire_dynamics import model_tweak as mt
 import customtkinter as ctk
 import matplotlib
 matplotlib.use("TkAgg")
@@ -37,7 +38,7 @@ D2R = math.pi / 180
 # ------------------------------------------------------------------------------------------------ model and data
 FX = torch.load(run / "ext_fit/fits_ext.pt", weights_only=False)["+delay"]
 TH0, DL0 = FX["theta"].clone(), FX["delay"].clone()
-SW = dict(FX["switches"]); SW["use_bias"] = True                      # bias is 0 in the learned model, so this changes nothing by itself
+SW = mt.switches(FX["switches"])
 z = np.load(run / "explore.npz"); LO, HI = torch.tensor(z["lo"]), torch.tensor(z["hi"])
 zt = np.load(sorted(run.glob("test_*/test.npz"))[-1])
 kin = InspireKin("cpu")
@@ -57,18 +58,11 @@ SEG0, SEGT = 200, 120                                                   # 6 s of
 Pseg = torch.tensor(zt["P"][SEG0:SEG0 + SEGT + 1]); Aseg = torch.tensor(zt["A"][SEG0:SEG0 + SEGT]); Hseg = torch.tensor(zt["A"][SEG0 - se.KD:SEG0])
 V0seg = (Pseg[0] - torch.tensor(zt["P"][SEG0 - 1])) / 0.05
 G = RealGestures(kin, LO.numpy(), HI.numpy(), 0.008)
-PARAMS = [("K", "stiffness K", 0), ("D", "damping D", 1), ("m", "inertia m", 2), ("v", "speed limit v_max", 3), ("u", "torque cap u_max", 4)]
+PARAMS = mt.PARAMS
 
 
 def tweaked(state):
-    """state: dict(servo=-1 or index, mult={K,D,m,v,u}, delay_ms, offset_deg) -> (theta, delay)."""
-    th = TH0.clone(); idx = list(range(6)) if state["servo"] < 0 else [state["servo"]]
-    for key, _, col in PARAMS:
-        f = math.log(max(state["mult"][key], 1e-3))
-        th[0, idx, col] += f
-        if key == "v": th[0, idx, 8] += f                                # the opening speed follows the closing speed
-    th[0, idx, 7] = math.radians(state["offset_deg"]) * 100
-    return th, torch.tensor([state["delay_ms"] / 1000.0])
+    return mt.tweak(TH0, state)
 
 
 def held_out_error(th, dl):
@@ -117,6 +111,8 @@ if args.no_gui_test:
 # ------------------------------------------------------------------------------------------------ GUI
 BG, CARD, CARD2, INK, MUTED, LINE = "#0b1120", "#111827", "#1f2937", "#e5e7eb", "#9ca3af", "#273244"
 GOOD, WARN, BAD, LRN, TWK = "#22c55e", "#f59e0b", "#ef4444", "#fb923c", "#c084fc"
+UI = float(__import__("os").environ.get("RH56_UI_SCALE", "1.5"))     # the VM screen is 3840x2400: draw everything 1.5x larger
+ctk.set_widget_scaling(UI); ctk.set_window_scaling(UI)
 ctk.set_appearance_mode("dark")
 root = ctk.CTk(fg_color=BG); root.title("Inspire RH56E2 — Model Lab"); root.geometry("1800x1150+0+0")
 F = lambda s, w="normal": ctk.CTkFont(family="Ubuntu", size=s, weight=w)
@@ -207,10 +203,23 @@ run_b = ctk.CTkButton(cc, text="Run CEM-MPC with this model  (open → gesture)"
                       fg_color="#7c3aed", hover_color="#6d28d9", command=lambda: start_closed_loop()); run_b.pack(fill="x", padx=14, pady=10)
 cl_lbl = ctk.CTkLabel(cc, text="planner uses your model · the 'hand' is the learned model", font=F(11), text_color=MUTED); cl_lbl.pack(pady=(0, 10))
 
+lk = card(left, "Use it on the real hand"); lk.pack(fill="x", pady=(12, 0))
+ctk.CTkButton(lk, text="Use this model in the gesture GUI", height=40, corner_radius=12, font=F(13, "bold"), fg_color="#0e7490",
+              hover_color="#155e75", command=lambda: send_to_gesture_gui()).pack(fill="x", padx=14)
+lk_lbl = ctk.CTkLabel(lk, text="then in the gesture GUI pick 'CEM-MPC · Model Lab model' and click a gesture", font=F(11), text_color=MUTED,
+                      wraplength=380, justify="left"); lk_lbl.pack(padx=14, pady=(6, 12), anchor="w")
+
+
+def send_to_gesture_gui():
+    th, dl = tweaked(S); err = held_out_error(th, dl)
+    snap = {k: (dict(v) if isinstance(v, dict) else v) for k, v in S.items()}; path = mt.save(snap, err)
+    lk_lbl.configure(text=f"saved {time.strftime('%H:%M:%S')}: {mt.describe(snap, DL0.item() * 1000)} (held-out {err:.2f}°)\n"
+                          f"→ gesture GUI: 'CEM-MPC · Model Lab model'", text_color="#22d3ee")
+
 right = card(body); right.pack(side="left", fill="both", expand=True)
 kpi = ctk.CTkFrame(right, fg_color="transparent"); kpi.pack(fill="x", padx=14, pady=(12, 0))
 K_ERR = ctk.CTkLabel(kpi, text="", font=F(15, "bold"), text_color=INK, justify="left", anchor="w"); K_ERR.pack(side="left")
-fig = Figure(figsize=(12.6, 9.4), dpi=100); fig.subplots_adjust(left=0.06, right=0.985, top=0.95, bottom=0.06, hspace=0.42, wspace=0.18)
+fig = Figure(figsize=(12.6, 9.4), dpi=int(100 * UI)); fig.subplots_adjust(left=0.06, right=0.985, top=0.95, bottom=0.06, hspace=0.42, wspace=0.18)
 gs = fig.add_gridspec(3, 6, height_ratios=[1, 1, 1.25])
 ax_s = [fig.add_subplot(gs[r_, c_ * 2:c_ * 2 + 2]) for r_ in range(2) for c_ in range(3)]
 ax_step = fig.add_subplot(gs[2, 0:3]); ax_cl = fig.add_subplot(gs[2, 3:6])

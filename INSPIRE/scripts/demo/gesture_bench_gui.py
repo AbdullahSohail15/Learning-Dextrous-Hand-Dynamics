@@ -44,9 +44,9 @@ G = RealGestures(kin, lo.numpy(), hi.numpy(), 0.008)
 FX = torch.load(Path(args.run) / "ext_fit/fits_ext.pt", weights_only=False)["+delay"]
 model = CX.ModelStepExt(FX["theta"], FX["delay"], lo, hi, FX["switches"])
 CTL = make_controllers(G, model, lo, hi, kin)
-ORDER = ["cem", "full"]                      # CTL["direct"] stays internal: it only returns the hand to the start pose
-COLOR = {"cem": "#fb923c", "full": "#60a5fa", "direct": "#94a3b8"}
-SHORT = {"cem": "Stack 1 · CEM-MPC", "full": "Stack 2 · RRT+iLQR+CBF", "direct": "Direct"}
+ORDER = ["cem", "full", "lab"]; COMPARE = ["cem", "full"]                      # CTL["direct"] stays internal: it only returns the hand to the start pose
+COLOR = {"cem": "#fb923c", "full": "#60a5fa", "lab": "#c084fc", "direct": "#94a3b8"}
+SHORT = {"cem": "Stack 1 · CEM-MPC", "full": "Stack 2 · RRT+iLQR+CBF", "lab": "CEM · Model Lab model", "direct": "Direct"}
 SERVOS = ["thumb yaw", "thumb pitch", "index", "middle", "ring", "little"]
 SERVO_COL = ["#f87171", "#fbbf24", "#34d399", "#60a5fa", "#a78bfa", "#cbd5e1"]
 MODE = "SIMULATION (learned model)" if args.sim else "REAL HAND"
@@ -140,7 +140,7 @@ def worker():
             if isinstance(job, tuple) and job[0] == "goto":
                 if not H.armed: say("press ARM first"); continue
                 _, name, which = job; goal = G.goal[name]
-                ctls = ORDER if which == "all" else [which]
+                ctls = COMPARE if which == "all" else [which]
                 with lock: S.update(busy=True, target=goal, target_name=name)
                 stop_flag.clear(); start = G.goal["open"].copy() if which == "all" else H.p.copy()
                 for i, c in enumerate(ctls):
@@ -210,6 +210,8 @@ threading.Thread(target=worker, daemon=True).start()
 BG, CARD, CARD2, INK, MUTED, LINE = "#0b1120", "#111827", "#1f2937", "#e5e7eb", "#9ca3af", "#273244"
 GOOD, BAD, WARN, ACCENT = "#22c55e", "#ef4444", "#f59e0b", "#38bdf8"
 FONT = "Ubuntu"
+UI = float(__import__("os").environ.get("RH56_UI_SCALE", "1.5"))     # the VM screen is 3840x2400: draw everything 1.5x larger
+ctk.set_widget_scaling(UI); ctk.set_window_scaling(UI)
 ctk.set_appearance_mode("dark")
 root = ctk.CTk(fg_color=BG); root.title(f"Inspire RH56E2 — gesture benchmark [{MODE}]"); root.geometry("1800x1290+0+0")
 F = lambda size, w="normal": ctk.CTkFont(family=FONT, size=size, weight=w)
@@ -283,12 +285,21 @@ cf = card(left, "Controller for the next click"); cf.pack(fill="x")
 ctl_var = tk.StringVar(value="cem")
 OPTS = [("all", "Compare both stacks (runs 2 times)", "Stack 1, then Stack 2, each from the open hand", INK),
         ("cem", "Stack 1 · CEM-MPC", "learned model + delay · sampling MPC", COLOR["cem"]),
-        ("full", "Stack 2 · RRT + iLQR + CBF", "global planner · iLQR-MPC · safety filter", COLOR["full"])]
+        ("full", "Stack 2 · RRT + iLQR + CBF", "global planner · iLQR-MPC · safety filter", COLOR["full"]),
+        ("lab", "CEM-MPC · Model Lab model", "model saved in the Model Lab (+ thumb-margin guard)", COLOR["lab"])]
 opt_btn = {}
+
+
+def lab_subtitle():
+    from inspire_dynamics import model_tweak as mt
+    d = mt.load()
+    if not d: return "no model saved yet: open the Model Lab and press 'Use this model…'"
+    return mt.describe(d["state"], float(FX["delay"][0]) * 1000) + f"  (saved {d['saved'][11:16]})"
 
 
 def pick(v):
     ctl_var.set(v)
+    if v == "lab": opt_btn["lab"].configure(text=f"CEM-MPC · Model Lab model\n{lab_subtitle()}")
     for k, b in opt_btn.items():
         c = dict((o[0], o[3]) for o in OPTS)[k]
         b.configure(fg_color=CARD2 if k == v else CARD, border_color=(c if k != "all" else ACCENT) if k == v else LINE)
@@ -334,7 +345,7 @@ mpl.rcParams.update({"font.family": "Ubuntu", "axes.spines.top": False, "axes.sp
                      "axes.facecolor": CARD, "figure.facecolor": CARD, "axes.labelcolor": MUTED, "xtick.color": "#64748b", "ytick.color": "#64748b",
                      "axes.titleweight": "bold", "axes.titlesize": 11, "axes.titlelocation": "left", "axes.titlecolor": INK, "grid.color": "#1e293b",
                      "legend.frameon": False, "legend.labelcolor": INK, "text.color": INK})
-fig = Figure(figsize=(10.6, 5.2), dpi=100); fig.subplots_adjust(left=0.06, right=0.985, top=0.91, bottom=0.1, hspace=0.55, wspace=0.18)
+fig = Figure(figsize=(10.6, 5.2), dpi=int(100 * UI)); fig.subplots_adjust(left=0.06, right=0.985, top=0.91, bottom=0.1, hspace=0.55, wspace=0.18)
 ax_p = fig.add_subplot(2, 2, (1, 2)); ax_e = fig.add_subplot(2, 2, 3); ax_m = fig.add_subplot(2, 2, 4)
 canvas = FigureCanvasTkAgg(fig, master=pc); canvas.get_tk_widget().configure(bg=CARD, highlightthickness=0); canvas.get_tk_widget().pack(fill="x", padx=10, pady=10)
 lines_p = [ax_p.plot([], [], color=c, lw=2.4, label=n, solid_capstyle="round")[0] for c, n in zip(SERVO_COL, SERVOS)]
@@ -359,11 +370,11 @@ tf = card(right, "Every run  (saved to artifacts/demo/gesture_bench)"); tf.pack(
 COLS = [("gesture", 100), ("controller", 180), ("result", 90), ("RMSE °", 70), ("t to 2° s", 80), ("path °", 70), ("min clear mm", 100),
         ("plan ms med/max", 120), ("force g", 70), ("RRT ms/wp", 90), ("CBF corr.", 80)]
 st = ttk.Style(); st.theme_use("clam")
-st.configure("Treeview", rowheight=26, font=(FONT, 11), background=CARD, fieldbackground=CARD, foreground=INK, borderwidth=0)
-st.configure("Treeview.Heading", font=(FONT, 10, "bold"), background=CARD2, foreground=MUTED, relief="flat", borderwidth=0)
+st.configure("Treeview", rowheight=int(26 * UI), font=(FONT, int(11 * UI)), background=CARD, fieldbackground=CARD, foreground=INK, borderwidth=0)
+st.configure("Treeview.Heading", font=(FONT, int(10 * UI), "bold"), background=CARD2, foreground=MUTED, relief="flat", borderwidth=0)
 st.map("Treeview", background=[("selected", "#1e3a5f")]); st.map("Treeview.Heading", background=[("active", CARD2)])
 tree = ttk.Treeview(tf, columns=[c for c, _ in COLS], show="headings", height=6)
-for c, w in COLS: tree.heading(c, text=c); tree.column(c, width=w, anchor="center")
+for c, w in COLS: tree.heading(c, text=c); tree.column(c, width=int(w * UI), anchor="center")
 tree.pack(fill="both", expand=True, padx=12, pady=(0, 12))
 for c in ORDER: tree.tag_configure(c, foreground=COLOR[c])
 
@@ -414,7 +425,7 @@ def refresh():
                                        fmt(r.get("time_to_2deg_s")), fmt(r.get("path_deg"), "{:.0f}"), fmt(r.get("min_thumb_clear_mm"), "{:.1f}"),
                                        f"{fmt(r.get('plan_ms_median'), '{:.0f}')} / {fmt(r.get('plan_ms_max'), '{:.0f}')}" if c != "direct" else "—",
                                        fmt(r.get("peak_force_g"), "{:.0f}"), f"{r['rrt_ms']:.0f}/{r['rrt_wps']}" if "rrt_ms" in r else "—",
-                                       str(r.get("cbf_modified", "—"))), tags=(c,))
+                                       str(r.get("cbf_modified", r.get("guard_holds", "—")))), tags=(c,))
         for c in ORDER:
             R = [r for r in res if r["controller"] == c]
             if not R: continue
@@ -483,7 +494,7 @@ class SelfExploreWindow:
         self.tabs.pack(fill="both", expand=True)
         pc = self.tabs.add("Live exploration"); mt = self.tabs.add("Learned model")
         self.build_model_tab(mt); self.show_model(Path(args.run), stored=True)
-        self.fig = Figure(figsize=(10.4, 8.3), dpi=100); self.fig.subplots_adjust(left=0.07, right=0.985, top=0.95, bottom=0.06, hspace=0.55, wspace=0.22)
+        self.fig = Figure(figsize=(10.4, 8.3), dpi=int(100 * UI)); self.fig.subplots_adjust(left=0.07, right=0.985, top=0.95, bottom=0.06, hspace=0.55, wspace=0.22)
         gs = self.fig.add_gridspec(3, 2, height_ratios=[1.3, 0.8, 1.0])
         self.ax_p = self.fig.add_subplot(gs[0, :]); self.ax_f = self.fig.add_subplot(gs[1, :]); self.ax_v = self.fig.add_subplot(gs[2, 0]); self.ax_e = self.fig.add_subplot(gs[2, 1])
         self.cv = FigureCanvasTkAgg(self.fig, master=pc); self.cv.get_tk_widget().configure(bg=CARD, highlightthickness=0); self.cv.get_tk_widget().pack(fill="both", expand=True, padx=10, pady=10)
@@ -503,7 +514,7 @@ class SelfExploreWindow:
         self.model_where = ctk.CTkLabel(mt, text="", font=ctk.CTkFont(family="Ubuntu Mono", size=10), text_color=MUTED, anchor="w", justify="left")
         self.model_where.pack(fill="x", padx=10)
         self.mscroll = ctk.CTkScrollableFrame(mt, fg_color=CARD); self.mscroll.pack(fill="both", expand=True, padx=4, pady=4)
-        ef = Figure(figsize=(10.2, 3.3), dpi=100, facecolor=CARD); ax = ef.add_axes([0, 0, 1, 1]); ax.axis("off")
+        ef = Figure(figsize=(10.2, 3.3), dpi=int(100 * UI), facecolor=CARD); ax = ef.add_axes([0, 0, 1, 1]); ax.axis("off")
         eqs = [r"$\mathbf{Servo\ model}$  (each of the 6 servos, 6 substeps of $h=8.3$ ms per 50 ms command, Eqs. of Sec. IV-C):",
                r"$\tilde v=\dfrac{m\,v+h\,[K(u_d-q)-g(q)]}{m+hD+h^2K},\quad g(q)=g_1\cos q+g_2\sin q$   (implicit spring-damper toward the command)",
                r"$\tau=\dfrac{m}{h}(\tilde v-v)+g,\ \ |\tau|\leq u_{\max};\qquad v^+=\mathrm{clip}(v,\pm v_{\max}),\qquad q^+=\mathrm{clip}(q+h\,v^+,\,q_{\min},q_{\max})$",
@@ -522,7 +533,7 @@ class SelfExploreWindow:
         self.model_title.configure(text=("Stored learned model (used by the controllers)" if stored else "Model learned in this session") + f" — run {run.name}")
         self.model_where.configure(text=f"stored in  {rep_d}/model_equations.jpg · model_parameters.jpg · model_curves.jpg · model_report.jpg\n"
                                         f"parameters {run}/ext_fit/fits_ext.pt (+delay) and fits.pt · equations: INSPIRE/inspire_dynamics/servo_model(_ext).py, report Sec. IV-C")
-        W = 1000
+        W = int(1000 * UI)
         for lbl, f in ((self.img_eq, "model_equations.jpg"), (self.img_par, "model_parameters.jpg"), (self.img_cur, "model_curves.jpg")):
             if not (rep_d / f).exists(): lbl.configure(image=None, text=f"({f} not generated for this run)"); continue
             im = Image.open(rep_d / f); im = im.resize((W, int(im.height * W / im.width)))

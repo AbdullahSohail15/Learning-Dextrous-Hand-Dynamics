@@ -227,6 +227,8 @@ threading.Thread(target=controller, daemon=True).start()
 BG, CARD, CARD2, INK, MUTED, LINE = "#0b1120", "#111827", "#1f2937", "#e5e7eb", "#9ca3af", "#273244"
 GOOD, BAD, WARN, ACCENT = "#22c55e", "#ef4444", "#f59e0b", "#38bdf8"
 SERVO_COL = ["#f87171", "#fbbf24", "#34d399", "#60a5fa", "#a78bfa", "#cbd5e1"]
+UI = float(__import__("os").environ.get("RH56_UI_SCALE", "1.5"))     # the VM screen is 3840x2400: draw everything 1.5x larger
+ctk.set_widget_scaling(UI); ctk.set_window_scaling(UI)
 ctk.set_appearance_mode("dark")
 root = ctk.CTk(fg_color=BG); root.title(f"Inspire RH56E2 — asMagic teleoperation [{MODE}]"); root.geometry("1500x980+0+0")
 F = lambda s, w="normal": ctk.CTkFont(family="Ubuntu", size=s, weight=w)
@@ -247,7 +249,7 @@ streaml = ctk.CTkLabel(stat, text="", font=ctk.CTkFont(family="Ubuntu Mono", siz
 body = ctk.CTkFrame(root, fg_color=BG); body.pack(fill="both", expand=True, padx=18, pady=(0, 14))
 lc = ctk.CTkFrame(body, fg_color=CARD, corner_radius=16, border_width=1, border_color=LINE); lc.pack(side="left", fill="both", expand=True, padx=(0, 12))
 ctk.CTkLabel(lc, text="YOUR HAND (asMagic keypoints)", font=F(11, "bold"), text_color=MUTED).pack(anchor="w", padx=16, pady=(12, 4))
-cv = tk.Canvas(lc, bg=CARD2, highlightthickness=0, width=640, height=640); cv.pack(padx=14, pady=(0, 10), fill="both", expand=True)
+cv = tk.Canvas(lc, bg=CARD2, highlightthickness=0, width=int(640 * UI), height=int(640 * UI)); cv.pack(padx=14, pady=(0, 10), fill="both", expand=True)
 calb = ctk.CTkFrame(lc, fg_color="transparent"); calb.pack(fill="x", padx=14, pady=(0, 12))
 
 
@@ -297,14 +299,14 @@ def refresh():
         Q = (P - c) / span * min(W, Hh) * 0.75 + np.array([W / 2, Hh / 2])
         for a, b in BONES:
             grp = max(k for k in BCOL if k <= max(a, b)) if max(a, b) >= 1 else 1
-            cv.create_line(*Q[a], *Q[b], fill=BCOL.get(grp if b != 0 else 1, INK) if (a, b) not in ((5, 9), (9, 13), (13, 17)) else "#475569", width=5, capstyle="round")
+            cv.create_line(*Q[a], *Q[b], fill=BCOL.get(grp if b != 0 else 1, INK) if (a, b) not in ((5, 9), (9, 13), (13, 17)) else "#475569", width=int(5 * UI), capstyle="round")
         for k, q in enumerate(Q):
-            r_ = 7 if k in (4, 8, 12, 16, 20) else 5
+            r_ = (7 if k in (4, 8, 12, 16, 20) else 5) * UI
             cv.create_oval(q[0] - r_, q[1] - r_, q[0] + r_, q[1] + r_, fill=INK if k else ACCENT, outline="")
-        if age > 0.5: cv.create_text(W / 2, 30, text="STREAM STALE — robot holds", fill=WARN, font=("Ubuntu", 16, "bold"))
+        if age > 0.5: cv.create_text(W / 2, 30, text="STREAM STALE — robot holds", fill=WARN, font=("Ubuntu", int(16 * UI), "bold"))
     else:
         cv.create_text(W / 2, Hh / 2, text="waiting for hand tracking from asMagic…\n\nasMagic → Stream → Send settings → enable hand tracking\n(or Face and Hand Tracking → Network broadcast)",
-                       fill=MUTED, font=("Ubuntu", 14), justify="center")
+                       fill=MUTED, font=("Ubuntu", int(14 * UI)), justify="center")
     span_ = hi - lo
     for i, (pt, ph, lv) in enumerate(rows):
         pt.set(float(np.clip((s["target"][i] - lo[i]) / span_[i], 0, 1))); ph.set(float(np.clip((s["p"][i] - lo[i]) / span_[i], 0, 1)))

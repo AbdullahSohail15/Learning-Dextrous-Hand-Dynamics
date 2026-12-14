@@ -14,5 +14,5 @@ ros2 run tf2_ros static_transform_publisher --x 0 --y 0 --z 0 --frame-id world -
 ros2 run tf2_ros static_transform_publisher --x 0 --y 0.2 --z 0 --frame-id world --child-frame-id target/base >/dev/null 2>&1 &
 rviz2 -d "$HERE/gesture_bench.rviz" >/tmp/rviz_bench.log 2>&1 &
 sleep 2
-place "gesture benchmark" 0 40 1800 1290; place "gesture_bench.rviz" 1830 40 1100 1290
+place "gesture benchmark" 0 40 2700 1935; place "gesture_bench.rviz" 2710 40 1120 1935
 "$PY" -W ignore "$INSPIRE/scripts/demo/gesture_bench_gui.py" "$@"
