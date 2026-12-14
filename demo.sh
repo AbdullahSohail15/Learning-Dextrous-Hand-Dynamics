@@ -37,7 +37,7 @@ Inspire RH56E2 demo  (./demo.sh <command>)
    explore [--quick]   R1: closed-loop self-exploration -> held-out test -> delay-model fit -> report JPEGs
    report [RUN]        curves + parameter table as JPEG for a run (default: latest), opens them
 
- 2) gesture benchmark — Stack 1 CEM-MPC vs Stack 2 RRT+iLQR+CBF vs direct, live plots, comparison table
+ 2) gesture benchmark — Stack 1 CEM-MPC vs Stack 2 RRT+iLQR+CBF, live plots, comparison table
    gestures            GUI on the REAL hand + RViz
    gestures-sim        same GUI, SIMULATED hand (learned model) + RViz — no hardware
    bench [--sim|--real] headless paired benchmark over all gestures, prints the comparison table

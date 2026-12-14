@@ -52,7 +52,7 @@ To make the GUIs use a new run: `RUN=<run dir> ./demo.sh gestures`.
 ```bash
 ./demo.sh gestures            # REAL hand + RViz
 ./demo.sh gestures-sim        # same GUI, simulated hand (learned model) + RViz — no hardware
-./demo.sh bench --sim         # headless: all 11 gestures x 3 controllers, comparison table
+./demo.sh bench --sim         # headless: all 11 gestures x 2 stacks, comparison table
 ./demo.sh bench --real        # same on the real hand (~4 min)
 ```
 
@@ -60,10 +60,9 @@ In the GUI: **ARM** → pick a controller → click a gesture. **STOP** (or Esc)
 
 | choice | what runs |
 |---|---|
-| Compare all three | each controller starts from the open hand and goes to the gesture: Stack 1, Stack 2, direct |
+| Compare both stacks | each stack starts from the open hand and goes to the gesture: Stack 1, then Stack 2 |
 | Stack 1 | staged collision-checked waypoints + **CEM-MPC** on the learned + delay model (64 candidates x 3 iterations, 0.6 s horizon, re-solved every 0.15 s) |
 | Stack 2 | **RRT-Connect** in servo space (8 mm thumb margin) + **iLQR-MPC** with TVLQR feedback + **CBF** self-collision filter, all on the learned + delay model |
-| Direct | baseline, no model and no optimisation: the same collision-checked waypoints as Stack 1 are written straight to the servos as targets; the hand's own internal position loop moves there at the speed setting (σ 300) |
 
 **SELF-EXPLORATION button** (purple, in the header). It opens a second window that runs a whole session on the hand the GUI is
 connected to (the GUI hands the serial port over and takes it back, DISARMED, at the end): optional R0 calibration (range, speed, loop
@@ -138,7 +137,7 @@ in the gesture GUI. Code: `INSPIRE/scripts/demo/teleop_asmagic.py`, launcher `RE
 demo.sh                                   one entry point (this page)
 .venv_mac/                                Mac Python (MuJoCo, torch, matplotlib), made by ./demo.sh setup-mac, not in git
 REAL_WORLD/host_setup/                    start_gesture_bench.sh, gesture_bench.rviz, vm_stop_all.sh, mac_serial_bridge.py, ...
-INSPIRE/inspire_dynamics/                 stacks.py (Stack 1 / Stack 2 / direct + RRT-Connect), sim_hand.py, gesture_runner.py
+INSPIRE/inspire_dynamics/                 stacks.py (Stack 1 / Stack 2 + RRT-Connect), sim_hand.py, gesture_runner.py
 INSPIRE/scripts/demo/                     make_model_report.py, gesture_bench_gui.py, gesture_bench_headless.py, make_rviz_urdf.py
 INSPIRE/sim_mujoco/                       inspire_mjcf.py (MuJoCo scene from the URDF), inspire_cube.py (cube CEM-MPC)
 INSPIRE/artifacts/exp05/r1_explore/20261128_155252/report/   model JPEGs

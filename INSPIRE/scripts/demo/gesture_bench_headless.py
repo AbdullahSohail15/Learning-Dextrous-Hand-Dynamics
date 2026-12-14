@@ -3,7 +3,7 @@ Prints a comparison table and writes <output>/<time>_{sim|real}.json.
 
 Usage (VM):  python INSPIRE/scripts/demo/gesture_bench_headless.py --sim                  # learned-model hand, no hardware
              python INSPIRE/scripts/demo/gesture_bench_headless.py --at-bench             # real hand (operator at the E-stop)
-             ... --gestures fist,pinch_index --controllers cem,full,direct
+             ... --gestures fist,pinch_index --controllers cem,full
 """
 import argparse, json, sys, time
 from pathlib import Path
@@ -23,7 +23,7 @@ from inspire_dynamics.sim_hand import SimHand
 ap = argparse.ArgumentParser()
 ap.add_argument("--sim", action="store_true"); ap.add_argument("--at-bench", action="store_true"); ap.add_argument("--port", default="/dev/ttyUSB0")
 ap.add_argument("--run", default=str(ROOT / "artifacts/exp05/r1_explore/20261128_155252"))
-ap.add_argument("--gestures", default=""); ap.add_argument("--controllers", default="cem,full,direct")
+ap.add_argument("--gestures", default=""); ap.add_argument("--controllers", default="cem,full")
 ap.add_argument("--sigma", type=int, default=300); ap.add_argument("--abort-g", type=float, default=350.0)
 ap.add_argument("--output", default=str(ROOT / "artifacts/demo/gesture_bench"))
 args = ap.parse_args()

@@ -4,7 +4,7 @@
   full   Stack 2 — RRT-Connect in servo space (global, 8 mm thumb margin in the collision check) + iLQR-MPC with TVLQR feedback
          between re-solves (local) + discrete-time CBF self-collision filter on every command (safety), all on the learned +delay
          model (the exp-03 "full" stack; RRT here is a local RRT-Connect, SHADOW's BatchRRTConnect is not on this machine).
-  direct baseline — the staged waypoints commanded directly.
+  direct  internal helper only (returns the hand to a start pose between paired runs); not a compared controller.
 
 Every controller exposes: start(p, goal) -> waypoints (list of (6,) rad) and command(k, x, prev, ref) -> u (1, 6) deg, plus timing.
 """
@@ -134,7 +134,7 @@ class Controller:
 
 
 class Direct(Controller):
-    name, label = "direct", "Direct command (baseline)"
+    name, label = "direct", "move along the waypoints (internal: returns the hand to a start pose)"
 
     def command(self, k, x, prev, ref):
         return ref

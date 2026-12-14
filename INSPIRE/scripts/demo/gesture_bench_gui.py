@@ -1,4 +1,4 @@
-"""Demo: gesture benchmark GUI — click a gesture, run it with Stack 1 (CEM-MPC), Stack 2 (RRT + iLQR + CBF), direct, or all three
+"""Demo: gesture benchmark GUI — click a gesture, run it with Stack 1 (CEM-MPC), Stack 2 (RRT + iLQR + CBF), or all three
 (paired, same start), on the real hand or on the simulated hand (--sim: the learned real-hand model). Live plots and a comparison table.
 The measured hand and the target are published to RViz (/joint_states, /target/joint_states).
 
@@ -44,7 +44,7 @@ G = RealGestures(kin, lo.numpy(), hi.numpy(), 0.008)
 FX = torch.load(Path(args.run) / "ext_fit/fits_ext.pt", weights_only=False)["+delay"]
 model = CX.ModelStepExt(FX["theta"], FX["delay"], lo, hi, FX["switches"])
 CTL = make_controllers(G, model, lo, hi, kin)
-ORDER = ["cem", "full", "direct"]
+ORDER = ["cem", "full"]                      # CTL["direct"] stays internal: it only returns the hand to the start pose
 COLOR = {"cem": "#fb923c", "full": "#60a5fa", "direct": "#94a3b8"}
 SHORT = {"cem": "Stack 1 · CEM-MPC", "full": "Stack 2 · RRT+iLQR+CBF", "direct": "Direct"}
 SERVOS = ["thumb yaw", "thumb pitch", "index", "middle", "ring", "little"]
@@ -281,10 +281,9 @@ left = ctk.CTkFrame(body, fg_color=BG, width=470); left.grid(row=0, column=0, st
 # ---- controller choice
 cf = card(left, "Controller for the next click"); cf.pack(fill="x")
 ctl_var = tk.StringVar(value="cem")
-OPTS = [("all", "Compare all three (runs 3 times)", "Stack 1, Stack 2, direct, each from the open hand", INK),
+OPTS = [("all", "Compare both stacks (runs 2 times)", "Stack 1, then Stack 2, each from the open hand", INK),
         ("cem", "Stack 1 · CEM-MPC", "learned model + delay · sampling MPC", COLOR["cem"]),
-        ("full", "Stack 2 · RRT + iLQR + CBF", "global planner · iLQR-MPC · safety filter", COLOR["full"]),
-        ("direct", "Direct (baseline)", "waypoints straight to the servos, no model", COLOR["direct"])]
+        ("full", "Stack 2 · RRT + iLQR + CBF", "global planner · iLQR-MPC · safety filter", COLOR["full"])]
 opt_btn = {}
 
 
