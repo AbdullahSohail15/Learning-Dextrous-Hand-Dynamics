@@ -93,6 +93,25 @@ Simulated benchmark (11 gestures from the open hand, `artifacts/demo/gesture_ben
 Real hand (exp 05 R2, 11 tasks): CEM on the delay model 11/11, 0.52°, plan 31 ms; at the speed setting σ = 300 the motion is speed-limited, so
 the stacks differ in accuracy, path and safety margin rather than speed.
 
+## Teleoperation from the asMagic iPhone app
+
+```bash
+./demo.sh teleop                  # your hand drives the REAL hand (VM window + RViz); default phone IP 10.127.125.253
+./demo.sh teleop --ip <phone IP>  # another phone / network
+./demo.sh teleop-sim              # same on the learned-model hand;  ./demo.sh teleop-sim --fake-stream  without the phone
+```
+
+The phone does the hand tracking (asMagic app); the VM only needs the Python SDK (`asmagic`, installed by the launcher). On the phone:
+asMagic → **Stream** → Send settings → enable **hand tracking** (rear camera; point it at your hand), or **Face and Hand Tracking** →
+Face and hands → **Network broadcast** (front camera). Phone and Mac on the same Wi-Fi; allow asMagic local-network access in iOS
+Settings. The stream is TCP 8101 on the phone.
+
+In the window: show your open hand → **CALIBRATE OPEN HAND**, make a fist → **CALIBRATE FIST**, check the grey target bars follow your
+fingers, then **ARM**. STOP (or Esc) holds the hand; a stale stream (> 0.5 s) also holds it. Mapping: finger curl = fingertip-to-wrist
+distance / palm length, thumb bend = thumb tip to index base, thumb yaw = thumb tip to little-finger base, each normalised between the
+two calibrations; the target then goes through the 8 mm thumb-margin projection and the collision-checked staged path; force abort as
+in the gesture GUI. Code: `INSPIRE/scripts/demo/teleop_asmagic.py`, launcher `REAL_WORLD/host_setup/start_teleop.sh`.
+
 ## 3. Cube rotation in MuJoCo (Mac)
 
 ```bash

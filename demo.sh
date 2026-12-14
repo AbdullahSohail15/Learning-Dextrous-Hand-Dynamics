@@ -47,6 +47,10 @@ Inspire RH56E2 demo  (./demo.sh <command>)
    cube-bench [N]      N episodes headless (default 24), success rate
    cube-video          record an MP4 of 4 episodes (backup for the demo)
 
+ teleoperation (asMagic iPhone app, hand tracking)
+   teleop [--ip IP]    your hand drives the REAL hand + RViz (default phone IP 10.127.125.253)
+   teleop-sim          same on the learned-model hand (no hardware);  add --fake-stream to test without the phone
+
  extra (existing)
    grasp               R3 adaptive grasp with the learned model (real hand) + RViz
 EOF
@@ -117,6 +121,14 @@ EOF
   cube-video)
     OUT="$P/INSPIRE/artifacts/exp06_mujoco_cube/cube_rotation.mp4"
     "$MAC_PY" "$P/INSPIRE/sim_mujoco/inspire_cube.py" --headless --goals 20,-20,30,-30 --record "$OUT" --run "${RUN:-$RUN_DEFAULT}" && echo "video: $OUT" ;;
+
+  teleop)
+    need_vm; need_bridge; banner "asMagic teleoperation — REAL HAND (VM window). Calibrate open/fist, then ARM. STOP/Esc holds."
+    limactl shell "$VM" -- bash "$P/REAL_WORLD/host_setup/vm_stop_all.sh" >/dev/null; vm "REAL_WORLD/host_setup/start_teleop.sh $*" ;;
+
+  teleop-sim)
+    need_vm; banner "asMagic teleoperation — SIMULATED hand (learned model)"
+    limactl shell "$VM" -- bash "$P/REAL_WORLD/host_setup/vm_stop_all.sh" >/dev/null; vm "REAL_WORLD/host_setup/start_teleop.sh --sim $*" ;;
 
   grasp)
     need_vm; need_bridge; limactl shell "$VM" -- bash "$P/REAL_WORLD/host_setup/vm_stop_all.sh" >/dev/null; vm "REAL_WORLD/host_setup/start_grasp_model.sh $*" ;;
