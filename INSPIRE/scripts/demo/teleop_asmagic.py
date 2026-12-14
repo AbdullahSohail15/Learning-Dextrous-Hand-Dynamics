@@ -36,10 +36,7 @@ ap.add_argument("--sim", action="store_true", help="simulated hand (learned mode
 ap.add_argument("--fake-stream", action="store_true", help="test without the phone: a synthetic hand opens and closes")
 ap.add_argument("--run", default=str(ROOT / "artifacts/exp05/r1_explore/20261128_155252"))
 ap.add_argument("--port-serial", default="/dev/ttyUSB0"); ap.add_argument("--sigma", type=int, default=300)
-ap.add_argument("--abort-g", type=float, default=350.0)
-ap.add_argument("--smooth", type=float, default=0.6, help="0 = raw, 1 = very smooth (One-Euro cutoff; also a slider in the window)")
-ap.add_argument("--max-rate", type=float, default=70.0, help="largest command change, deg/s")
-ap.add_argument("--deadband", type=float, default=1.5, help="ignore target changes smaller than this, deg")
+ap.add_argument("--abort-g", type=float, default=350.0); ap.add_argument("--alpha", type=float, default=0.35, help="smoothing (0..1, higher = faster)")
 ap.add_argument("--no-ros", action="store_true"); ap.add_argument("--auto-arm", action="store_true", help="test (with --sim): arm after 3 s")
 args = ap.parse_args()
 torch.set_num_threads(2)
@@ -53,7 +50,7 @@ DEFAULT_CAL = dict(open=np.array([1.9, 1.15, 2.0, 2.1, 2.0, 1.8]), fist=np.array
 MODE = "SIMULATION (learned model)" if args.sim else "REAL HAND"
 
 # ------------------------------------------------------------------------------------------------ hand stream
-S = dict(smooth=args.smooth, points=None, conf=0.0, rate=0.0, last=0.0, feat=None, closure=np.zeros(6), target=np.zeros(6), p=np.zeros(6), status="",
+S = dict(points=None, conf=0.0, rate=0.0, last=0.0, feat=None, closure=np.zeros(6), target=np.zeros(6), p=np.zeros(6), status="",
          armed=False, cal=dict(open=DEFAULT_CAL["open"].copy(), fist=DEFAULT_CAL["fist"].copy()), stream_ok=False, err="")
 lock = threading.Lock(); stop_flag = threading.Event(); jobs = queue.Queue()
 
@@ -90,7 +87,6 @@ def receiver():
             if time.monotonic() - tl > 1: S["rate"] = n / (time.monotonic() - tl); n = 0; tl = time.monotonic()
         return
     from asMagic import HandPoseDataSubscriber
-    last_wrist = None; hist = []
     while not stop_flag.is_set():
         try:
             sub = HandPoseDataSubscriber(args.ip, args.port)
@@ -104,13 +100,7 @@ def receiver():
                     with lock:
                         if time.monotonic() - S["last"] > 1.0: S.update(stream_ok=False, err="no frames — is asMagic streaming hand tracking?")
                     continue
-                if args.hand == "right": hand = fr.right
-                elif args.hand == "left": hand = fr.left
-                else:                                             # the tracker swaps labels: keep the hand nearest the last wrist
-                    cands = [h for h in (fr.hands or [x for x in (fr.right, fr.left) if x is not None]) if h is not None]
-                    if len(cands) > 1 and last_wrist is not None:
-                        cands.sort(key=lambda h: np.linalg.norm(np.asarray(h.wrist.xy if h.wrist is not None else (9, 9)) - last_wrist))
-                    hand = cands[0] if cands else None
+                hand = fr.right if args.hand == "right" else (fr.left if args.hand == "left" else (fr.right or fr.left or (fr.hands[0] if fr.hands else None)))
                 n += 1
                 if time.monotonic() - tl > 1: S["rate"] = n / (time.monotonic() - tl); n = 0; tl = time.monotonic()
                 if hand is None:
@@ -121,8 +111,6 @@ def receiver():
                     with lock: S.update(stream_ok=True, err="hand partly out of view")
                     continue
                 P = np.asarray(arr.points if hasattr(arr, "points") else arr["points"], float)
-                last_wrist = P[0].copy(); hist.append(P); del hist[:-5]
-                P = np.median(np.stack(hist), 0)                  # median of the last 5 frames: drops single-frame glitches
                 with lock: S.update(points=P, conf=float(hand.confidence or 0), last=time.monotonic(), stream_ok=True, err="")
         except StopIteration:
             pass
@@ -155,22 +143,6 @@ def say(m):
     with lock: S["status"] = m
 
 
-class OneEuro:
-    """One-Euro filter (Casiez et al., CHI 2012), vectorised: smooths strongly when the signal moves slowly, follows fast moves."""
-
-    def __init__(self, beta=0.6, dcut=1.0):
-        self.beta, self.dcut, self.x, self.dx = beta, dcut, None, None
-
-    @staticmethod
-    def _a(cut, dt): r = 2 * math.pi * cut * dt; return r / (r + 1)
-
-    def __call__(self, x, dt, min_cut):
-        if self.x is None: self.x, self.dx = x.copy(), np.zeros_like(x); return self.x
-        dx = (x - self.x) / dt; self.dx = self.dx + self._a(self.dcut, dt) * (dx - self.dx)
-        cut = min_cut + self.beta * np.abs(self.dx)
-        self.x = self.x + self._a(cut, dt) * (x - self.x); return self.x
-
-
 def controller():
     while not stop_flag.is_set():
         try:
@@ -189,7 +161,7 @@ def _controller():
             H = RealHand(args.port_serial, sigma=args.sigma, force_set=500, servo_map=str(DEFAULT_MAP), hi=kin.hi.numpy(), log=say)
     except Exception as e:
         say(f"cannot open the hand: {e} — is the serial bridge running? (./demo.sh bridge)"); return
-    say(f"DISARMED — press ARM  [{MODE}]"); filt = None; hold = None; euro = None; last_cmd = None
+    say(f"DISARMED — press ARM  [{MODE}]"); filt = None; hold = None
     try:
         while not stop_flag.is_set() or jobs.qsize():
             try: j = jobs.get_nowait()
@@ -197,7 +169,7 @@ def _controller():
             if j == "quit": break
             if j == "arm" and not H.armed:
                 try:
-                    hold = H.arm(); H.p = hold; filt = None; euro = None; last_cmd = None
+                    hold = H.arm(); H.p = hold; filt = None
                     with lock: S["armed"] = True
                     say("ARMED — the hand follows your hand")
                 except Exception as e: say(f"arm failed: {e}")
@@ -218,12 +190,7 @@ def _controller():
             if P is not None:
                 f = features(P); c = np.clip((cal["open"] - f) / np.maximum(cal["open"] - cal["fist"], 1e-3), 0, 1)
                 raw = lo + c * (hi - lo)
-                with lock: sm = S["smooth"]
-                euro = euro or OneEuro()
-                f1 = euro(raw, CONTROL_DT, min_cut=0.3 + 4.0 * (1 - sm) ** 2)         # smooth 1 -> 0.3 Hz cutoff, 0 -> 4.3 Hz
-                if filt is None: filt = f1.copy()
-                moved = np.abs(f1 - filt) > math.radians(args.deadband)
-                filt = np.where(moved, f1, filt)                                  # deadband: hold still while the hand is still
+                filt = raw if filt is None else filt + args.alpha * (raw - filt)
                 goal, _ = G.real_safe(filt)                                   # thumb pulled back to keep the 8 mm margin
                 with lock: S.update(feat=f, closure=c, target=goal)
             if not H.armed:
@@ -234,12 +201,8 @@ def _controller():
             if filt is not None and fresh:
                 wps = G.path(H.p, goal)
                 cmd = wps[0] if wps else H.p                                  # first collision-checked waypoint, or hold
-                base = last_cmd if last_cmd is not None else H.p
-                step = math.radians(args.max_rate) * CONTROL_DT
-                cmd = base + np.clip(cmd - base, -step, step)                 # rate limit: no jumps in the command
             else:
                 cmd = hold if hold is not None else H.p                       # stream stale: hold
-            last_cmd = np.asarray(cmd, float).copy()
             try:
                 p, frc = H.advance(cmd)
             except HandFaultError as e:
@@ -300,18 +263,7 @@ ctk.CTkButton(calb, text="CALIBRATE OPEN HAND", height=38, corner_radius=12, fon
               command=lambda: calib("open")).pack(side="left", padx=(0, 8))
 ctk.CTkButton(calb, text="CALIBRATE FIST", height=38, corner_radius=12, font=F(13, "bold"), fg_color="#7c3aed", hover_color="#6d28d9",
               command=lambda: calib("fist")).pack(side="left")
-ctk.CTkLabel(calb, text="open hand → press, fist → press", font=F(11), text_color=MUTED).pack(side="left", padx=12)
-ctk.CTkLabel(calb, text="Smoothing", font=F(12, "bold"), text_color=INK).pack(side="left", padx=(14, 6))
-smooth_lbl = ctk.CTkLabel(calb, text="", font=F(12), text_color=MUTED, width=40)
-
-
-def _set_smooth(v):
-    with lock: S["smooth"] = float(v)
-    smooth_lbl.configure(text=f"{float(v):.2f}")
-
-
-sl = ctk.CTkSlider(calb, from_=0, to=1, number_of_steps=20, width=180, command=_set_smooth, progress_color="#7c3aed", button_color="#a78bfa")
-sl.set(args.smooth); sl.pack(side="left"); smooth_lbl.pack(side="left", padx=6); _set_smooth(args.smooth)
+ctk.CTkLabel(calb, text="show the open hand → press, make a fist → press", font=F(11), text_color=MUTED).pack(side="left", padx=12)
 rc = ctk.CTkFrame(body, fg_color=CARD, corner_radius=16, border_width=1, border_color=LINE, width=560); rc.pack(side="left", fill="y")
 ctk.CTkLabel(rc, text="SERVOS — your hand (target) vs robot hand", font=F(11, "bold"), text_color=MUTED).pack(anchor="w", padx=16, pady=(12, 8))
 rows = []
